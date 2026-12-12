@@ -572,3 +572,5 @@ dialog.dx:has(.sdr){max-width:min(1320px,97vw)}
 .cfg-vol{cursor:default}.cfg-vol>span{flex:none}.cfg-vol input{flex:1;accent-color:#ffd60a;min-height:0}
 
 .bn-gratis{margin:12px 0 0!important;font-size:13px!important;opacity:.8;display:flex;align-items:center;gap:6px}
+/* PC: detalhe do Histórico mais largo e dossiê em colunas, para caber sem rolar */
+@media(min-width:1100px){.hs-wrap{grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr)}.hs-det{grid-template-columns:minmax(0,.8fr) minmax(0,2fr)}.hs-det .ds-det{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.hs-det img{width:24px;height:24px}.hs-det .ds-k{margin-top:2px}.hs-det{padding:10px 14px;row-gap:3px}.hs-det .btn{padding-block:5px}}
