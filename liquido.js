@@ -4,9 +4,9 @@
 (() => {
   const H = document.documentElement;
   const temUrl = /Chrome|Chromium|Edg\//.test(navigator.userAgent) && !/Firefox/.test(navigator.userAgent);
-  const salvo = localStorage.getItem('orbe-liquido');
+  const salvo = localStorage.getItem('orbe-vidro');
   /* padrão: alto desempenho (vidro desligado); o vidro só liga se a pessoa escolher */
-  let ligado = salvo === '1';
+  let ligado = salvo !== '0';
   const aplicaModo = () => { H.classList.toggle('lite', !ligado); H.classList.toggle('liq', ligado); H.classList.toggle('refr', ligado && temUrl) };
   aplicaModo();
 
@@ -144,7 +144,7 @@
     const b = e.target.closest && e.target.closest('[data-liq-sw]'); if (!b) return; define(!ligado);
   });
   function define(v) {
-    if (v === ligado) return; ligado = v; localStorage.setItem('orbe-liquido', ligado ? '1' : '0'); aplicaModo();
+    if (v === ligado) return; ligado = v; localStorage.setItem('orbe-vidro', ligado ? '1' : '0'); aplicaModo();
     document.querySelectorAll('[data-liq-sw]').forEach(x => x.setAttribute('aria-checked', ligado));
     if (ligado) bloop(true);
     for (const m of molas.values()) { m.tx = m.ty = 0; m.ts = 1 } anima();
@@ -157,7 +157,7 @@
   chaves(); registra();
   /* aviso único: existe um modo mais bonito (vidro líquido), desligado por padrão para não pesar */
   if (salvo === null && !localStorage.getItem('orbe-dica-bonito')) setTimeout(() => {
-    if (ligado || localStorage.getItem('orbe-liquido') !== null) return;
+    if (ligado || localStorage.getItem('orbe-vidro') !== null) return;
     const d = document.createElement('div'); d.className = 'dica-bonito'; d.setAttribute('role', 'status');
     d.innerHTML = '<span class="ti ti-sparkles"></span><div><b>Quer o Orbe mais bonito?</b><span>O vidro líquido vem desligado para o site ficar leve. Dá para ligar agora ou quando quiser na engrenagem ⚙.</span></div><button data-b="sim">Deixar bonito</button><button data-b="nao" aria-label="Agora não">Agora não</button>';
     const st = document.createElement('style');

@@ -8,7 +8,7 @@
 <title>Orbe Showdown</title>
 <meta name="claude:search" content="Caderno de estudo de Pokémon Showdown Doubles Ubers com placar e lista de partidas, botão para compartilhar cada resultado, times com sprites, mecânicas, adversários, replays e notas do vídeo. Visual de vidro líquido em tons neutros com um toque de rosa, vidro só nas barras e menus, sobre um fundo animado e desfocado, com um orbe de cristal como marca e barra flutuante embaixo no celular. Também abre o Pokémon Showdown dentro da página quando aberto no computador.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Unbounded:wght@600;700;800&family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Unbounded:wght@600;700;800&family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 /* VOICE: Orbe, laboratório de batalha: doce no visual, sério nos números.
@@ -375,7 +375,6 @@ box-shadow:inset 0 1.5px 0 rgb(255 255 255/.55),inset 0 -1px 0 rgb(255 255 255/.
 .top nav.vidro .nl.on,.tabbar.vidro a.on{background:linear-gradient(180deg,#ffe45c,#ffd000)!important;color:#121212!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.8),inset 0 -2px 4px rgb(160 110 0/.35),0 4px 12px -4px rgb(0 0 0/.5)}
 :root.rolou .top nav.vidro,:root.rolou .tabbar.vidro{background:light-dark(linear-gradient(180deg,rgb(30 30 34/.55),rgb(10 10 12/.68)),linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/.04)))!important}
 /* hover dos cartões: sem mancha, só sobe um pouco e a borda acende */
-.pt::after,.tb::after{display:none!important}
 .pt,.tb{transition:transform .5s cubic-bezier(.2,.9,.2,1),box-shadow .5s,border-color .5s}
 .pt:hover,.tb:hover{transform:translateY(-4px);border-color:light-dark(rgb(0 0 0/.18),rgb(255 255 255/.32))!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 26px 46px -24px var(--g-shadow)!important}
 /* lupa de vidro: pequena, pouco zoom, só sobre objetos; o cursor vira um ponto */
@@ -865,42 +864,10 @@ dialog.dx:has(.sdr){max-width:min(1320px,97vw)}
    =================================================================================== */
 html:root{--r-painel:12px;--r-ctl:8px;--r-tag:6px;--marca:#ffd60a;--marca-tx:#1d2025;
  --cur-padrao:auto;--cur-clique:pointer;--cur-texto:text;--cur-ajuda:help;--cur-espera:progress;--cur-mira:crosshair;--cur-mover:move;--cur-pegar:grab;--cur-pegando:grabbing;--cur-proibido:not-allowed;--cur-zoom:zoom-in;--cur-lados:ew-resize;--cur-cimabaixo:ns-resize}
-html:root,html:root[data-theme=light]{--bg:#f3f4f6;--surf:#ffffff;--line:#dfe2e6;--ink:#1d2025;--soft:#5c6570;--chip:#eceef1;--acc:#1d2025;--accbg:#fff3b0;--g-shadow:rgb(15 20 30/.12)}
-@media (prefers-color-scheme:dark){html:root:not([data-theme=light]){--bg:#0f1113;--surf:#171a1e;--line:#2a2f35;--ink:#e7e9ec;--soft:#97a0aa;--chip:#20242a;--acc:#ffd60a;--accbg:rgb(255 214 10/.14);--g-shadow:rgb(0 0 0/.5)}}
-html:root[data-theme=dark]{--bg:#0f1113;--surf:#171a1e;--line:#2a2f35;--ink:#e7e9ec;--soft:#97a0aa;--chip:#20242a;--acc:#ffd60a;--accbg:rgb(255 214 10/.14);--g-shadow:rgb(0 0 0/.5)}
-html:root body{background:var(--bg)!important;color:var(--ink)}
-html:root body::before,html:root body::after{background-image:none!important}
 #lupa,#ponto,.retic,.prisma .aura,.btn-liq .aura{display:none!important}
 html.lupa-on,html.lupa-on *{cursor:auto!important}
-/* superfícies sólidas */
-html:root .card,html:root .vidro,html:root [data-liq]:not(.btn-liq):not(.btn),html:root .glass,html:root .lb-bat.card,html:root .dlg-times .card,html:root dialog>.card{background:var(--surf)!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:var(--r-painel)!important}
-html:root dialog>.card{box-shadow:0 24px 60px -20px var(--g-shadow)!important}
-html:root dialog::backdrop{background:rgb(10 12 15/.55)!important;backdrop-filter:none!important}
-html:root .fmt,html:root #destaques .fmt{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.pt::after,.tb::after{display:none!important}
-/* barra de cima: faixa sólida, não cápsula de vidro */
-html:root .top nav.vidro,html:root .tabbar.vidro{background:var(--surf)!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html:root .tab.on,html:root .nl.on,html:root .tabbar a.on,html:root .tabbar .tab.on{background:var(--marca)!important;color:var(--marca-tx)!important}
-html:root .tab,html:root .nl{border-radius:var(--r-ctl)!important}
-html:root .cfg-g{color:var(--ink)!important}
-/* botões: controles de 8px; principal amarelo; secundário cinza claro */
-html:root .btn,html:root .btn-liq,html:root .btn.g{border-radius:var(--r-ctl)!important;border:1px solid var(--line)!important;background:var(--chip)!important;color:var(--ink)!important;box-shadow:none!important;font-weight:700;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
-html:root .btn:hover,html:root .btn-liq:hover,html:root .btn.g:hover{background:var(--line)!important;color:var(--ink)!important}
-html:root .btn.a,html:root .btn-liq.jogar,html:root .btn-liq.jogar:hover{background:var(--marca)!important;color:var(--marca-tx)!important;border-color:transparent!important}
-html:root .btn-liq.jogar:hover{filter:brightness(.95)}
-html:root .btn-liq::before,html:root .btn-liq::after{display:none!important}
-html:root .btn.sm{border-radius:var(--r-tag)!important}
-html:root input,html:root select,html:root textarea{border-radius:var(--r-ctl)!important;background:var(--bg)!important;border:1px solid var(--line)!important}
-html:root .fmt{border-radius:var(--r-ctl)!important;background:var(--bg)!important;border:1px solid var(--line)!important}
-html:root .fmt.on{border-color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink)!important}
-/* tipografia: caixa normal, largura normal */
-html:root h1,html:root h2,html:root h3{font-family:Archivo,system-ui,sans-serif!important;font-stretch:100%!important;letter-spacing:-.015em!important;text-transform:none!important}
-html:root h2{font-weight:800}html:root h3{font-weight:700}
-html:root body{font-family:Manrope,system-ui,sans-serif}
 /* Início: banner amarelo liso, sem sublinhado desenhado nem palavra destacada */
 .banner .risco{display:none!important}.banner h1 b{font-weight:inherit!important}
-html:root .banner::before{background-image:none!important}
-html:root .vidro::before,html:root .vidro::after,html:root [data-liq]::before,html:root [data-liq]::after,html:root .glass::before,html:root .glass::after{background:none!important;box-shadow:none!important;border:0!important}
 /* lobby no PC: o cartão Batalha nunca encolhe (o botão Procurar partida não pode ficar coberto); em telas baixas some o que é secundário */
 @media (min-width:1100px){html:root #vLobby .lb-col>.lb-bat{flex:none!important;min-height:auto!important}}
 @media (min-width:1100px) and (max-height:900px){#vLobby .lb-col>.lb-site{display:none!important}#vLobby .lb-des .note{display:none}}
@@ -920,6 +887,143 @@ html:root body .mvb.tipo.tipo{background:color-mix(in srgb,var(--tc) 20%,var(--s
 html:root body .mvb.tipo.tipo:hover:not(:disabled){background:color-mix(in srgb,var(--tc) 32%,var(--surf))!important}
 html:root body .mvb.tipo.tipo small{color:var(--soft)!important}
 html:root .mvb{border-radius:var(--r-ctl)!important}
+
+/* ===================================================================================
+   TEMA "ORBE PSP" (12/12/2026). Referências em Documents/Showdown-Claude/referencias-visual.
+   Moldura cromada (PSP, Mac antigo) em volta de telas escuras; números em LCD verde-limão;
+   seleção azul royal com seta rosa; fundo noturno com grade e manchas holográficas;
+   vidro líquido que distorce de verdade (liquido.js) só onde aparece: barra de cima,
+   cartões do topo do Início, player de música e diálogos. Botões com mola.
+   Ponto de restauração: git tag ponto-antes-y2k
+   =================================================================================== */
+html:root:root,html:root:root[data-theme=light],html:root:root[data-theme=dark]{color-scheme:dark!important;
+ --bg:#11132a;--surf:#171a36;--surf2:#1d2142;--ink:#eef0ff;--soft:#a3a8d0;--line:rgb(170 178 240/.18);--chip:rgb(255 255 255/.06);
+ --acc:#c6f04a;--accbg:rgb(198 240 74/.12);--ok:#7ee08a;--okbg:rgb(126 224 138/.14);--bad:#ff6b9a;--badbg:rgb(255 107 154/.14);--warn:#ffc65a;
+ --cromo:linear-gradient(180deg,#fbfbff 0%,#dcdeea 36%,#b3b7cc 60%,#e6e8f1 100%);--cromo-borda:#767b9c;
+ --azul:linear-gradient(180deg,#6f7eff 0%,#3545da 52%,#1f2aa6 100%);--rosa:#ff4fa3;--lcd:#c6f04a;--lcd-bg:#16230a;
+ --holo:linear-gradient(115deg,#b9a7ff,#8ff3ff 30%,#ffc4ee 55%,#c6ffd9 75%,#b9a7ff);
+ --mola:cubic-bezier(.34,1.56,.64,1);--g-shadow:rgb(0 0 0/.55)}
+html:root:root body{background:
+ radial-gradient(42vw 36vw at 6% 2%,rgb(124 98 255/.36),transparent 70%),
+ radial-gradient(36vw 30vw at 96% 16%,rgb(79 216 255/.2),transparent 70%),
+ radial-gradient(48vw 40vw at 72% 106%,rgb(255 79 163/.18),transparent 70%),
+ linear-gradient(rgb(160 170 255/.075) 1px,transparent 1px) 0 0/28px 28px,
+ linear-gradient(90deg,rgb(160 170 255/.075) 1px,transparent 1px) 0 0/28px 28px,
+ #11132a!important;background-attachment:fixed!important;color:var(--ink)!important;font-family:Manrope,system-ui,sans-serif}
+html:root:root body::before,html:root:root body::after{background-image:none!important}
+html:root:root #fundo,html:root:root .veu{display:none!important}
+html:root:root ::selection{background:var(--rosa);color:#fff}
+html:root:root body *{scrollbar-color:#5d6299 transparent;scrollbar-width:thin}
+
+/* títulos: Archivo pesado, sem caixa alta; nos painéis, um LED rosa na frente */
+html:root:root h1,html:root:root h2,html:root:root h3{font-family:Archivo,system-ui,sans-serif!important;font-stretch:100%!important;letter-spacing:-.015em!important;text-transform:none!important;color:var(--ink)}
+html:root:root h2{font-weight:800}html:root:root h3{font-weight:700}
+html:root:root body .card>h2,html:root:root body .card>.lb-tcab>b,html:root:root body .lb-des>b{display:flex;align-items:center;gap:8px}
+html:root:root body .card>h2::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--rosa);box-shadow:0 0 8px var(--rosa),inset 0 1px 0 rgb(255 255 255/.6)}
+
+/* painéis: tela escura dentro de uma moldura cromada */
+html:root:root body :is(.card,.pt,.tb,.graf,.amea,.stat):not(dialog *):not(.bn-card){
+ background:linear-gradient(180deg,#1d2146,#14172f) padding-box,var(--cromo) border-box!important;
+ border:3px solid transparent!important;border-radius:16px!important;
+ box-shadow:0 0 0 1px #3f4470,0 16px 34px -18px rgb(0 0 0/.85),inset 0 0 0 1px rgb(0 0 0/.55),inset 0 1px 0 1px rgb(255 255 255/.06)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--ink)}
+html:root:root body .card .card:not(dialog *){border-width:2px!important;border-radius:12px!important}
+html:root:root body .pt::after,html:root:root body .tb::after{display:none!important}
+
+/* vidro líquido que distorce: só nestes lugares */
+html:root:root body :is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card){background:linear-gradient(180deg,rgb(255 255 255/.15),rgb(255 255 255/.03))!important;border:1px solid rgb(255 255 255/.3)!important;
+ backdrop-filter:var(--liq-url,) blur(1px) saturate(175%) brightness(1.12)!important;-webkit-backdrop-filter:blur(12px) saturate(170%)!important;
+ box-shadow:inset 1.5px 1.5px 1px -.5px rgb(255 255 255/.9),inset -1px -1.5px 1px -.5px rgb(255 255 255/.4),inset 0 0 26px -8px rgb(255 255 255/.45),0 18px 40px -18px rgb(0 0 0/.75)!important}
+html:root:root:not(.refr) body :is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card){backdrop-filter:blur(14px) saturate(170%) brightness(1.08)!important}
+html:root:root.lite body :is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card){background:var(--surf2)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root:root body dialog>.card{background:linear-gradient(180deg,rgb(30 34 72/.78),rgb(20 23 48/.86))!important;border-radius:20px!important;animation:y-pop .5s var(--mola)}
+html:root:root body dialog::backdrop{background:rgb(8 9 24/.55)!important;backdrop-filter:blur(3px)!important}
+@keyframes y-pop{from{opacity:0;transform:scale(.9) translateY(10px)}}
+html:root:root body [data-liq]:not(:is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card))::after{display:none!important}
+html:root:root body [data-liq]:not(:is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card)):not(.btn,.btn-liq,.mvb,.card,.pt,.tb,.graf,.amea,.stat){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+
+/* botões: tecla prateada com mola; principal azul royal com aro holográfico */
+html:root:root body :is(.btn,.btn-liq,.btn.g){border-radius:10px!important;border:1px solid var(--cromo-borda)!important;background:var(--cromo)!important;color:#1b1e3c!important;font-weight:800;
+ text-shadow:0 1px 0 rgb(255 255 255/.8)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgb(0 0 0/.12),0 2px 0 rgb(0 0 0/.4),0 8px 16px -10px rgb(0 0 0/.7)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:transform .4s var(--mola),filter .2s,box-shadow .2s!important}
+html:root:root body :is(.btn,.btn-liq) .ti{color:#3545da!important}
+html:root:root body :is(.btn,.btn-liq):hover:not(:disabled){filter:brightness(1.07);transform:translateY(-2px) scale(1.03)}
+html:root:root body :is(.btn,.btn-liq):active:not(:disabled){transform:translateY(1px) scale(.96)!important;box-shadow:inset 0 2px 5px rgb(0 0 0/.3)!important;transition-duration:.08s!important}
+html:root:root body :is(.btn,.btn-liq):disabled{filter:grayscale(.6) brightness(.8);cursor:not-allowed}
+html:root:root body :is(.btn-liq)::before,html:root:root body :is(.btn-liq)::after{display:none!important}
+html:root:root body :is(.btn.a,.btn-liq.jogar){background:var(--azul) padding-box,var(--holo) border-box!important;border:2px solid transparent!important;color:#fff!important;
+ text-shadow:0 1px 0 rgb(0 0 50/.5)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.55),inset 0 -3px 0 rgb(0 0 0/.25),0 3px 0 #10166a,0 12px 26px -10px #3545da!important}
+html:root:root body :is(.btn.a,.btn-liq.jogar) .ti{color:#fff!important}
+html:root:root body .btn.sm{border-radius:8px!important}
+
+/* abas: seleção azul com seta rosa embaixo */
+html:root:root body :is(.tab,.nl,.tabbar a,.tabbar .tab){border-radius:10px!important;color:var(--ink)!important;transition:transform .4s var(--mola),background .2s!important}
+html:root:root body :is(.tab,.nl):hover{transform:translateY(-1px)}
+html:root:root body :is(.tab.on,.nl.on,.tabbar a.on,.tabbar .tab.on){background:var(--azul)!important;color:#fff!important;position:relative;
+ box-shadow:inset 0 1px 0 rgb(255 255 255/.55),0 0 0 1px #141c74,0 8px 18px -8px #3545da!important}
+html:root:root body :is(.tab.on,.nl.on,.tabbar a.on,.tabbar .tab.on) .ti{color:#fff!important}
+html:root:root body .top :is(.tab.on,.nl.on)::after{content:"";position:absolute;left:50%;bottom:-9px;border:5px solid transparent;border-top-color:var(--rosa);transform:translateX(-50%);filter:drop-shadow(0 0 4px var(--rosa))}
+html:root:root body :is(.cfg-g,.logo,.logo b){color:var(--ink)!important}
+
+/* campos: fenda escura afundada */
+html:root:root body :is(input,select,textarea){background:#0c0e21!important;border:1px solid #3a3f6b!important;border-radius:9px!important;color:var(--ink)!important;box-shadow:inset 0 2px 5px rgb(0 0 0/.55)!important}
+html:root:root body :is(input,select,textarea):focus{border-color:var(--acc)!important;outline:0;box-shadow:inset 0 2px 5px rgb(0 0 0/.55),0 0 0 3px rgb(198 240 74/.2)!important}
+
+/* formatos do lobby: barras de menu prateadas (PSP); a escolhida fica azul */
+html:root:root body #destaques .fmt{background:var(--cromo)!important;color:#1b1e3c!important;border:1px solid var(--cromo-borda)!important;border-radius:10px!important;
+ box-shadow:inset 0 1px 0 #fff,0 2px 0 rgb(0 0 0/.35)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:transform .4s var(--mola)!important}
+html:root:root body #destaques .fmt small{color:#4c5175!important}html:root:root body #destaques .fmt .ti{color:#3545da!important}
+html:root:root body #destaques .fmt:hover{transform:translateX(3px)}
+html:root:root body #destaques .fmt.on{background:var(--azul)!important;color:#fff!important;border-color:#141c74!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 0 0 2px var(--rosa)!important}
+html:root:root body #destaques .fmt.on small{color:rgb(255 255 255/.8)!important}html:root:root body #destaques .fmt.on .ti{color:#fff!important}
+
+/* Início: pôster holográfico no lugar do banner amarelo; números em LCD */
+html:root:root body .banner,html:root:root body .banner::before{background:transparent!important}
+html:root:root body .banner{color:var(--ink)!important}
+html:root:root body .banner h1{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 2px 18px rgb(185 167 255/.35))}
+html:root:root body .banner h1 b,html:root:root body .banner h1 *{color:transparent!important}
+html:root:root body .banner p,html:root:root body .bn-gratis{color:var(--soft)!important;opacity:1!important}
+html:root:root body .bn-card .nums>*{background:var(--lcd-bg)!important;border:1px solid #33461a!important;border-radius:10px!important;box-shadow:inset 0 2px 8px rgb(0 0 0/.7),inset 0 0 0 1px rgb(198 240 74/.08)!important;
+ background-image:repeating-linear-gradient(0deg,rgb(0 0 0/.18) 0 1px,transparent 1px 3px)!important}
+html:root:root body .bn-card .nums b{font-family:VT323,ui-monospace,monospace!important;font-weight:400!important;font-size:46px!important;letter-spacing:.02em!important;color:var(--lcd)!important;text-shadow:0 0 10px rgb(198 240 74/.55)}
+html:root:root body .bn-card .nums small{color:rgb(198 240 74/.7)!important;font-family:VT323,monospace!important;font-size:15px!important}
+html:root:root body .bn-card :is(.time,.tm-mini,.bandeja){background:rgb(0 0 0/.18)!important}
+html:root:root body .fim-grande h2{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+html:root:root body .fim-grande .arena-vidro{background:var(--azul) padding-box,var(--holo) border-box!important;border:2px solid transparent!important;color:#fff!important;box-shadow:0 3px 0 #10166a,0 14px 30px -10px #3545da!important}
+
+/* batalha e lobby: textos de apoio */
+html:root:root body :is(.note,.soft){color:var(--soft)!important}
+
+@media (prefers-reduced-motion:reduce){html:root:root body *{transition-duration:0s!important}html:root:root body dialog>.card{animation:none}}
+/* Orbe PSP: o banner do Início tinha regras próprias mais fortes (tema amarelo) */
+html:root:root.rolou body .banner .btn-liq.jogar,html:root:root body .banner .btn-liq.jogar{background:var(--azul) padding-box,var(--holo) border-box!important;border:2px solid transparent!important;color:#fff!important}
+html:root:root.rolou body .banner .btn-liq.jogar .ti,html:root:root body .banner .btn-liq.jogar .ti{color:#fff!important}
+html:root:root.rolou body .banner .btn-liq:not(.jogar),html:root:root body .banner .btn-liq:not(.jogar){background:var(--cromo)!important;color:#1b1e3c!important;border:1px solid var(--cromo-borda)!important}
+html:root:root.rolou body .banner .btn-liq:not(.jogar) .ti,html:root:root body .banner .btn-liq:not(.jogar) .ti{color:#3545da!important}
+html:root:root body .banner,html:root:root body .bn-card{--soft:#b9bde3;--ink:#eef0ff;--bg:#11132a}
+html:root:root body .bn-card .k{color:#d6d9f5!important}html:root:root body .bn-card .k .ti{color:var(--acc)!important}
+html:root:root body .bn-card .k .lv{background:var(--rosa)!important;color:#fff!important}
+/* Início: estrela holográfica de 4 pontas e uma esfera atrás dos cartões de vidro, para a refração aparecer */
+html:root:root body .bn-stats{position:relative;isolation:isolate}
+html:root:root body .bn-stats::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(420px,70%);aspect-ratio:1;left:18%;top:50%;translate:0 -50%;
+ background:conic-gradient(from 200deg,#b9a7ff,#8ff3ff,#ffc4ee,#c6ffd9,#fff6a8,#b9a7ff);
+ clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:saturate(1.2) drop-shadow(0 0 30px #b9a7ff);rotate:8deg;animation:y-estrela 14s linear infinite}
+html:root:root body .bn-stats::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:170px;aspect-ratio:1;right:-30px;bottom:-40px;border-radius:50%;
+ background:radial-gradient(circle at 32% 28%,#fff 0 6%,#ffc4ee 20%,#8f7bff 55%,#2b2070 100%);box-shadow:0 0 60px -10px #8f7bff}
+@keyframes y-estrela{to{rotate:368deg}}
+@media (prefers-reduced-motion:reduce){html:root:root body .bn-stats::before{animation:none}}
+/* player de música: vidro mais escuro para o texto dele continuar legível sobre o chat */
+html:root:root body #musica{background:linear-gradient(180deg,rgb(30 34 72/.62),rgb(16 18 40/.74))!important}
+html:root:root body #musica :is(b,span,small,div){text-shadow:0 1px 2px rgb(0 0 0/.6)}
+/* abas da coluna da batalha e filtros: mesma seleção azul */
+html:root:root body .bt-tabs button[aria-selected=true],html:root:root body :is(.filtros button.on,.pf-cats .on,[data-pfa].on){background:var(--azul)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 0 0 1px #141c74!important}
+html:root:root body .bt-tabs button{transition:transform .4s var(--mola)}html:root:root body .bt-tabs button:active{transform:scale(.94)}
+/* diálogos: a lente continua distorcendo na borda, mas o meio desfoca mais para o texto ficar legível */
+html:root:root body dialog>.card{background:linear-gradient(180deg,rgb(30 34 72/.82),rgb(18 20 44/.9))!important;backdrop-filter:var(--liq-url,) blur(18px) saturate(160%)!important}
+html:root:root:not(.refr) body dialog>.card{backdrop-filter:blur(18px) saturate(160%)!important}
+html:root:root body .aj-p{background:rgb(10 12 30/.55)!important;border:1px solid rgb(170 178 240/.14)}
+/* Perfil em tela baixa: personagem do topo menor para a grade e as partidas caberem sem rolar */
+@media (min-width:1100px) and (max-height:780px){html:root:root body .pf-av{width:78px!important;height:78px!important;border-radius:16px!important}html:root:root body .pf-av img{width:66px!important;height:66px!important}html:root:root body .pf-cab{padding-block:8px!important}html:root:root body .pf-cab h2{font-size:20px!important;margin:0!important}html:root:root body .pf-cab .btn{min-height:34px!important;padding-block:4px!important}}
 
 .est{margin:0 0 14px}.est summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;cursor:pointer}.est summary b{display:flex;gap:6px;align-items:center}
 .eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px}.eg h3{margin:0 0 8px;font-size:15px}
@@ -1998,9 +2102,9 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
 (() => {
   const H = document.documentElement;
   const temUrl = /Chrome|Chromium|Edg\//.test(navigator.userAgent) && !/Firefox/.test(navigator.userAgent);
-  const salvo = localStorage.getItem('orbe-liquido');
+  const salvo = localStorage.getItem('orbe-vidro');
   /* padrão: alto desempenho (vidro desligado); o vidro só liga se a pessoa escolher */
-  let ligado = salvo === '1';
+  let ligado = salvo !== '0';
   const aplicaModo = () => { H.classList.toggle('lite', !ligado); H.classList.toggle('liq', ligado); H.classList.toggle('refr', ligado && temUrl) };
   aplicaModo();
 
@@ -2138,7 +2242,7 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
     const b = e.target.closest && e.target.closest('[data-liq-sw]'); if (!b) return; define(!ligado);
   });
   function define(v) {
-    if (v === ligado) return; ligado = v; localStorage.setItem('orbe-liquido', ligado ? '1' : '0'); aplicaModo();
+    if (v === ligado) return; ligado = v; localStorage.setItem('orbe-vidro', ligado ? '1' : '0'); aplicaModo();
     document.querySelectorAll('[data-liq-sw]').forEach(x => x.setAttribute('aria-checked', ligado));
     if (ligado) bloop(true);
     for (const m of molas.values()) { m.tx = m.ty = 0; m.ts = 1 } anima();
@@ -2151,7 +2255,7 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
   chaves(); registra();
   /* aviso único: existe um modo mais bonito (vidro líquido), desligado por padrão para não pesar */
   if (salvo === null && !localStorage.getItem('orbe-dica-bonito')) setTimeout(() => {
-    if (ligado || localStorage.getItem('orbe-liquido') !== null) return;
+    if (ligado || localStorage.getItem('orbe-vidro') !== null) return;
     const d = document.createElement('div'); d.className = 'dica-bonito'; d.setAttribute('role', 'status');
     d.innerHTML = '<span class="ti ti-sparkles"><\/span><div><b>Quer o Orbe mais bonito?<\/b><span>O vidro líquido vem desligado para o site ficar leve. Dá para ligar agora ou quando quiser na engrenagem ⚙.<\/span><\/div><button data-b="sim">Deixar bonito<\/button><button data-b="nao" aria-label="Agora não">Agora não<\/button>';
     const st = document.createElement('style');

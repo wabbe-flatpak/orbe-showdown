@@ -50,3 +50,14 @@ Referência de postura: sites de jogo que as pessoas usam todo dia (lichess, Smo
 - **Superfícies:** sólidas, borda de 1px, sem desfoque, sem reflexo; sombra só em coisas que flutuam (diálogos, menus).
 - **Movimento:** só em resposta a uma ação (abrir, trocar de aba, confirmar). Sem lupa, sem cursor próprio, sem efeitos de fundo.
 - **Texto:** frases simples, sem palavra destacada, sem "·" como cola.
+
+## Tema atual: "Orbe PSP" (12/12/2026, mesmo dia)
+O visual liso não agradou. Pedido: juntar 2000s com coisas atuais (vidro líquido que distorce de verdade, mola, transparência). Referências em `Documents/Showdown-Claude/referencias-visual` (fora do repositório, não publicar).
+
+- **Fundo:** noite índigo `#11132a` com grade fina e manchas holográficas (lilás, ciano, rosa).
+- **Painéis:** tela escura dentro de moldura cromada prateada (PSP, Mac antigo).
+- **Seleção:** azul royal em degradê (menu do Dissidia) com seta rosa `#ff4fa3`.
+- **Números:** tela LCD verde-limão `#c6f04a` com fonte VT323 (softsignal).
+- **Botões:** tecla prateada com mola; principal azul com aro holográfico.
+- **Vidro líquido real** (liquido.js, refração por mapa de deslocamento, só no Chrome/Edge): barra de cima, barra de baixo no celular, cartões do topo do Início (sobre uma estrela holográfica de 4 pontas), player de música e diálogos. Ligado por padrão (chave `orbe-vidro`); dá para desligar em Configurações > Alto desempenho.
+- **Restaurar:** `git checkout ponto-antes-y2k -- tema.css jogar.html liquido.js template.html` e rodar `build.py`.
