@@ -868,7 +868,8 @@ html:root[data-estilo=sinal]{--cur-padrao:auto;--cur-clique:pointer;--cur-texto:
 html[data-estilo=sinal] #lupa,html[data-estilo=sinal] #ponto,html[data-estilo=sinal] .retic,html[data-estilo=sinal] .prisma .aura,html[data-estilo=sinal] .btn-liq .aura{display:none!important}
 html[data-estilo=sinal].lupa-on,html[data-estilo=sinal].lupa-on *{cursor:auto!important}
 /* superfícies sólidas */
-html[data-estilo=sinal] .pt::after,html[data-estilo=sinal] .tb::after{display:none!important}
+/* sem a mancha colorida que aparecia nos cartões ao passar o mouse (nos dois temas) */
+.pt::after,.tb::after{display:none!important}
 /* barra de cima: faixa sólida, não cápsula de vidro */
 /* botões: controles de 8px; principal amarelo; secundário cinza claro */
 /* tipografia: caixa normal, largura normal */
