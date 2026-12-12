@@ -72,3 +72,5 @@ Pedido: tirar as referências holográficas (cartão e pôsteres) e seguir a fam
 - **Vidro líquido real:** barra de cima/baixo, cartões do Início (sobre um mostrador de sinal com ponteiro rosa), player e diálogos, como plástico creme translúcido.
 - **Restaurar:** tag `ponto-orbe-psp` (azul/holo) ou `ponto-antes-y2k` (sóbrio).
 - **Referências novas do Pinterest (06 a 12 na pasta):** player de música virou um Winamp (tela LCD com título, tempo e equalizador em VT323, botões redondos de metal, play rosa); títulos dos painéis viraram plaquinhas de metal; ratings do "Ao vivo" em LCD, em barras de canto cortado.
+- **Versão escura** (Tema = Escuro, ou Automático com o aparelho no escuro): aparelho grafite, moldura de metal escuro, painéis verde-oliva; LCD e rosa iguais. Claro = creme.
+- **Player:** sem efeito gelatina (só se move e quica), compacto (capa 84px, controles e volume curto na mesma linha), botão de recolher sempre visível no canto.

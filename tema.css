@@ -814,3 +814,79 @@ html:root:root body .cfg input[type=range]:not(#_){accent-color:#e4467c}
 html:root:root body .cfg [data-lang]:not(#_){background:var(--metal)!important;color:#263020!important;border:1px solid var(--metal-borda)!important;box-shadow:inset 0 1px 0 #fff,0 1px 0 rgb(40 48 30/.35)!important;backdrop-filter:none!important}
 html:root:root body .cfg [data-lang][aria-checked=true]:not(#_){background:var(--lcd-bg)!important;color:var(--lcd)!important;border-color:var(--lcd-borda)!important;box-shadow:inset 0 2px 6px rgb(0 0 0/.6)!important}
 html:root:root body .cfg :is(.cfg-l,.cfg-x):hover:not(#_){background:rgb(60 72 40/.08)!important}
+
+/* ===== Orbe Sinal ESCURO: aparelho grafite (moldura de metal escuro, telas verde-oliva), mesmas telas LCD e rosa.
+   Vale com Tema = Escuro, ou Automático quando o aparelho está no escuro. Claro = versão creme. ===== */
+html:root:root[data-theme=dark]{color-scheme:dark!important;--surf:#262d22;--surf2:#1f251c;--creme-claro:#2e3629;--papel:#262d22;--ink:#e6e3cd;--soft:#a3aa92;
+ --line:rgb(200 220 160/.14);--chip:rgb(200 220 160/.07);--acc:#ff6f9c;--accbg:rgb(255 111 156/.14);--amar:#ff6f9c;--amar-rgb:255 111 156;--ok:#9ad45a;--bad:#ff6b88;
+ --gun:linear-gradient(180deg,#5d6656 0%,#3c4437 45%,#2b3127 70%,#4a5244 100%)}
+html:root:root[data-theme=dark] body{background:linear-gradient(rgb(205 225 170/.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgb(205 225 170/.045) 1px,transparent 1px) 0 0/24px 24px,#101513!important;background-attachment:fixed!important}
+html:root:root[data-theme=dark] body :is(.card,.pt,.tb,.graf,.amea,.stat):not(dialog *):not(.bn-card){background:linear-gradient(180deg,#2e3629,#262d22 30%,#1f251c) padding-box,var(--gun) border-box!important;
+ box-shadow:0 0 0 1px #11150f,0 14px 30px -16px rgb(0 0 0/.9),inset 0 1px 0 rgb(255 255 255/.07)!important}
+html:root:root[data-theme=dark] body .card>h2:not(:has(button,a,.btn,select,input)){background:var(--gun);border-color:#11150f;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 1px 0 rgb(0 0 0/.4)}
+html:root:root[data-theme=dark] body :is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card){background:linear-gradient(180deg,rgb(46 54 41/.6),rgb(24 29 22/.55))!important;border-color:rgb(255 255 255/.16)!important;
+ box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.45),inset 0 0 22px -10px rgb(255 255 255/.25),0 0 0 1px rgb(0 0 0/.5),0 16px 36px -16px rgb(0 0 0/.9)!important}
+html:root:root[data-theme=dark] body :is(.top nav.vidro,.tabbar.vidro,#musica,.bn-card):not(#_){background:linear-gradient(180deg,rgb(46 54 41/.62),rgb(24 29 22/.58)) padding-box,var(--gun) border-box!important}
+html:root:root[data-theme=dark] body #musica:not(#_){background:linear-gradient(180deg,rgb(46 54 41/.8),rgb(24 29 22/.82)) padding-box,var(--gun) border-box!important;--soft:#a3aa92}
+html:root:root[data-theme=dark] body #musica :is(.mp-min,.mp-vol,.mp-capa .ti){color:var(--ink)!important}
+html:root:root[data-theme=dark] body .top nav.vidro .logo{color:var(--ink)!important}
+html:root:root[data-theme=dark] body dialog>.card{background:linear-gradient(180deg,rgb(40 47 36/.9),rgb(26 31 24/.94))!important}
+html:root:root[data-theme=dark] body .aj-p{background:rgb(0 0 0/.25)!important}
+html:root:root[data-theme=dark] body :is(.cfg,.pk-menu):not(#_){background:linear-gradient(180deg,rgb(40 47 36/.96),rgb(28 33 25/.97)) padding-box,var(--gun) border-box!important;--vl:rgb(255 255 255/.05);--vl2:rgb(255 255 255/.08);box-shadow:0 0 0 1px #11150f,0 24px 48px -18px rgb(0 0 0/.9)!important}
+html:root:root[data-theme=dark] body .cfg-seg:not(#_){background:rgb(0 0 0/.25)!important}
+html:root:root[data-theme=dark] body .cfg-sw:not(#_){background:#4a5244!important}
+html:root:root[data-theme=dark] body .pk-menu a .ti:not(#_){color:var(--soft)!important}
+html:root:root[data-theme=dark] body :is(input,select,textarea){background:#141a12!important;border-color:#4b5443!important;box-shadow:inset 0 2px 4px rgb(0 0 0/.6)!important}
+html:root:root[data-theme=dark] body :is(#chMsgs,.lb-msgs,.sd-log,#vBatalha) b[style*="hsl("]{filter:none}
+html:root:root[data-theme=dark] body #chMsgs .ch-html{background:rgb(255 255 255/.06)!important;box-shadow:none!important}
+html:root:root[data-theme=dark] body .bn-card{--ink:#e6e3cd;--soft:#a3aa92}
+html:root:root[data-theme=dark] body .bn-card .k{color:#d6d3bd!important}
+html:root:root[data-theme=dark] body .bn-card :is(.time,.tm-mini,.bandeja){background:rgb(0 0 0/.22)!important}
+html:root:root[data-theme=dark] body #vivoL a{background:var(--gun)!important;border-color:#11150f!important}
+@media (prefers-color-scheme:dark){
+html:root:root:not([data-theme=light]){color-scheme:dark!important;--surf:#262d22;--surf2:#1f251c;--creme-claro:#2e3629;--papel:#262d22;--ink:#e6e3cd;--soft:#a3aa92;
+ --line:rgb(200 220 160/.14);--chip:rgb(200 220 160/.07);--acc:#ff6f9c;--accbg:rgb(255 111 156/.14);--amar:#ff6f9c;--amar-rgb:255 111 156;--ok:#9ad45a;--bad:#ff6b88;
+ --gun:linear-gradient(180deg,#5d6656 0%,#3c4437 45%,#2b3127 70%,#4a5244 100%)}
+html:root:root:not([data-theme=light]) body{background:linear-gradient(rgb(205 225 170/.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgb(205 225 170/.045) 1px,transparent 1px) 0 0/24px 24px,#101513!important;background-attachment:fixed!important}
+html:root:root:not([data-theme=light]) body :is(.card,.pt,.tb,.graf,.amea,.stat):not(dialog *):not(.bn-card){background:linear-gradient(180deg,#2e3629,#262d22 30%,#1f251c) padding-box,var(--gun) border-box!important;
+ box-shadow:0 0 0 1px #11150f,0 14px 30px -16px rgb(0 0 0/.9),inset 0 1px 0 rgb(255 255 255/.07)!important}
+html:root:root:not([data-theme=light]) body .card>h2:not(:has(button,a,.btn,select,input)){background:var(--gun);border-color:#11150f;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 1px 0 rgb(0 0 0/.4)}
+html:root:root:not([data-theme=light]) body :is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card){background:linear-gradient(180deg,rgb(46 54 41/.6),rgb(24 29 22/.55))!important;border-color:rgb(255 255 255/.16)!important;
+ box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.45),inset 0 0 22px -10px rgb(255 255 255/.25),0 0 0 1px rgb(0 0 0/.5),0 16px 36px -16px rgb(0 0 0/.9)!important}
+html:root:root:not([data-theme=light]) body :is(.top nav.vidro,.tabbar.vidro,#musica,.bn-card):not(#_){background:linear-gradient(180deg,rgb(46 54 41/.62),rgb(24 29 22/.58)) padding-box,var(--gun) border-box!important}
+html:root:root:not([data-theme=light]) body #musica:not(#_){background:linear-gradient(180deg,rgb(46 54 41/.8),rgb(24 29 22/.82)) padding-box,var(--gun) border-box!important;--soft:#a3aa92}
+html:root:root:not([data-theme=light]) body #musica :is(.mp-min,.mp-vol,.mp-capa .ti){color:var(--ink)!important}
+html:root:root:not([data-theme=light]) body .top nav.vidro .logo{color:var(--ink)!important}
+html:root:root:not([data-theme=light]) body dialog>.card{background:linear-gradient(180deg,rgb(40 47 36/.9),rgb(26 31 24/.94))!important}
+html:root:root:not([data-theme=light]) body .aj-p{background:rgb(0 0 0/.25)!important}
+html:root:root:not([data-theme=light]) body :is(.cfg,.pk-menu):not(#_){background:linear-gradient(180deg,rgb(40 47 36/.96),rgb(28 33 25/.97)) padding-box,var(--gun) border-box!important;--vl:rgb(255 255 255/.05);--vl2:rgb(255 255 255/.08);box-shadow:0 0 0 1px #11150f,0 24px 48px -18px rgb(0 0 0/.9)!important}
+html:root:root:not([data-theme=light]) body .cfg-seg:not(#_){background:rgb(0 0 0/.25)!important}
+html:root:root:not([data-theme=light]) body .cfg-sw:not(#_){background:#4a5244!important}
+html:root:root:not([data-theme=light]) body .pk-menu a .ti:not(#_){color:var(--soft)!important}
+html:root:root:not([data-theme=light]) body :is(input,select,textarea){background:#141a12!important;border-color:#4b5443!important;box-shadow:inset 0 2px 4px rgb(0 0 0/.6)!important}
+html:root:root:not([data-theme=light]) body :is(#chMsgs,.lb-msgs,.sd-log,#vBatalha) b[style*="hsl("]{filter:none}
+html:root:root:not([data-theme=light]) body #chMsgs .ch-html{background:rgb(255 255 255/.06)!important;box-shadow:none!important}
+html:root:root:not([data-theme=light]) body .bn-card{--ink:#e6e3cd;--soft:#a3aa92}
+html:root:root:not([data-theme=light]) body .bn-card .k{color:#d6d3bd!important}
+html:root:root:not([data-theme=light]) body .bn-card :is(.time,.tm-mini,.bandeja){background:rgb(0 0 0/.22)!important}
+html:root:root:not([data-theme=light]) body #vivoL a{background:var(--gun)!important;border-color:#11150f!important}
+}
+/* player compacto (12/12/2026): capa menor, controles e volume na mesma linha, volume curto sem o número;
+   botão de recolher sempre visível no canto (funciona tocando ou parado) */
+html:root:root body #musica:not(#_){width:400px;padding:10px;gap:10px;border-radius:20px}
+html:root:root body #musica:not(.min) .mp-capa{width:84px;height:84px;border-radius:12px}
+html:root:root body #musica .mp-info{grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center}
+html:root:root body #musica .mp-lcd{grid-column:1/-1}
+html:root:root body #musica .mp-ctl{gap:4px;margin:0;justify-content:flex-start}
+html:root:root body #musica .mp-ctl button:not(#_){width:30px;height:30px;font-size:15px}
+html:root:root body #musica .mp-ctl .mp-play:not(#_){width:36px;height:36px;font-size:20px}
+html:root:root body #musica .mp-vol{margin:0;gap:4px;min-width:0}
+html:root:root body #musica .mp-vol button:not(#_){width:24px;height:24px;font-size:13px;flex:none}
+html:root:root body #musica .mp-vol input{min-width:0;width:100%;height:14px}
+html:root:root body #musica .mp-vol #mpVn{display:none}
+html:root:root body #musica .mp-min:not(#_){opacity:1!important;top:-9px;right:-9px;width:24px;height:24px;font-size:13px;z-index:2}
+html:root:root body #musica.min:not(#_){width:280px}
+html:root:root body #musica.min .mp-mini:not(#_){width:34px;height:34px;font-size:18px}
+@media (max-width:480px){html:root:root body #musica:not(#_){width:auto}html:root:root body #musica .mp-info{grid-template-columns:1fr}}
+html:root:root body #musica .mp-min:not(#_){background:var(--metal)!important;color:#2f3926!important;border:1px solid var(--metal-borda)!important;border-radius:50%;box-shadow:inset 0 1px 0 #fff,0 2px 4px rgb(0 0 0/.45)!important}
+html:root:root body input:is([type=range],[type=checkbox],[type=radio]):not(#_){background:none!important;border:0!important;box-shadow:none!important;padding:0}

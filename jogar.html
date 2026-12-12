@@ -812,7 +812,7 @@ body.sel-aberto{overflow:hidden}
  .sel-h{padding-top:4px}.sel-op{min-height:58px}
 }
 </style>
-<link rel="stylesheet" href="tema.css?v=38">
+<link rel="stylesheet" href="tema.css?v=42">
 <script src="tema.js?v=11" defer></script>
 </head>
 <body>
@@ -1542,7 +1542,8 @@ $('#vivoAtt').onclick=vivoPede;setInterval(()=>{if(!$('#vLobby').classList.conta
   const cx=Math.max(-.55,Math.min(.7,G.sx)),cy=Math.max(-.55,Math.min(.7,G.sy));
   el.style.transformOrigin=G.o||'';el.style.transform=`scale(${1+cx},${1+cy})`;
   if(Math.abs(G.sx)+Math.abs(G.sy)+Math.abs(G.vx)+Math.abs(G.vy)>.002||ar||F)requestAnimationFrame(gel);else{el.style.transform='';el.style.transformOrigin='';G.o='';G.on=false}};
- const anima=()=>{if(!G.on){G.on=true;requestAnimationFrame(gel)}};
+ /* gelatina desligada a pedido (12/12/2026): o player só se move, sem esticar */
+ const anima=()=>{};
  const empurra=(dx,dy)=>{const ax=Math.abs(dx),ay=Math.abs(dy);G.o='';G.tx=Math.min(.12,ax/110)-Math.min(.06,ay/220);G.ty=Math.min(.12,ay/110)-Math.min(.06,ax/220);anima()};
  el.addEventListener('pointerdown',e=>{if(e.target.closest('button,.mp-bar,.mp-vol'))return;e.preventDefault();F=null;am=[{x:e.clientX,y:e.clientY,t:performance.now()}];const r=el.getBoundingClientRect();ar={dx:e.clientX-r.left,dy:e.clientY-r.top};G.px=e.clientX;G.py=e.clientY;el.classList.add('arrasta');el.setPointerCapture(e.pointerId)});
  el.addEventListener('pointermove',e=>{if(!ar)return;el.style.left=(e.clientX-ar.dx)+'px';el.style.top=(e.clientY-ar.dy)+'px';prende();empurra(e.clientX-G.px,e.clientY-G.py);const t=performance.now();am.push({x:e.clientX,y:e.clientY,t});while(am.length>2&&t-am[0].t>90)am.shift();G.px=e.clientX;G.py=e.clientY});
