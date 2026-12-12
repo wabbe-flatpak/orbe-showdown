@@ -930,6 +930,9 @@ const NATS=['Adamant','Bashful','Bold','Brave','Calm','Careful','Docile','Gentle
 const ST=['hp','atk','def','spa','spd','spe'],STN={hp:'HP',atk:'Atk',def:'Def',spa:'SpA',spd:'SpD',spe:'Spe'};
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)};
 let ULT_REPLAY='';
+/* link do replay desta partida: o que o servidor mandou (pode ter senha, se for privado) ou o endereço padrão pelo id da sala */
+async function copiaReplay(sala,bt){const id=sala.replace(/^battle-/,''),u=ULT_REPLAY&&ULT_REPLAY.includes(id)?ULT_REPLAY:'https://replay.pokemonshowdown.com/'+id;
+ try{await navigator.clipboard.writeText(u);toast('Link do replay copiado');if(bt){const h=bt.innerHTML;bt.innerHTML='<span class="ti ti-check"></span>Copiado';setTimeout(()=>bt.innerHTML=h,1800)}}catch(e){prompt('Copie o link do replay:',u)}}
 const aviso=t=>{t=t.replace(/^\|html\|/,'').replace(/\s*Copy\s*$/,'').replace(/&amp;/g,'&');$('#dlgTx').innerHTML=esc(t).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);dlg.showModal()};
 
 /* ---------- sprites ---------- */
@@ -1696,7 +1699,7 @@ function analisar(sala){const b=B[sala];if(!b)return;const pos=Object.keys(b.ati
  localStorage.setItem('orbe-analisar',JSON.stringify({a:m(pos.find(x=>x.startsWith(b.eu))),b:m(pos.find(x=>!x.startsWith(b.eu)))}));location.href='index.html#calc'}
 const PRECISA_ALVO=new Set(['normal','any','adjacentFoe','adjacentAlly','adjacentAllyOrSelf']);
 function desenharControles(b){const C=$('#ctr'),r=b.req;
- if(b.fim){C.innerHTML=`<div class="row"><b>Fim da partida.</b><button class="btn-liq jogar" data-liq="999" onclick="novaPartida('${b.sala}')"><span class="ti ti-swords"></span>Procurar nova partida</button><button class="btn" onclick="revanche('${b.sala}')"><span class="ti ti-refresh"></span>Revanche</button><button class="btn" onclick="ULT_REPLAY?open(ULT_REPLAY,'_blank','noopener'):enviar('${b.sala}','/savereplay')" title="O replay é salvo sozinho; clique para abrir"><span class="ti ti-cloud-check"></span>Replay salvo</button><button class="btn" onclick="analisar('${b.sala}')"><span class="ti ti-calculator"></span>Analisar</button><button class="btn-liq mag" data-liq="999" onclick="sair('${b.sala}')"><span class="ti ti-arrow-back-up"></span>Voltar ao lobby</button></div>`;return}
+ if(b.fim){C.innerHTML=`<div class="row"><b>Fim da partida.</b><button class="btn-liq jogar" data-liq="999" onclick="novaPartida('${b.sala}')"><span class="ti ti-swords"></span>Procurar nova partida</button><button class="btn" onclick="revanche('${b.sala}')"><span class="ti ti-refresh"></span>Revanche</button><button class="btn" onclick="ULT_REPLAY?open(ULT_REPLAY,'_blank','noopener'):enviar('${b.sala}','/savereplay')" title="O replay é salvo sozinho; clique para abrir"><span class="ti ti-cloud-check"></span>Replay salvo</button><button class="btn" onclick="copiaReplay('${b.sala}',this)" title="Copiar o link do replay"><span class="ti ti-copy"></span>Copiar replay</button><button class="btn" onclick="analisar('${b.sala}')"><span class="ti ti-calculator"></span>Analisar</button><button class="btn-liq mag" data-liq="999" onclick="sair('${b.sala}')"><span class="ti ti-arrow-back-up"></span>Voltar ao lobby</button></div>`;return}
  if(!r||r.wait){C.innerHTML='<p class="soft" style="margin:0">Aguardando o oponente…</p>';return}
  const side=r.side.pokemon;
  if(r.teamPreview&&b.escolha.length>=99){const sd=r.side.pokemon,ok=b.ordemOk||[];/* pronto: só os escolhidos, na ordem, sem as outras opções */
