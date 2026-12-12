@@ -33,10 +33,18 @@
     f.onload = () => { const w = f.contentWindow; try { w.SD.nova(k, (LIN[k] || []).slice()); w.BattleSound.setMute(true); m.ok = true; } catch (e) {} };
     f.src = 'sd-cena.html?v=11'; return m; }
 
+  /* no lobby: aviso com atalho de volta para as partidas abertas */
+  const volta = document.createElement('div'); volta.className = 'bt-volta'; volta.hidden = true; document.getElementById('vLobby')?.prepend(volta);
+  volta.onclick = e => { const b = e.target.closest('[data-k]'); if (b) { salaAtiva = b.dataset.k; mostrar('batalha'); desenharBatalha(); desenha(); } };
   function desenha() {
     const ks = Object.keys(B);
+    $$('.tbat').forEach(x => x.classList.toggle('hide', !ks.length));
+    if (!salaAtiva && ks.length) salaAtiva = ks[0];
+    const vivas = ks.filter(k => !B[k].fim);
+    volta.hidden = !vivas.length;
+    volta.innerHTML = vivas.map(k => `<button class="btn-liq jogar" data-k="${esc(k)}"><span class="ti ti-swords"></span>Voltar para a partida: <b translate="no">${esc(nome(k))}</b>${suaVez(k) ? ' <em>sua vez</em>' : ''}</button>`).join('');
     abas.hidden = ks.length < 2;
-    abas.innerHTML = ks.map(k => `<button role="tab" aria-selected="${k === salaAtiva}" data-k="${esc(k)}"${suaVez(k) && k !== salaAtiva ? ' class="vez"' : ''}><i class="ti ti-${B[k].fim ? 'flag' : 'swords'}"></i><span translate="no">${esc(nome(k))}</span>${suaVez(k) && k !== salaAtiva ? '<em>sua vez</em>' : ''}</button>`).join('');
+    abas.innerHTML = ks.map(k => `<button role="tab" aria-selected="${k === salaAtiva}" data-k="${esc(k)}"${suaVez(k) && k !== salaAtiva ? ' class="vez"' : ''}><i class="ti ti-${B[k].fim ? 'flag' : 'swords'}"></i><span translate="no">${esc(nome(k))}</span>${suaVez(k) && k !== salaAtiva ? '<em>sua vez</em>' : ''}${B[k].fim ? `<i class="ti ti-x bt-x" data-x="${esc(k)}" title="Fechar esta partida" aria-label="Fechar"></i>` : ''}</button>`).join('');
     const outras = ks.filter(k => k !== salaAtiva);
     for (const k of Object.keys(MINI)) if (!outras.includes(k)) { MINI[k].el.remove(); delete MINI[k]; }
     vb.classList.toggle('com-lado', outras.length > 0);
@@ -46,7 +54,7 @@
       m.el.querySelector('b').textContent = nome(k); m.el.querySelector('small').textContent = B[k].fim ? 'Acabou' : suaVez(k) ? 'Sua vez!' : 'Turno ' + (B[k].turno || 0);
       m.el.classList.toggle('vez', suaVez(k)); }
   }
-  abas.onclick = e => { const b = e.target.closest('[data-k]'); if (b) traz(b.dataset.k); };
+  abas.onclick = e => { const x = e.target.closest('[data-x]'); if (x) { e.stopPropagation(); sair(x.dataset.x); return; } const b = e.target.closest('[data-k]'); if (b) traz(b.dataset.k); };
   lado.onclick = e => { const b = e.target.closest('.bt-mini'); if (b) traz(b.dataset.k); };
-  setInterval(() => { if (Object.keys(B).length > 1) desenha(); }, 1500);
+  setInterval(() => { if (Object.keys(B).length) desenha(); }, 1500);
 })();
