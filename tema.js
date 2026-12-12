@@ -247,6 +247,11 @@
       ${fino ? linha('lente', 'Lente do mouse', 'O ponto de vidro no lugar do cursor e a lupa segurando Shift.') : ''}
       ${linha('som', 'Sons dos botões', 'O “bloop” ao apertar os botões de vidro.')}
       ${document.getElementById('campo') ? `<div class="cfg-t"><b>Som da batalha</b><small>Vale para as batalhas e replays da Arena.</small></div>${linha('bmus', 'Música', 'A música do Showdown durante a batalha.')}${linha('bsfx', 'Efeitos sonoros', 'Golpes, gritos e sons da batalha.')}${linha('atimer', 'Ligar o timer sozinho', 'Liga o cronômetro do Showdown no começo de cada batalha sua.')}<label class="cfg-l cfg-vol"><span><b>Volume</b></span><input type="range" min="0" max="100" data-bvol aria-label="Volume da batalha"></label>` : ''}`;
+    /* Personalização dentro das Configurações (mesmo painel do site; o Tema já fica lá em cima) */
+    p.insertAdjacentHTML('beforeend', `<details class="cfg-pers"><summary class="cfg-t"><b><i class="ti ti-palette"></i> Personalização</b><small>Cor, fonte, tamanho, cantos, fundo e wallpaper.</small></summary><div class="cfg-pers-c"></div><button class="cfg-l cfg-reset" id="ps-reset"><span><b>Voltar ao padrão</b></span><i class="ti ti-restore"></i></button></details>`);
+    const pers = () => { const d = p.querySelector('.cfg-pers'); if (!d || !d.open || !window.OrbePers) return; const c = d.querySelector('.cfg-pers-c'), y = p.scrollTop;
+      c.innerHTML = OrbePers.secoes(); c.querySelectorAll('[data-pstema]').forEach(b => { const s = b.closest('.ps-sec'); if (s) s.remove(); }); c.querySelectorAll('.note a[data-cfg]').forEach(a => a.closest('.note').remove()); p.scrollTop = y; };
+    p.querySelector('.cfg-pers').addEventListener('toggle', pers); addEventListener('orbe-pers-ui', pers);
     document.body.append(p);
     const aud = () => Object.assign({mus: false, sfx: true, vol: 40}, (() => { try { return JSON.parse(L.getItem('orbe-sd-audio') || '{}'); } catch (e) { return {}; } })());
     const audGrava = o => { L.setItem('orbe-sd-audio', JSON.stringify(Object.assign(aud(), o))); dispatchEvent(new Event('orbe-sd-audio')); };
@@ -274,7 +279,7 @@
     p.addEventListener('click', e => {
       if (e.target.closest('.cfg-x')) return abre(false);
       const b = e.target.closest('.cfg-l[data-k]'), tm = e.target.closest('[data-tema]');
-      if (tm) aplicaTema(tm.dataset.tema);
+      if (tm) { aplicaTema(tm.dataset.tema); dispatchEvent(new Event('orbe-pers-ui')); }
       const lg = e.target.closest('[data-lang]'); if (lg && lg.dataset.lang !== (L.getItem('orbe-idioma') || ((navigator.languages||[navigator.language||'']).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>['pt','en','es','fr','de','it','ja','ko','zh'].includes(l))||'en'))) { L.setItem('orbe-idioma', lg.dataset.lang); dispatchEvent(new Event('orbe-idioma')); setTimeout(() => location.reload(), 150); }
       if (b) {
         const k = b.dataset.k;
