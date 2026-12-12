@@ -574,3 +574,51 @@ dialog.dx:has(.sdr){max-width:min(1320px,97vw)}
 .bn-gratis{margin:12px 0 0!important;font-size:13px!important;opacity:.8;display:flex;align-items:center;gap:6px}
 /* PC: detalhe do Histórico mais largo e dossiê em colunas, para caber sem rolar */
 @media(min-width:1100px){.hs-wrap{grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr)}.hs-det{grid-template-columns:minmax(0,.8fr) minmax(0,2fr)}.hs-det .ds-det{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.hs-det img{width:24px;height:24px}.hs-det .ds-k{margin-top:2px}.hs-det{padding:10px 14px;row-gap:3px}.hs-det .btn{padding-block:5px}}
+
+/* ===================================================================================
+   REFORMA "site de verdade" (12/12/2026, ver DESIGN.md)
+   Superfícies sólidas com borda de 1px, raios com hierarquia, amarelo só como marca,
+   títulos em caixa normal, sem lupa/cursor próprio/vidro/efeitos de fundo.
+   =================================================================================== */
+html:root{--r-painel:12px;--r-ctl:8px;--r-tag:6px;--marca:#ffd60a;--marca-tx:#1d2025;
+ --cur-padrao:auto;--cur-clique:pointer;--cur-texto:text;--cur-ajuda:help;--cur-espera:progress;--cur-mira:crosshair;--cur-mover:move;--cur-pegar:grab;--cur-pegando:grabbing;--cur-proibido:not-allowed;--cur-zoom:zoom-in;--cur-lados:ew-resize;--cur-cimabaixo:ns-resize}
+html:root,html:root[data-theme=light]{--bg:#f3f4f6;--surf:#ffffff;--line:#dfe2e6;--ink:#1d2025;--soft:#5c6570;--chip:#eceef1;--acc:#1d2025;--accbg:#fff3b0;--g-shadow:rgb(15 20 30/.12)}
+@media (prefers-color-scheme:dark){html:root:not([data-theme=light]){--bg:#0f1113;--surf:#171a1e;--line:#2a2f35;--ink:#e7e9ec;--soft:#97a0aa;--chip:#20242a;--acc:#ffd60a;--accbg:rgb(255 214 10/.14);--g-shadow:rgb(0 0 0/.5)}}
+html:root[data-theme=dark]{--bg:#0f1113;--surf:#171a1e;--line:#2a2f35;--ink:#e7e9ec;--soft:#97a0aa;--chip:#20242a;--acc:#ffd60a;--accbg:rgb(255 214 10/.14);--g-shadow:rgb(0 0 0/.5)}
+html:root body{background:var(--bg)!important;color:var(--ink)}
+html:root body::before,html:root body::after{background-image:none!important}
+#lupa,#ponto,.retic,.prisma .aura,.btn-liq .aura{display:none!important}
+html.lupa-on,html.lupa-on *{cursor:auto!important}
+/* superfícies sólidas */
+html:root .card,html:root .vidro,html:root [data-liq]:not(.btn-liq):not(.btn),html:root .glass,html:root .lb-bat.card,html:root .dlg-times .card,html:root dialog>.card{background:var(--surf)!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:var(--r-painel)!important}
+html:root dialog>.card{box-shadow:0 24px 60px -20px var(--g-shadow)!important}
+html:root dialog::backdrop{background:rgb(10 12 15/.55)!important;backdrop-filter:none!important}
+html:root .fmt,html:root #destaques .fmt{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.pt::after,.tb::after{display:none!important}
+/* barra de cima: faixa sólida, não cápsula de vidro */
+html:root .top nav.vidro,html:root .tabbar.vidro{background:var(--surf)!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root .tab.on,html:root .nl.on,html:root .tabbar a.on,html:root .tabbar .tab.on{background:var(--marca)!important;color:var(--marca-tx)!important}
+html:root .tab,html:root .nl{border-radius:var(--r-ctl)!important}
+html:root .cfg-g{color:var(--ink)!important}
+/* botões: controles de 8px; principal amarelo; secundário cinza claro */
+html:root .btn,html:root .btn-liq,html:root .btn.g{border-radius:var(--r-ctl)!important;border:1px solid var(--line)!important;background:var(--chip)!important;color:var(--ink)!important;box-shadow:none!important;font-weight:700;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
+html:root .btn:hover,html:root .btn-liq:hover,html:root .btn.g:hover{background:var(--line)!important;color:var(--ink)!important}
+html:root .btn.a,html:root .btn-liq.jogar,html:root .btn-liq.jogar:hover{background:var(--marca)!important;color:var(--marca-tx)!important;border-color:transparent!important}
+html:root .btn-liq.jogar:hover{filter:brightness(.95)}
+html:root .btn-liq::before,html:root .btn-liq::after{display:none!important}
+html:root .btn.sm{border-radius:var(--r-tag)!important}
+html:root input,html:root select,html:root textarea{border-radius:var(--r-ctl)!important;background:var(--bg)!important;border:1px solid var(--line)!important}
+html:root .fmt{border-radius:var(--r-ctl)!important;background:var(--bg)!important;border:1px solid var(--line)!important}
+html:root .fmt.on{border-color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink)!important}
+/* tipografia: caixa normal, largura normal */
+html:root h1,html:root h2,html:root h3{font-family:Archivo,system-ui,sans-serif!important;font-stretch:100%!important;letter-spacing:-.015em!important;text-transform:none!important}
+html:root h2{font-weight:800}html:root h3{font-weight:700}
+html:root body{font-family:Manrope,system-ui,sans-serif}
+/* Início: banner amarelo liso, sem sublinhado desenhado nem palavra destacada */
+.banner .risco{display:none!important}.banner h1 b{font-weight:inherit!important}
+html:root .banner::before{background-image:none!important}
+html:root .vidro::before,html:root .vidro::after,html:root [data-liq]::before,html:root [data-liq]::after,html:root .glass::before,html:root .glass::after{background:none!important;box-shadow:none!important;border:0!important}
+/* lobby no PC: o cartão Batalha nunca encolhe (o botão Procurar partida não pode ficar coberto); em telas baixas some o que é secundário */
+@media (min-width:1100px){html:root #vLobby .lb-col>.lb-bat{flex:none!important;min-height:auto!important}}
+@media (min-width:1100px) and (max-height:900px){#vLobby .lb-col>.lb-site{display:none!important}#vLobby .lb-des .note{display:none}}
+@media (min-width:1100px) and (max-height:780px){#vLobby .fmt small{display:none}#vLobby .fmt{padding-block:6px!important}#vLobby .lb-des>b{display:none}#vLobby .card{padding:12px!important}}

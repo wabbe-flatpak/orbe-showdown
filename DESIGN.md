@@ -1,0 +1,52 @@
+# Design do Orbe Showdown: levantamento (12/12/2026)
+
+Retrato do visual antes da reforma "site de verdade". Serve de referência para saber o que existia e por que mudou.
+
+## Páginas
+| Página | Arquivo | O que tem |
+|---|---|---|
+| Início | `template.html` → `index.html` (build.py) | banner amarelo (título, Jogar, O que muda, 2 cartões de perfil com rating e time), gráfico "Rating por partida", Últimas partidas (cartões), Teambuilder, rodapé gigante "BORA" |
+| Arena | `jogar.html` | Entrar, Lobby (3 colunas: batalha/desafio, chat, ao vivo/notícias), Times (teambuilder), Histórico, Perfil, Batalha |
+| Perfil público | `perfil.html` | cartão de perfil para compartilhar |
+| O que muda | `sobre.html` | comparação com o Showdown |
+| Cena | `sd-cena.html` | cena oficial do Showdown dentro de iframe (batalha e replay) |
+
+## Elementos da Arena
+- **Topo:** cápsula de vidro centralizada com logo "Orbe Arena", abas (Jogar, Times, Histórico, Perfil, Batalha), botão ? (guia), engrenagem (configurações), nome do usuário. No celular, barra de abas embaixo.
+- **Entrar:** cartão central com a pokébola animada, "Jogar agora, sem conta", nome e senha, status da conexão.
+- **Lobby:** formatos em destaque (6 botões), seletor de todos os formatos, times, Procurar partida, Desafiar alguém, chat com salas, Ao vivo, Notícias. Nada rola no PC.
+- **Times:** lista de times, editor, cartão de resumo ao passar o mouse (`#tbHov`).
+- **Histórico:** lista paginada e detalhe com Rever, Abrir no Showdown, Copiar link, Salvar replay e o dossiê do adversário.
+- **Perfil:** personagem, status, grade de personagens paginada, partidas.
+- **Batalha:** cena do Showdown, controles (golpes com 2×/½×/0×, trocas, alvo), abas Dano/Velocidade/Status/Adversário, Registro (único lugar que rola, junto com o chat).
+- **Diálogos:** Como jogar, Cores e tema (Personalizar), Todos os times, Replay, aviso.
+- **Extras:** player de música flutuante, painel de configurações (alto desempenho, tema, lente do mouse, sons), atalhos de teclado, gestos, notificações.
+
+## Tokens antes da reforma
+- **Tema "Manteiga":** fundo amarelo `#ffd60a`, tinta `#121212`, suave `#4a4426`; no escuro, preto com retícula de pontos.
+- **Pastéis de hover:** lilás `#cbb8ff`, céu `#a6dcff`, menta `#b4f0cf`, rosa `#ffc4de`.
+- **Fontes:** Archivo (expandida 125%, peso 900, títulos h2 em CAIXA ALTA), Unbounded (logo), Sora, Manrope.
+- **Raios:** 999px em quase todo botão (pílula), 50%, e mais 10/12/14/16/18/20/22/24/28px sem regra.
+- **Superfícies:** "vidro líquido" em todo lugar: 60+ `backdrop-filter`, ~50 `blur()`, ~120 gradientes, borda de luz e reflexo interno.
+- **Movimento:** 39 `@keyframes`: retícula que derrete ao rolar, pokébola que abre, play com reflexos girando e arco-íris, aberração cromática no botão da Arena, entrada ao rolar, lupa que segue o mouse, cursores próprios, botões "magnéticos".
+
+## O que dava cara de gerado por IA
+1. Vidro líquido e desfoque em todas as superfícies, sem hierarquia.
+2. Fundo com grade de pontos e retícula animada.
+3. Tudo em pílula com contorno de 2px, todos os cartões iguais.
+4. Título com uma palavra destacada (sublinhado desenhado em "bonito").
+5. Títulos em caixa alta expandida, rótulos pequenos em maiúsculas.
+6. Efeitos sem função: lupa no cursor, manchas pastel ao passar o mouse, aberração cromática, reflexos girando.
+7. Textos com "·" juntando coisas.
+
+## Direção nova: "site de verdade"
+Referência de postura: sites de jogo que as pessoas usam todo dia (lichess, Smogon, op.gg): rápidos, sólidos, densos sem bagunça. A marca continua amarela, mas o amarelo vira sinal, não papel de parede.
+
+- **Cores (claro):** página `#f3f4f6`, superfície `#ffffff`, linha `#dfe2e6`, tinta `#1d2025`, suave `#5c6570`.
+- **Cores (escuro):** página `#0f1113`, superfície `#171a1e`, linha `#2a2f35`, tinta `#e7e9ec`, suave `#97a0aa`.
+- **Marca:** amarelo `#ffd60a` com texto `#1d2025`: botão principal, aba ativa, logo. O banner do Início continua amarelo (é a cara do site), mas liso.
+- **Tipo:** Archivo largura normal, peso 800, em caixa normal para títulos; Manrope para texto; Unbounded só no logo.
+- **Raios com hierarquia:** painéis 12px, controles 8px, etiquetas 6px; círculo só em avatar e bolinha de status.
+- **Superfícies:** sólidas, borda de 1px, sem desfoque, sem reflexo; sombra só em coisas que flutuam (diálogos, menus).
+- **Movimento:** só em resposta a uma ação (abrir, trocar de aba, confirmar). Sem lupa, sem cursor próprio, sem efeitos de fundo.
+- **Texto:** frases simples, sem palavra destacada, sem "·" como cola.
