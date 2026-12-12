@@ -663,3 +663,9 @@ html:root:root body dialog.dlg-pers:not(#_),html:root:root body dialog.dlg-pers>
 
 /* fim do Início: no Clássico é a bola de vidro só com o ícone (o texto é do botão do Orbe Sinal) */
 html:not([data-estilo=sinal]) .fim-grande .arena-tx{display:none}
+/* desempenho (12/12/2026): Pokémon dos cartões do topo parados e aro do botão Jogar sem girar.
+   Eram as duas animações que obrigavam o vidro líquido a refazer a refração a cada quadro (Início ia de ~100 para ~170 fps sem engasgos) */
+html:root body .bn-card img{animation:none!important}
+html:root body .btn-liq.jogar,html:root body .btn-liq.jogar::before,html:root body .btn-liq.jogar::after{animation:none!important}
+/* Orbe Sinal: o fim do Início é um botão normal; o brilho giratório da bola de vidro ficava solto e enorme pela página */
+html[data-estilo=sinal] body .fim-grande .arena-vidro::before,html[data-estilo=sinal] body .fim-grande .arena-vidro::after{display:none!important;animation:none!important}
