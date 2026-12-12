@@ -495,3 +495,8 @@
       .observe(document.documentElement, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR});
   }).catch(() => {});
 })();
+
+/* ícones: se a fonte do jsDelivr não carregar (rede instável), busca a mesma fonte em outro servidor */
+(() => { const reserva = () => { if (document.getElementById('ti-reserva')) return; const l = document.createElement('link'); l.id = 'ti-reserva'; l.rel = 'stylesheet'; l.href = 'https://unpkg.com/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css'; document.head.append(l); };
+  const confere = () => { if (!document.querySelector('.ti') || !document.fonts) return; document.fonts.load('16px "tabler-icons"').then(f => { if (!f.length) reserva(); }).catch(reserva); };
+  addEventListener('load', () => setTimeout(confere, 3000)); })();

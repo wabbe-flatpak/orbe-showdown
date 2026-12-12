@@ -44,7 +44,11 @@
     let v = 0, d = 0; for (const x of Dossie.batalhas()) if (nomeId(x.op) === nomeId(op)) { if (x.res === 'V') v++; else if (x.res === 'D') d++; }
     s.info({vs: {v, d}}); };
   const confere = () => { if (salaAtiva && mostrada === salaAtiva) { const l = meuLado(salaAtiva); if (l && l !== ladoAtual) mostra(salaAtiva); } };
-  fr.addEventListener('load', () => { pronto = true; if (salaAtiva && LINHAS[salaAtiva]) mostra(salaAtiva); });
+  /* se os scripts do Showdown não carregaram (rede caiu), a cena fica preta: tenta de novo até 3 vezes */
+  let tentou = 0;
+  fr.addEventListener('load', () => { let ok = false; try { ok = !!fr.contentWindow.SD; } catch (e) {}
+    if (!ok && tentou < 3) { tentou++; setTimeout(() => { fr.src = 'sd-cena.html?v=14&t=' + tentou; }, 1500 * tentou); return; }
+    pronto = true; if (salaAtiva && LINHAS[salaAtiva]) mostra(salaAtiva); });
 
   const _b = batalha;
   batalha = function (sala, linhas) {
