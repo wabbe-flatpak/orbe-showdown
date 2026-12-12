@@ -31,6 +31,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select,textarea{font:15px Manrope;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:9px 12px;min-height:42px;width:100%}
 textarea{min-height:260px;font:13px/1.45 ui-monospace,Consolas,monospace;resize:vertical}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* novato: guia "Como jogar", botão de convidado e entrada suave das telas */
+main.wrap>section:not(.hide){animation:vw-in .28s ease-out}@keyframes vw-in{from{opacity:0}}
+.btn:active,.fmt:active,.tab:active{transform:scale(.96)}.btn,.fmt,.tab{transition:transform .12s ease,background-color .2s ease}
+#vLogin #bConvidado{width:100%;justify-content:center;font-size:15px;padding-block:12px}
+#vLogin .lg-ou{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}#vLogin .lg-ou::before,#vLogin .lg-ou::after{content:"";flex:1;height:1px;background:currentColor;opacity:.3}
+#vLogin .lg-guia{background:none;border:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+dialog.dlg-ajuda{max-width:min(880px,calc(100% - 24px))}
+.aj-cab{display:flex;align-items:center;gap:10px}.aj-cab b{font-size:21px;font-weight:800}.aj-cab .btn{margin-left:auto}
+.aj-sub{margin:2px 0 14px;color:var(--soft);font-size:13px}
+.aj-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.aj-p{position:relative;padding:14px 14px 15px;border-radius:14px;background:var(--chip);display:grid;gap:6px;align-content:start;animation:aj-in .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+.aj-p>.ti{font-size:26px;color:var(--acc)}.aj-p b{font-size:14.5px}.aj-p p{margin:0;font-size:13px;color:var(--soft);line-height:1.45}
+.aj-p i.n{position:absolute;top:10px;right:12px;font-style:normal;font-weight:800;font-size:12px;opacity:.35}
+.aj-pe{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:14px;flex-wrap:wrap}.aj-pe .soft{margin-right:auto;font-size:12px}
+@keyframes aj-in{from{opacity:0;transform:translateY(10px)}}
+dialog.dlg-ajuda>.card{max-height:calc(100dvh - 24px);overflow:auto;background:color-mix(in srgb,var(--surf) 94%,transparent);backdrop-filter:blur(20px)}dialog.dlg-ajuda::backdrop{background:rgb(0 0 0/.55);backdrop-filter:blur(3px)}
+@media (max-width:700px){.aj-grade{grid-template-columns:1fr 1fr;gap:8px}.aj-p{padding:10px;gap:4px}.aj-p>.ti{font-size:20px}.aj-p b{font-size:13px;line-height:1.2}.aj-p p{font-size:11.5px;line-height:1.35}.aj-cab b{font-size:18px}.aj-pe .soft{display:none}}
+@media (prefers-reduced-motion:reduce){main.wrap>section:not(.hide),.aj-p{animation:none}.btn:active,.fmt:active,.tab:active{transform:none}}
 .ti{font-size:19px;line-height:1}.hide{display:none!important}.soft{color:var(--soft)}.note{font-size:12.5px;color:var(--soft)}
 .wrap{max-width:none;margin:0;padding:0 clamp(12px,2.2vw,36px)}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 30px -20px var(--g-shadow)}
@@ -803,6 +821,7 @@ body.sel-aberto{overflow:hidden}
  <button class="tab" data-v="adv"><span class="ti ti-history"></span><span class="lb">Histórico</span></button>
  <button class="tab" data-v="perfil"><span class="ti ti-user-circle"></span><span class="lb">Perfil</span></button>
  <button class="tab hide tbat" data-v="batalha" id="tabBat"><span class="ti ti-bolt"></span><span class="lb">Batalha</span></button>
+ <button class="cfg-g" id="ajuda-b" aria-label="Como jogar" title="Como jogar"><span class="ti ti-help-circle"></span></button>
  <button class="cfg-g" id="cfg-b" aria-label="Configurações" aria-haspopup="dialog" aria-expanded="false" title="Configurações"><span class="ti ti-settings"></span></button>
  <span class="user hide" id="eu"></span>
 </nav></header>
@@ -820,7 +839,10 @@ body.sel-aberto{overflow:hidden}
 <section id="vLogin" class="card">
  <a class="lg-ic" href="./" title="Voltar ao início" aria-label="Voltar ao início"><svg class="orb-logo" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="pky" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff3a6"/><stop offset=".45" stop-color="#ffd60a"/><stop offset="1" stop-color="#c99a00"/></radialGradient><radialGradient id="pkw" cx=".36" cy=".2" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1ede2"/><stop offset="1" stop-color="#bdb6a3"/></radialGradient><clipPath id="pkc"><path d="M4 50A46 46 0 0 0 96 50Z"/></clipPath><radialGradient id="pkg"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd60a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></radialGradient></defs><g class="pk-luz"><ellipse cx="50" cy="40" rx="40" ry="30" fill="url(#pkg)"/><ellipse cx="50" cy="50" rx="44" ry="8" fill="#121212"/><ellipse cx="50" cy="49" rx="30" ry="4" fill="#ffd60a" fill-opacity=".55"/></g><g class="pk-base"><path d="M4 50A46 46 0 0 0 96 50Z" fill="url(#pkw)"/><g fill="none" stroke="#5a5240" stroke-opacity=".38" stroke-width=".9" stroke-linecap="round" clip-path="url(#pkc)"><path d="M5 60Q50 71 95 60"/><path d="M9 73Q50 84 91 73"/><path d="M20 86Q50 95 80 86"/><path d="M5 62.4Q50 73.4 95 62.4" stroke-opacity=".2"/><path d="M9 75.4Q50 86.4 91 75.4" stroke-opacity=".2"/><path d="M14 66c3-3 7-3 8 0s-2 4-4 2"/><path d="M86 66c-3-3-7-3-8 0s2 4 4 2"/><path d="M28 69c2-2.5 5-2.5 6 0M66 69c2-2.5 5-2.5 6 0"/><path d="M24 79c3-3 7-3 8 0s-2 4-4 2"/><path d="M76 79c-3-3-7-3-8 0s2 4 4 2"/><path d="M40 81l2.5-2.5 2.5 2.5-2.5 2.5zM55 81l2.5-2.5 2.5 2.5-2.5 2.5z"/><path d="M44 90c2-2 4-2 6 0 2-2 4-2 6 0"/></g><g fill="#5a5240" fill-opacity=".3"><circle cx="18" cy="70.5" r=".9"/><circle cx="82" cy="70.5" r=".9"/><circle cx="36" cy="77" r=".8"/><circle cx="64" cy="77" r=".8"/><circle cx="50" cy="69" r=".9"/></g><rect x="4.3" y="50" width="91.4" height="5" fill="#121212"/><g class="pk-bt"><path d="M35 50A15 15 0 0 0 65 50Z" fill="#121212"/><path d="M41.5 50A8.5 8.5 0 0 0 58.5 50Z" fill="#f6f3e6"/></g><path d="M4 50A46 46 0 0 0 96 50Z" fill="none" stroke="#121212" stroke-width="3" stroke-linejoin="round"/></g><g class="pk-tampa"><path d="M4 50A46 46 0 0 1 96 50Z" fill="url(#pky)"/><rect x="4.3" y="45" width="91.4" height="5" fill="#121212"/><g class="pk-bt"><path d="M35 50A15 15 0 0 1 65 50Z" fill="#121212"/><path d="M41.5 50A8.5 8.5 0 0 1 58.5 50Z" fill="#f6f3e6"/></g><ellipse cx="35" cy="24" rx="17" ry="9" fill="#fff" fill-opacity=".55" transform="rotate(-28 35 24)"/><path d="M4 50A46 46 0 0 1 96 50Z" fill="none" stroke="#121212" stroke-width="3" stroke-linejoin="round"/></g></svg></a>
  <h2>Orbe Arena</h2>
- <p class="lg-sub">Entre com sua conta do Showdown</p>
+ <p class="lg-sub">Batalhas Pokémon online, grátis, no navegador</p>
+ <button class="btn-liq jogar mag" data-liq="999" id="bConvidado"><span class="ti ti-player-play-filled"></span>Jogar agora, sem conta</button>
+ <p class="lg-nota">Cria um treinador temporário. Sem cadastro, sem senha.</p>
+ <span class="lg-ou">ou use sua conta</span>
  <button class="btn-liq mag" data-liq="999" id="bOauth" hidden><span class="ti ti-shield-check"></span>Entrar com o Showdown</button>
  <p class="lg-nota" id="lOauthNota" hidden>Abre a página oficial do Showdown. O Orbe nunca vê sua senha.</p>
  <details id="lSenhaBox" open><summary>Entrar com nome e senha</summary>
@@ -830,7 +852,7 @@ body.sel-aberto{overflow:hidden}
  <button class="btn-liq mag" data-liq="999" id="bEntrar"><span class="ti ti-login-2"></span>Entrar</button>
  </details>
  <span class="status"><span class="dot" id="dot"></span><span id="stx">conectando…</span></span>
- <p class="lg-rodape">Não tem conta? <a href="https://play.pokemonshowdown.com/" target="_blank" rel="noopener">Registre no Showdown</a> e volte aqui.</p>
+ <p class="lg-rodape">Primeira vez? <button class="lg-guia" data-guia>Veja como jogar</button> · Não tem conta? <a href="https://play.pokemonshowdown.com/" target="_blank" rel="noopener">Registre no Showdown</a> e volte aqui.</p>
 </section>
 
 <!-- ===== LOBBY ===== -->
@@ -941,6 +963,7 @@ body.sel-aberto{overflow:hidden}
 <dialog id="dlgTimes" class="dlg-times"><div class="card"><div class="dt-cab"><b>Todos os times</b><button class="btn sm" id="dtFecha" aria-label="Fechar"><span class="ti ti-x"></span></button></div>
  <input class="input" id="dtBusca" placeholder="Buscar por nome, formato ou Pokémon" autocomplete="off"><div class="dt-lista" id="dtLista"></div>
  <p class="soft dt-nota">Escolher um time de outro formato troca o formato junto.</p></div></dialog>
+<dialog id="dlgAjuda" class="dlg-ajuda"><div class="card"><div class="aj-cab"><span class="ti ti-sparkles" style="font-size:22px;color:var(--acc)"></span><b>Como jogar</b><button class="btn sm" id="ajFecha" aria-label="Fechar"><span class="ti ti-x"></span></button></div><p class="aj-sub">Nunca jogou Pokémon Showdown? Em 1 minuto você entende o básico.</p><div class="aj-grade"><div class="aj-p" style="--i:0"><i class="n">1</i><span class="ti ti-pokeball"></span><b>O que é isto</b><p>Batalhas Pokémon online, de graça, contra pessoas reais do mundo todo. Funciona no navegador e no celular.</p></div><div class="aj-p" style="--i:1"><i class="n">2</i><span class="ti ti-dice-5"></span><b>Comece pelo Random Battle</b><p>O jogo sorteia um time pronto para você. Não precisa entender de times nem montar nada.</p></div><div class="aj-p" style="--i:2"><i class="n">3</i><span class="ti ti-hand-click"></span><b>Cada turno</b><p>Escolha um golpe ou troque de Pokémon. Os dois lados escolhem ao mesmo tempo; o mais rápido age primeiro.</p></div><div class="aj-p" style="--i:3"><i class="n">4</i><span class="ti ti-flame"></span><b>Tipos importam</b><p>Água vence Fogo, Fogo vence Planta, Planta vence Água. Golpe "super efetivo" tira o dobro. A aba Dano mostra quanto cada golpe tira.</p></div><div class="aj-p" style="--i:4"><i class="n">5</i><span class="ti ti-trophy"></span><b>Como vencer</b><p>Derrube todos os Pokémon do adversário. Cada vitória sobe seu rating; o Histórico guarda suas partidas.</p></div><div class="aj-p" style="--i:5"><i class="n">6</i><span class="ti ti-users-group"></span><b>Depois</b><p>Monte seus próprios times na aba Times e experimente Doubles (2 contra 2) e o VGC, o formato oficial.</p></div></div><div class="aj-pe"><span class="soft">Este guia fica no botão <span class="ti ti-help-circle"></span> lá em cima.</span><button class="btn" id="ajOk">Entendi</button><button class="btn-liq jogar mag" data-liq="999" id="ajRandom"><span class="ti ti-dice-5"></span>Usar Random Battle</button></div></div></dialog>
 <dialog id="dlg"><div class="card"><div id="dlgTx" style="white-space:pre-wrap"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn-liq mag" data-liq="999" onclick="dlg.close()">OK</button></div></div></dialog>
 
 <script src="liquido.js?v=4" defer></script>
@@ -1123,6 +1146,17 @@ async function oauthEntra(){let o=oauthLe();if(!OAUTH_ID||!o||!challstr)return f
 if(!OAUTH_ID)$('#lSenhaBox').classList.add('sem-sum');if(OAUTH_ID){$('#bOauth').hidden=false;$('#lOauthNota').hidden=false;$('#lSenhaBox').open=false;$('#bOauth').onclick=oauthAbre}
 async function autoEntrar(){if(await oauthEntra())return;const x=sessao();if(!x||EU.logado)return;$('#stx').textContent='entrando como '+x.nome+'…';
  try{await entrar(x.nome,'',x.sid,true)}catch(e){localStorage.removeItem(SESS);$('#stx').textContent='conectado';aviso('Sessão expirou: entre de novo.')}}
+/* novato: entrar sem conta (nome sem registro, sem senha) e guia "Como jogar" */
+function abrirGuia(){const d=$('#dlgAjuda');if(!d.open)d.showModal();localStorage.setItem('orbe-guia-visto','1')}
+document.addEventListener('click',e=>{if(e.target.closest('#ajuda-b,[data-guia]'))abrirGuia()});
+$('#ajFecha').onclick=$('#ajOk').onclick=()=>$('#dlgAjuda').close();
+$('#dlgAjuda').onclick=e=>{if(e.target.id==='dlgAjuda')e.target.close()};
+$('#ajRandom').onclick=()=>{escolherFmt('gen9randombattle');$('#dlgAjuda').close();if(EU.logado)mostrar('lobby');toast('Random Battle escolhido: é só procurar partida')};
+
+$('#bConvidado').onclick=async()=>{if(!challstr)return toast('Ainda conectando…');const b=$('#bConvidado');b.disabled=true;
+ const nome='Treinador'+Math.floor(1000+Math.random()*9000);
+ try{await entrar(nome,'','',true);escolherFmt('gen9randombattle');if(!localStorage.getItem('orbe-guia-visto'))setTimeout(abrirGuia,900)}
+ catch(e){aviso('Não deu para entrar: '+e.message)}finally{b.disabled=false}};
 $('#bEntrar').onclick=async()=>{const nome=$('#lNome').value.trim(),senha=$('#lSenha').value;
  if(!nome)return toast('Escreva o nome');if(!challstr)return toast('Ainda conectando…');
  localStorage.setItem('orbe-nome',nome);$('#bEntrar').disabled=true;
