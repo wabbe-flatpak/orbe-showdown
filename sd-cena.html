@@ -49,6 +49,7 @@ html[data-t=dark]{--vid:rgb(14 14 18/.74);--vtx:#f6f3e6;--vbd:rgb(255 255 255/.1
 .trainer strong{display:block;max-width:96px;margin:0 auto 2px;padding:2px 5px;border-radius:7px;background:var(--vid);border:1px solid var(--vbd);overflow-wrap:anywhere;line-height:1.25;letter-spacing:.01em}
 .trainer .trainersprite{filter:drop-shadow(0 3px 2px rgb(0 0 0/.28))}
 .teamicons{opacity:.95}
+.rightbar .trainer-far{transform:translateY(34px)}
 .ok>div:first-child:not(:empty){display:inline-block;padding:1px 7px;border-radius:7px;background:var(--vid);border:1px solid var(--vbd)}
 .ok .vs{margin-top:3px;font-size:7pt;font-weight:600;opacity:.7}
 .statbar strong{font-family:Manrope,sans-serif;font-weight:800;color:#121212;text-shadow:#fff 1px 1px 0,#fff 1px -1px 0,#fff -1px 1px 0,#fff -1px -1px 0}
@@ -163,13 +164,14 @@ function campo() {
     if (e.innerHTML !== h) e.innerHTML = h;
   }
 }
-/* encosta o texto logo abaixo dos ícones do time daquele lado (mesma coluna do nome) */
+/* põe o rating logo acima do nome, igual nos dois lados (mesma coluna do nome) */
 function posiciona(el, bar) {
   const t = document.querySelector(bar + ' .trainer'); if (!t) return;
   let fim = 0; for (const e of t.querySelectorAll('.teamicons, .teamicons *')) { const r = e.getBoundingClientRect(); if (r.height) fim = Math.max(fim, r.bottom); }
   const w = wrap.getBoundingClientRect(), k = w.width / 640, a = t.getBoundingClientRect();
-  let y = ((fim || a.bottom) - w.top) / k + 4; const h = el.offsetHeight || 28;
-  if (y + h > 356) { const n = t.querySelector('strong'); y = ((n || t).getBoundingClientRect().top - w.top) / k - h - 4; } // não cabe embaixo: fica logo acima do nome
+  const h = el.offsetHeight || 28, n = t.querySelector('strong');
+  let y = ((n || t).getBoundingClientRect().top - w.top) / k - h - 4; // os dois lados iguais: logo acima do nome
+  if (y < 2) y = ((fim || a.bottom) - w.top) / k + 4; // não cabe em cima: fica abaixo dos ícones
   el.style.left = Math.round((a.left - w.left) / k) + 'px'; el.style.top = Math.round(y) + 'px';
 }
 function cartao(el, lado, rival) {
