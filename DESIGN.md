@@ -61,3 +61,13 @@ O visual liso não agradou. Pedido: juntar 2000s com coisas atuais (vidro líqui
 - **Botões:** tecla prateada com mola; principal azul com aro holográfico.
 - **Vidro líquido real** (liquido.js, refração por mapa de deslocamento, só no Chrome/Edge): barra de cima, barra de baixo no celular, cartões do topo do Início (sobre uma estrela holográfica de 4 pontas), player de música e diálogos. Ligado por padrão (chave `orbe-vidro`); dá para desligar em Configurações > Alto desempenho.
 - **Restaurar:** `git checkout ponto-antes-y2k -- tema.css jogar.html liquido.js template.html` e rodar `build.py`.
+
+## Tema atual: "Orbe Sinal" (12/12/2026, substitui o Orbe PSP)
+Pedido: tirar as referências holográficas (cartão e pôsteres) e seguir a família verde (softsignal/AeroLog).
+- **Fundo:** verde-ardósia `#1a2223` com grade fina, sem manchas holográficas.
+- **Painéis:** plástico creme `#e8e5d0` dentro de moldura de metal verde-acinzentado, com bisel.
+- **Selecionado:** telinha LCD (`#263412` com verde-limão `#bfe64e`): aba ativa, formato escolhido, abas da batalha, números do Início.
+- **Destaque:** rosa `#e4467c` (botão principal, LEDs dos títulos, seta da aba). O amarelo fixo da Arena virou variáveis (`--amar`, `--sel-bg`, `--sel-ink`).
+- **Formatos do lobby:** barras de metal com canto cortado (menu PSP).
+- **Vidro líquido real:** barra de cima/baixo, cartões do Início (sobre um mostrador de sinal com ponteiro rosa), player e diálogos, como plástico creme translúcido.
+- **Restaurar:** tag `ponto-orbe-psp` (azul/holo) ou `ponto-antes-y2k` (sóbrio).
