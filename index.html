@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0e10"><link rel="apple-touch-icon" href="icone-192.png"><link rel="icon" type="image/svg+xml" href="orbe.svg"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{const t=localStorage.getItem("orbe-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("orbe-lente")==="0")document.documentElement.classList.add("sem-lente")}catch(e){}</script>
+<script>try{if(localStorage.getItem("orbe-estilo")==="sinal")document.documentElement.dataset.estilo="sinal";const t=localStorage.getItem("orbe-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("orbe-lente")==="0")document.documentElement.classList.add("sem-lente")}catch(e){}</script>
 <title>Orbe Showdown</title>
 <meta name="claude:search" content="Caderno de estudo de Pokémon Showdown Doubles Ubers com placar e lista de partidas, botão para compartilhar cada resultado, times com sprites, mecânicas, adversários, replays e notas do vídeo. Visual de vidro líquido em tons neutros com um toque de rosa, vidro só nas barras e menus, sobre um fundo animado e desfocado, com um orbe de cristal como marca e barra flutuante embaixo no celular. Também abre o Pokémon Showdown dentro da página quando aberto no computador.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -375,6 +375,7 @@ box-shadow:inset 0 1.5px 0 rgb(255 255 255/.55),inset 0 -1px 0 rgb(255 255 255/.
 .top nav.vidro .nl.on,.tabbar.vidro a.on{background:linear-gradient(180deg,#ffe45c,#ffd000)!important;color:#121212!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.8),inset 0 -2px 4px rgb(160 110 0/.35),0 4px 12px -4px rgb(0 0 0/.5)}
 :root.rolou .top nav.vidro,:root.rolou .tabbar.vidro{background:light-dark(linear-gradient(180deg,rgb(30 30 34/.55),rgb(10 10 12/.68)),linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/.04)))!important}
 /* hover dos cartões: sem mancha, só sobe um pouco e a borda acende */
+html:not([data-estilo=sinal]) .pt::after,html:not([data-estilo=sinal]) .tb::after{display:none!important}
 .pt,.tb{transition:transform .5s cubic-bezier(.2,.9,.2,1),box-shadow .5s,border-color .5s}
 .pt:hover,.tb:hover{transform:translateY(-4px);border-color:light-dark(rgb(0 0 0/.18),rgb(255 255 255/.32))!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 26px 46px -24px var(--g-shadow)!important}
 /* lupa de vidro: pequena, pouco zoom, só sobre objetos; o cursor vira um ponto */
@@ -864,10 +865,42 @@ dialog.dx:has(.sdr){max-width:min(1320px,97vw)}
    =================================================================================== */
 html:root{--r-painel:12px;--r-ctl:8px;--r-tag:6px;--marca:#ffd60a;--marca-tx:#1d2025;
  --cur-padrao:auto;--cur-clique:pointer;--cur-texto:text;--cur-ajuda:help;--cur-espera:progress;--cur-mira:crosshair;--cur-mover:move;--cur-pegar:grab;--cur-pegando:grabbing;--cur-proibido:not-allowed;--cur-zoom:zoom-in;--cur-lados:ew-resize;--cur-cimabaixo:ns-resize}
+html:root:not([data-estilo=sinal]),html:root:not([data-estilo=sinal])[data-theme=light]{--bg:#f3f4f6;--surf:#ffffff;--line:#dfe2e6;--ink:#1d2025;--soft:#5c6570;--chip:#eceef1;--acc:#1d2025;--accbg:#fff3b0;--g-shadow:rgb(15 20 30/.12)}
+@media (prefers-color-scheme:dark){html:root:not([data-estilo=sinal]):not([data-theme=light]){--bg:#0f1113;--surf:#171a1e;--line:#2a2f35;--ink:#e7e9ec;--soft:#97a0aa;--chip:#20242a;--acc:#ffd60a;--accbg:rgb(255 214 10/.14);--g-shadow:rgb(0 0 0/.5)}}
+html:root:not([data-estilo=sinal])[data-theme=dark]{--bg:#0f1113;--surf:#171a1e;--line:#2a2f35;--ink:#e7e9ec;--soft:#97a0aa;--chip:#20242a;--acc:#ffd60a;--accbg:rgb(255 214 10/.14);--g-shadow:rgb(0 0 0/.5)}
+html:root:not([data-estilo=sinal]) body{background:var(--bg)!important;color:var(--ink)}
+html:root:not([data-estilo=sinal]) body::before,html:root:not([data-estilo=sinal]) body::after{background-image:none!important}
 #lupa,#ponto,.retic,.prisma .aura,.btn-liq .aura{display:none!important}
 html.lupa-on,html.lupa-on *{cursor:auto!important}
+/* superfícies sólidas */
+html:root:not([data-estilo=sinal]) .card,html:root:not([data-estilo=sinal]) .vidro,html:root:not([data-estilo=sinal]) [data-liq]:not(.btn-liq):not(.btn),html:root:not([data-estilo=sinal]) .glass,html:root:not([data-estilo=sinal]) .lb-bat.card,html:root:not([data-estilo=sinal]) .dlg-times .card,html:root:not([data-estilo=sinal]) dialog>.card{background:var(--surf)!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:var(--r-painel)!important}
+html:root:not([data-estilo=sinal]) dialog>.card{box-shadow:0 24px 60px -20px var(--g-shadow)!important}
+html:root:not([data-estilo=sinal]) dialog::backdrop{background:rgb(10 12 15/.55)!important;backdrop-filter:none!important}
+html:root:not([data-estilo=sinal]) .fmt,html:root:not([data-estilo=sinal]) #destaques .fmt{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.pt::after,.tb::after{display:none!important}
+/* barra de cima: faixa sólida, não cápsula de vidro */
+html:root:not([data-estilo=sinal]) .top nav.vidro,html:root:not([data-estilo=sinal]) .tabbar.vidro{background:var(--surf)!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root:not([data-estilo=sinal]) .tab.on,html:root:not([data-estilo=sinal]) .nl.on,html:root:not([data-estilo=sinal]) .tabbar a.on,html:root:not([data-estilo=sinal]) .tabbar .tab.on{background:var(--marca)!important;color:var(--marca-tx)!important}
+html:root:not([data-estilo=sinal]) .tab,html:root:not([data-estilo=sinal]) .nl{border-radius:var(--r-ctl)!important}
+html:root:not([data-estilo=sinal]) .cfg-g{color:var(--ink)!important}
+/* botões: controles de 8px; principal amarelo; secundário cinza claro */
+html:root:not([data-estilo=sinal]) .btn,html:root:not([data-estilo=sinal]) .btn-liq,html:root:not([data-estilo=sinal]) .btn.g{border-radius:var(--r-ctl)!important;border:1px solid var(--line)!important;background:var(--chip)!important;color:var(--ink)!important;box-shadow:none!important;font-weight:700;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
+html:root:not([data-estilo=sinal]) .btn:hover,html:root:not([data-estilo=sinal]) .btn-liq:hover,html:root:not([data-estilo=sinal]) .btn.g:hover{background:var(--line)!important;color:var(--ink)!important}
+html:root:not([data-estilo=sinal]) .btn.a,html:root:not([data-estilo=sinal]) .btn-liq.jogar,html:root:not([data-estilo=sinal]) .btn-liq.jogar:hover{background:var(--marca)!important;color:var(--marca-tx)!important;border-color:transparent!important}
+html:root:not([data-estilo=sinal]) .btn-liq.jogar:hover{filter:brightness(.95)}
+html:root:not([data-estilo=sinal]) .btn-liq::before,html:root:not([data-estilo=sinal]) .btn-liq::after{display:none!important}
+html:root:not([data-estilo=sinal]) .btn.sm{border-radius:var(--r-tag)!important}
+html:root:not([data-estilo=sinal]) input,html:root:not([data-estilo=sinal]) select,html:root:not([data-estilo=sinal]) textarea{border-radius:var(--r-ctl)!important;background:var(--bg)!important;border:1px solid var(--line)!important}
+html:root:not([data-estilo=sinal]) .fmt{border-radius:var(--r-ctl)!important;background:var(--bg)!important;border:1px solid var(--line)!important}
+html:root:not([data-estilo=sinal]) .fmt.on{border-color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink)!important}
+/* tipografia: caixa normal, largura normal */
+html:root:not([data-estilo=sinal]) h1,html:root:not([data-estilo=sinal]) h2,html:root:not([data-estilo=sinal]) h3{font-family:Archivo,system-ui,sans-serif!important;font-stretch:100%!important;letter-spacing:-.015em!important;text-transform:none!important}
+html:root:not([data-estilo=sinal]) h2{font-weight:800}html:root:not([data-estilo=sinal]) h3{font-weight:700}
+html:root:not([data-estilo=sinal]) body{font-family:Manrope,system-ui,sans-serif}
 /* Início: banner amarelo liso, sem sublinhado desenhado nem palavra destacada */
 .banner .risco{display:none!important}.banner h1 b{font-weight:inherit!important}
+html:root:not([data-estilo=sinal]) .banner::before{background-image:none!important}
+html:root:not([data-estilo=sinal]) .vidro::before,html:root:not([data-estilo=sinal]) .vidro::after,html:root:not([data-estilo=sinal]) [data-liq]::before,html:root:not([data-estilo=sinal]) [data-liq]::after,html:root:not([data-estilo=sinal]) .glass::before,html:root:not([data-estilo=sinal]) .glass::after{background:none!important;box-shadow:none!important;border:0!important}
 /* lobby no PC: o cartão Batalha nunca encolhe (o botão Procurar partida não pode ficar coberto); em telas baixas some o que é secundário */
 @media (min-width:1100px){html:root #vLobby .lb-col>.lb-bat{flex:none!important;min-height:auto!important}}
 @media (min-width:1100px) and (max-height:900px){#vLobby .lb-col>.lb-site{display:none!important}#vLobby .lb-des .note{display:none}}
@@ -888,6 +921,57 @@ html:root body .mvb.tipo.tipo:hover:not(:disabled){background:color-mix(in srgb,
 html:root body .mvb.tipo.tipo small{color:var(--soft)!important}
 html:root .mvb{border-radius:var(--r-ctl)!important}
 
+/* ===== comum aos dois temas (Clássico e Orbe Sinal) ===== */
+/* player compacto (12/12/2026): capa menor, controles e volume na mesma linha, volume curto sem o número;
+   botão de recolher sempre visível no canto (funciona tocando ou parado) */
+html:root:root body #musica:not(#_){width:400px;padding:10px;gap:10px;border-radius:20px}
+html:root:root body #musica:not(.min) .mp-capa{width:84px;height:84px;border-radius:12px}
+html:root:root body #musica .mp-info{grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center}
+html:root:root body #musica .mp-lcd{grid-column:1/-1}
+html:root:root body #musica .mp-ctl{gap:4px;margin:0;justify-content:flex-start}
+html:root:root body #musica .mp-ctl button:not(#_){width:30px;height:30px;font-size:15px}
+html:root:root body #musica .mp-ctl .mp-play:not(#_){width:36px;height:36px;font-size:20px}
+html:root:root body #musica .mp-vol{margin:0;gap:4px;min-width:0}
+html:root:root body #musica .mp-vol button:not(#_){width:24px;height:24px;font-size:13px;flex:none}
+html:root:root body #musica .mp-vol input{min-width:0;width:100%;height:14px}
+html:root:root body #musica .mp-vol #mpVn{display:none}
+html:root:root body #musica .mp-min:not(#_){opacity:1!important;top:-9px;right:-9px;width:24px;height:24px;font-size:13px;z-index:2}
+html:root:root body #musica.min:not(#_){width:280px}
+html:root:root body #musica.min .mp-mini:not(#_){width:34px;height:34px;font-size:18px}
+@media (max-width:480px){html:root:root body #musica:not(#_){width:auto}html:root:root body #musica .mp-info{grid-template-columns:1fr}}
+html:root body .mp-eq{display:none}
+/* Personalizar: 3 colunas no PC (cabe sem rolar), uma no celular e dentro de Configurações */
+html:root:root body dialog.dlg-pers:not(#_){max-width:min(1060px,calc(100% - 24px));width:1060px}
+html:root:root body .dlg-pers #psCorpo{display:grid;grid-template-columns:1fr 1.15fr 1.1fr;gap:10px;align-items:start;overflow:visible}
+@media (max-width:899px){html:root:root body .dlg-pers #psCorpo{grid-template-columns:1fr;overflow:auto}}
+.ps-col{display:grid;gap:10px;align-content:start;min-width:0}
+html:root body .ps-sec{padding:10px 12px;border-radius:12px;gap:7px}html:root body .ps-sec h3{font-size:14px;gap:7px}html:root body .ps-sec .note{font-size:11.5px;margin:-3px 0 0}
+html:root body .ps-ops{gap:6px}html:root body .ps-op{min-height:32px;padding:5px 11px;font-size:13px}html:root body .ps-fonte{font-size:15px}
+html:root body .ps-cor{width:30px;height:30px;background:var(--c)}html:root body .ps-cor[aria-checked=true]::after{inset:8px}
+html:root body .ps-livre{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);overflow:hidden;cursor:pointer}
+html:root body .ps-livre input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+html:root:root body .ps-walls:not(#_){grid-template-columns:repeat(4,1fr);gap:6px}
+/* escolha do tema do site: dois cartões com miniatura */
+.ps-ests{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ps-est{display:grid;gap:3px;padding:7px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.ps-est:hover{border-color:var(--soft)}.ps-est[aria-checked=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ps-est>b{font-size:13px}.ps-est>small{font-size:11px;color:var(--soft);line-height:1.25}
+.pe-mini{display:block;position:relative;height:36px;border-radius:7px;overflow:hidden}
+.pe-mini>*{position:absolute;display:block}
+.pe-classico{background:#f3f4f6;border:1px solid #dfe2e6}.pe-classico i{left:6px;top:6px;width:40%;height:11px;border-radius:4px;background:#ffd60a}
+.pe-classico b{left:6px;right:6px;top:22px;height:17px;border-radius:5px;background:#fff;border:1px solid #dfe2e6}.pe-classico u{right:12px;top:27px;width:18px;height:7px;border-radius:3px;background:#ffd60a}
+.pe-sinal{background:#1a2223;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:8px 8px}
+.pe-sinal b{left:6px;right:6px;top:6px;bottom:6px;border-radius:6px;background:#e8e5d0;box-shadow:0 0 0 2px #9aa290}
+.pe-sinal i{left:11px;top:11px;width:46%;bottom:11px;border-radius:7px/9px;background:radial-gradient(#3b4d18,#0b1005);box-shadow:inset 0 0 6px #000;
+ background-image:repeating-linear-gradient(0deg,#0007 0 1px,transparent 1px 3px),radial-gradient(#3b4d18,#0b1005)}
+.pe-sinal u{right:12px;top:16px;width:22%;height:9px;border-radius:4px;background:linear-gradient(#ff7aa6,#bf2f62)}
+/* Clássico em telas baixas (1280x720): avatar do Perfil um pouco menor para nada rolar */
+@media (min-width:1100px) and (max-height:780px){html:root:not([data-estilo=sinal]) body .pf-cab .pf-av{width:88px!important;height:88px!important}html:root:not([data-estilo=sinal]) body main.wrap{padding-bottom:6px!important}}
+/* Personalizar pode usar quase a tela toda na altura (assim nada rola dentro dele) */
+html:root:root body dialog.dlg-pers:not(#_),html:root:root body dialog.dlg-pers>.card:not(#_){max-height:calc(100dvh - 24px)}
+
+</style><style id="estilo-sinal" media="not all">/* Tema "Orbe Sinal" (segundo tema). Só vale quando a pessoa escolhe Orbe Sinal no Personalizar:
+   o <link>/<style id="estilo-sinal"> fica com media="not all" no tema Clássico. */
 /* ===================================================================================
    TEMA "ORBE SINAL" (12/12/2026). Referências: Documents/Showdown-Claude/referencias-visual
    (softsignal/AeroLog: aparelho creme com moldura de metal verde-acinzentado, telas LCD
@@ -1155,23 +1239,6 @@ html:root:root:not([data-theme=light]) body .bn-card .k{color:#d6d3bd!important}
 html:root:root:not([data-theme=light]) body .bn-card :is(.time,.tm-mini,.bandeja){background:rgb(0 0 0/.22)!important}
 html:root:root:not([data-theme=light]) body #vivoL a{background:var(--gun)!important;border-color:#11150f!important}
 }
-/* player compacto (12/12/2026): capa menor, controles e volume na mesma linha, volume curto sem o número;
-   botão de recolher sempre visível no canto (funciona tocando ou parado) */
-html:root:root body #musica:not(#_){width:400px;padding:10px;gap:10px;border-radius:20px}
-html:root:root body #musica:not(.min) .mp-capa{width:84px;height:84px;border-radius:12px}
-html:root:root body #musica .mp-info{grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center}
-html:root:root body #musica .mp-lcd{grid-column:1/-1}
-html:root:root body #musica .mp-ctl{gap:4px;margin:0;justify-content:flex-start}
-html:root:root body #musica .mp-ctl button:not(#_){width:30px;height:30px;font-size:15px}
-html:root:root body #musica .mp-ctl .mp-play:not(#_){width:36px;height:36px;font-size:20px}
-html:root:root body #musica .mp-vol{margin:0;gap:4px;min-width:0}
-html:root:root body #musica .mp-vol button:not(#_){width:24px;height:24px;font-size:13px;flex:none}
-html:root:root body #musica .mp-vol input{min-width:0;width:100%;height:14px}
-html:root:root body #musica .mp-vol #mpVn{display:none}
-html:root:root body #musica .mp-min:not(#_){opacity:1!important;top:-9px;right:-9px;width:24px;height:24px;font-size:13px;z-index:2}
-html:root:root body #musica.min:not(#_){width:280px}
-html:root:root body #musica.min .mp-mini:not(#_){width:34px;height:34px;font-size:18px}
-@media (max-width:480px){html:root:root body #musica:not(#_){width:auto}html:root:root body #musica .mp-info{grid-template-columns:1fr}}
 html:root:root body #musica .mp-min:not(#_){background:var(--metal)!important;color:#2f3926!important;border:1px solid var(--metal-borda)!important;border-radius:50%;box-shadow:inset 0 1px 0 #fff,0 2px 4px rgb(0 0 0/.45)!important}
 html:root:root body input:is([type=range],[type=checkbox],[type=radio]):not(#_){background:none!important;border:0!important;box-shadow:none!important;padding:0}
 
@@ -1184,14 +1251,6 @@ html:root:root.fundo-wall:not(#_) body{background:linear-gradient(rgb(10 14 12/.
 /* movimento reduzido: para o ponteiro, o equalizador e as molas */
 html:root:root.calmo body *,html:root:root.calmo body *::before,html:root:root.calmo body *::after{animation:none!important;transition-duration:0s!important}
 
-/* o painel: 3 colunas no PC (cabe sem rolar), uma no celular e dentro de Configurações */
-html:root:root body dialog.dlg-pers:not(#_){max-width:min(1060px,calc(100% - 24px));width:1060px}
-html:root:root body .dlg-pers #psCorpo{display:grid;grid-template-columns:1fr 1.15fr 1.1fr;gap:10px;align-items:start;overflow:visible}
-@media (min-width:900px){
- html:root:root body .dlg-pers .ps-k-prev{grid-column:1;grid-row:1/3}html:root:root body .dlg-pers .ps-k-tema{grid-column:1;grid-row:3}html:root:root body .dlg-pers .ps-k-tam{grid-column:1;grid-row:4}html:root:root body .dlg-pers .ps-k-mov{grid-column:2;grid-row:4}
- html:root:root body .dlg-pers .ps-k-lcd{grid-column:2;grid-row:1}html:root:root body .dlg-pers .ps-k-det{grid-column:2;grid-row:2}html:root:root body .dlg-pers .ps-k-fonte{grid-column:2;grid-row:3}
- html:root:root body .dlg-pers .ps-k-cantos{grid-column:3;grid-row:1}html:root:root body .dlg-pers .ps-k-fundo{grid-column:3;grid-row:2/6}}
-@media (max-width:899px){html:root:root body .dlg-pers #psCorpo{grid-template-columns:1fr;overflow:auto}}
 html:root:root body .ps-sec:not(#_){padding:10px 12px;border-radius:12px;gap:7px;background:rgb(255 255 255/.32);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgb(255 255 255/.6)}
 html:root:root[data-theme=dark] body .ps-sec:not(#_){background:rgb(0 0 0/.2);box-shadow:none}
 @media (prefers-color-scheme:dark){html:root:root:not([data-theme=light]) body .ps-sec:not(#_){background:rgb(0 0 0/.2);box-shadow:none}}
@@ -1212,7 +1271,7 @@ html:root:root body .ps-cor[aria-checked=true]:not(#_)::after{content:"";positio
 html:root:root body .ps-livre:not(#_){position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--metal);border:1px solid var(--metal-borda);color:#263020;cursor:pointer;overflow:hidden}
 html:root:root body .ps-livre input:not(#_){position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 html:root:root body .ps-fonte:not(#_){font-size:15px}
-html:root:root body .ps-walls:not(#_){grid-template-columns:repeat(3,1fr);gap:6px}
+html:root:root body .ps-walls:not(#_){grid-template-columns:repeat(4,1fr);gap:6px}
 html:root:root body .ps-wall:not(#_){border-radius:8px;border:2px solid var(--metal-borda);box-shadow:0 1px 0 rgb(255 255 255/.4)}
 html:root:root body .ps-wall[aria-checked=true]:not(#_){border-color:var(--lcd);box-shadow:0 0 0 2px var(--lcd-bg),0 0 10px rgb(var(--lcd-rgb)/.6)}
 html:root:root body .ps-wall-p:not(#_){display:grid;place-items:center;align-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--soft);border-style:dashed}
@@ -1262,7 +1321,8 @@ html:root:root body :is(.mp-lcd,.pv2-lcd,.bn-card .nums>*):not(#_):not(#_)::afte
 @keyframes crt-cint{0%,100%{opacity:1}7%{opacity:.94}8%{opacity:1}52%{opacity:.97}53%{opacity:1}81%{opacity:.95}82%{opacity:1}}
 /* o equalizador do player e o da prévia acendem como fósforo */
 html:root:root body :is(.mp-eq,.pv2-eq):not(#_){filter:drop-shadow(0 0 4px rgb(var(--lcd-rgb)/.7))}
-
+html:root:root body .ps-est[aria-checked=true]:not(#_){border-color:var(--lcd-borda);box-shadow:0 0 0 1px var(--lcd-borda),0 0 10px rgb(var(--lcd-rgb)/.35)}
+</style><script>try{if(localStorage.getItem("orbe-estilo")==="sinal")document.getElementById("estilo-sinal").media="all"}catch(e){}</script><style>
 .est{margin:0 0 14px}.est summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;cursor:pointer}.est summary b{display:flex;gap:6px;align-items:center}
 .eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px}.eg h3{margin:0 0 8px;font-size:15px}
 .eb{display:grid;gap:7px}.ebl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(50px,1fr) auto;align-items:center;gap:4px 8px;font-size:13px}.ebl small{grid-column:1/-1;margin-top:-5px;color:var(--soft);font-size:11.5px}
@@ -2150,6 +2210,8 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
    Vale para todas as páginas que carregam tema.js. A cor é trocada reescrevendo as regras de CSS já carregadas. */
 (() => {
   const H = document.documentElement, K = 'orbe-pers';
+  /* tema do site: Clássico (amarelo, padrão) ou Orbe Sinal (tema-sinal.css) */
+  const sinal = () => H.dataset.estilo === 'sinal';
   const PADRAO = {cor: '#ffd60a', lcd: '#bfe64e', det: '#e4467c', fonte: 'Orbe', texto: 1, cantos: 1, fundo: 'pontos', wall: '', anim: 'normal', cursor: 'sistema'};
   /* wallpapers: cenários de batalha do próprio Showdown; "proprio" é uma imagem do usuário (guardada à parte, em orbe-wall) */
   const WALLS = ['beach', 'city', 'desert', 'forest', 'meadow', 'icecave', 'deepsea', 'skypillar', 'library', 'earthycave'];
@@ -2179,7 +2241,7 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
   const orig = new WeakMap();
   let cfg = le();
   const transforma = (p, v) => {
-    /* cor antiga desligada (tema Orbe Sinal usa --lcd e --det) */
+    if (!sinal() && cfg.cor.toLowerCase() !== PADRAO.cor) v = trocaCor(v); /* no Orbe Sinal a cor vem de --lcd e --det */
     if (cfg.fonte !== 'Orbe' && FONTE_RX.test(v)) v = v.replace(/"?(Unbounded|Archivo)"?/g, `"${cfg.fonte}"`);
     if (cfg.cantos !== 1 && RAD.test(p)) v = v.replace(/(\d*\.?\d+)px/g, (m, n) => Math.round(n * cfg.cantos * 10) / 10 + 'px');
     return v;
@@ -2207,7 +2269,7 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
       if (el.closest('[data-pers-fixo]')) continue;
       let m = origA.get(el);
       if (!m) { m = []; for (const a of ATTR) { const v = el.getAttribute(a); if (v && ALVO.test(v)) m.push([a, v]); } origA.set(el, m); }
-      for (const [a, v] of m) { const n = v; if (el.getAttribute(a) !== n) el.setAttribute(a, n); }
+      for (const [a, v] of m) { const n = !sinal() && cfg.cor.toLowerCase() !== PADRAO.cor ? trocaCor(v) : v; if (el.getAttribute(a) !== n) el.setAttribute(a, n); }
     }
   };
   let tocado = false, pend = 0;
@@ -2218,7 +2280,7 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
   };
   const aplica = () => {
     cfg = le(); montaMapa(cfg.cor); fonte(cfg.fonte);
-    const padrao = cfg.fonte === 'Orbe' && cfg.cantos === 1;
+    const padrao = (sinal() || cfg.cor.toLowerCase() === PADRAO.cor) && cfg.fonte === 'Orbe' && cfg.cantos === 1;
     if (!padrao || tocado) { css(); attrs(document); tocado = true; }
     H.style.zoom = cfg.texto === 1 ? '' : cfg.texto;
     H.classList.toggle('fundo-liso', cfg.fundo === 'liso');
@@ -2227,8 +2289,8 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
     H.classList.toggle('calmo', cfg.anim === 'reduzida');
     H.classList.toggle('cur-sis', true); /* tema Orbe Sinal: sempre o cursor do sistema */
     H.style.setProperty('--pers-cor', cfg.cor);
-    tons('lcd', cfg.lcd, PADRAO.lcd, c => ({'--lcd': toHex(c), '--lcd-rgb': c.join(' '), '--lcd-bg': toHex(mix(c, [8, 10, 6], .85)), '--lcd-borda': toHex(mix(c, [8, 10, 6], .6))}));
-    tons('det', cfg.det, PADRAO.det, c => ({'--det': toHex(c), '--det-rgb': c.join(' '), '--det-claro': toHex(mix(c, [255, 255, 255], .3)), '--det-escuro': toHex(mix(c, [0, 0, 0], .18)),
+    tons('lcd', sinal() ? cfg.lcd : '', PADRAO.lcd, c => ({'--lcd': toHex(c), '--lcd-rgb': c.join(' '), '--lcd-bg': toHex(mix(c, [8, 10, 6], .85)), '--lcd-borda': toHex(mix(c, [8, 10, 6], .6))}));
+    tons('det', sinal() ? cfg.det : '', PADRAO.det, c => ({'--det': toHex(c), '--det-rgb': c.join(' '), '--det-claro': toHex(mix(c, [255, 255, 255], .3)), '--det-escuro': toHex(mix(c, [0, 0, 0], .18)),
       '--det-borda': toHex(mix(c, [0, 0, 0], .4)), '--det-sombra': toHex(mix(c, [0, 0, 0], .48)), '--amar': toHex(mix(c, [0, 0, 0], .12)), '--amar-rgb': c.join(' '), '--acc': toHex(mix(c, [0, 0, 0], .08))}));
   };
   /* põe (ou tira, se for o padrão) as variáveis de uma cor no <html> */
@@ -2243,39 +2305,45 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
 
   /* o painel de personalização (o mesmo no site e na Arena). Muda na hora; quem mostra o painel escuta "orbe-pers-ui" para redesenhar */
   const escH = t => String(t ?? '').replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
-  const secoes = () => { const c = le(), tema = localStorage.getItem('orbe-tema') || 'auto';
+  const secoes = () => { const c = le(), tema = localStorage.getItem('orbe-tema') || 'auto', si = sinal(), gl = si ? '' : ' glass';
     const op = (k, v, t, ic) => `<button class="ps-op" role="radio" data-ps="${k}" data-pv="${v}" aria-checked="${String(c[k]) === String(v)}">${ic ? `<i class="ti ${ic}"><\/i>` : ''}${t}<\/button>`;
     const LCDS = [['#bfe64e', 'Limão'], ['#7dffb0', 'Menta'], ['#5fe3ff', 'Água'], ['#ffb43a', 'Âmbar'], ['#ff8a5c', 'Laranja'], ['#ff6b8b', 'Vermelho'], ['#d6b4ff', 'Lilás'], ['#eef3ff', 'Gelo']];
     const DETS = [['#e4467c', 'Rosa'], ['#ff7a2f', 'Laranja'], ['#e23b3b', 'Vermelho'], ['#8a5cff', 'Roxo'], ['#2f7bff', 'Azul'], ['#19a974', 'Verde'], ['#4a4f58', 'Grafite']];
+    const CORES = [['#ffd60a', 'Amarelo Orbe'], ['#ff9f1c', 'Laranja'], ['#ff6b6b', 'Coral'], ['#ff7eb6', 'Rosa'], ['#c49bff', 'Lilás'], ['#7cc4ff', 'Céu'], ['#5ee6c8', 'Menta'], ['#9be15d', 'Limão'], ['#f4f1e4', 'Pérola']];
     const cores = (k, lista) => `<div class="ps-ops ps-cores" data-pers-fixo>${lista.map(([v, t]) => `<button class="ps-cor" role="radio" data-ps="${k}" data-pv="${v}" aria-checked="${String(c[k]).toLowerCase() === v}" title="${t}" aria-label="${t}" style="--c:${v}"><\/button>`).join('')}
   <label class="ps-livre" title="Outra cor"><input type="color" data-psl="${k}" value="${escH(c[k])}" aria-label="Outra cor"><i class="ti ti-color-picker"><\/i><\/label><\/div>`;
+    const sec = (k, ic, t, corpo, nota) => `<section class="ps-sec${gl} ps-k-${k}"><h3><i class="ti ${ic}"><\/i>${t}<\/h3>${nota ? `<p class="note">${nota}<\/p>` : ''}${corpo}<\/section>`;
     const wOn = w => c.fundo === 'wall' && c.wall === w;
-    return `<section class="ps-sec ps-k-prev" aria-label="Prévia"><div class="pv2"><div class="pv2-cab"><span class="pv2-led"><\/span>Prévia<\/div>
+    const estilo = sec('estilo', 'ti-layout-dashboard', 'Tema do site', `<div class="ps-ests">
+  <button class="ps-est" role="radio" data-psestilo="classico" aria-checked="${!si}"><span class="pe-mini pe-classico"><i><\/i><b><\/b><u><\/u><\/span><b>Clássico<\/b><small>Amarelo Orbe, limpo e direto<\/small><\/button>
+  <button class="ps-est" role="radio" data-psestilo="sinal" aria-checked="${si}"><span class="pe-mini pe-sinal"><b><\/b><i><\/i><u><\/u><\/span><b>Orbe Sinal<\/b><small>Creme, metal e telas CRT<\/small><\/button><\/div>`);
+    const prev = `<section class="ps-sec ps-k-prev" aria-label="Prévia"><div class="pv2"><div class="pv2-cab"><span class="pv2-led"><\/span>Prévia<\/div>
   <div class="pv2-lcd"><small>rating<\/small><b>1374<\/b><i class="pv2-eq"><\/i><\/div>
   <div class="pv2-abas"><span class="on">Jogar<\/span><span>Times<\/span><span>Perfil<\/span><\/div>
-  <div class="pv2-bts"><span class="pv2-bt">Times<\/span><span class="pv2-bt pv2-a">Procurar partida<\/span><\/div><\/div><\/section>
- <section class="ps-sec ps-k-tema"><h3><i class="ti ti-sun-moon"><\/i>Tema<\/h3><div class="ps-ops">
-  ${[['auto', 'Automático', 'ti-device-desktop'], ['light', 'Claro', 'ti-sun'], ['dark', 'Escuro', 'ti-moon']].map(([v, t, i]) => `<button class="ps-op" role="radio" data-pstema="${v}" aria-checked="${tema === v}"><i class="ti ${i}"><\/i>${t}<\/button>`).join('')}<\/div><\/section>
- <section class="ps-sec ps-k-lcd"><h3><i class="ti ti-device-tv-old"><\/i>Cor das telas<\/h3><p class="note">O fósforo das telas CRT: aba escolhida, números, player.<\/p>${cores('lcd', LCDS)}<\/section>
- <section class="ps-sec ps-k-det"><h3><i class="ti ti-droplet"><\/i>Cor dos detalhes<\/h3><p class="note">Botão principal, luzinhas e marcadores.<\/p>${cores('det', DETS)}<\/section>
- <section class="ps-sec ps-k-fonte"><h3><i class="ti ti-typography"><\/i>Fonte dos títulos<\/h3><div class="ps-ops">
-  ${Object.keys(FONTES).map(f => `<button class="ps-op ps-fonte" role="radio" data-ps="fonte" data-pv="${f}" aria-checked="${c.fonte === f}" style="font-family:'${f === 'Orbe' ? 'Archivo' : f}',sans-serif">${f === 'Orbe' ? 'Orbe' : f === 'Press Start 2P' ? 'Pixel' : f === 'VT323' ? 'Fósforo CRT' : f}<\/button>`).join('')}<\/div><\/section>
- <section class="ps-sec ps-k-tam"><h3><i class="ti ti-text-size"><\/i>Tamanho de tudo<\/h3><div class="ps-ops">
-  ${op('texto', .9, 'Pequeno')}${op('texto', 1, 'Normal')}${op('texto', 1.1, 'Grande')}${op('texto', 1.2, 'Enorme')}<\/div><\/section>
- <section class="ps-sec ps-k-cantos"><h3><i class="ti ti-border-corner-rounded"><\/i>Cantos<\/h3><div class="ps-ops">
-  ${op('cantos', 1, 'Redondos', 'ti-circle')}${op('cantos', .55, 'Suaves', 'ti-border-corner-rounded')}${op('cantos', .15, 'Retos', 'ti-square')}<\/div><\/section>
- <section class="ps-sec ps-k-fundo"><h3><i class="ti ti-photo"><\/i>Fundo<\/h3><div class="ps-ops">
-  ${op('fundo', 'pontos', 'Grade', 'ti-grid-4x4')}${op('fundo', 'liso', 'Liso', 'ti-square-rounded')}<\/div>
-  <p class="note">Ou um cenário de batalha, ou uma imagem sua. O vidro das barras distorce o que estiver atrás.<\/p>
+  <div class="pv2-bts"><span class="pv2-bt">Times<\/span><span class="pv2-bt pv2-a">Procurar partida<\/span><\/div><\/div><\/section>`;
+    const claro = sec('tema', 'ti-sun-moon', 'Claro ou escuro', `<div class="ps-ops">
+  ${[['auto', 'Automático', 'ti-device-desktop'], ['light', 'Claro', 'ti-sun'], ['dark', 'Escuro', 'ti-moon']].map(([v, t, i]) => `<button class="ps-op" role="radio" data-pstema="${v}" aria-checked="${tema === v}"><i class="ti ${i}"><\/i>${t}<\/button>`).join('')}<\/div>`);
+    const tam = sec('tam', 'ti-text-size', 'Tamanho e cantos', `<div class="ps-ops">${op('texto', .9, 'Pequeno')}${op('texto', 1, 'Normal')}${op('texto', 1.1, 'Grande')}${op('texto', 1.2, 'Enorme')}<\/div>
+  <div class="ps-ops">${op('cantos', 1, 'Redondos', 'ti-circle')}${op('cantos', .55, 'Suaves', 'ti-border-corner-rounded')}${op('cantos', .15, 'Retos', 'ti-square')}<\/div>`);
+    const fonte = sec('fonte', 'ti-typography', 'Fonte dos títulos', `<div class="ps-ops">
+  ${Object.keys(FONTES).map(f => `<button class="ps-op ps-fonte" role="radio" data-ps="fonte" data-pv="${f}" aria-checked="${c.fonte === f}" style="font-family:'${f === 'Orbe' ? 'Archivo' : f}',sans-serif">${f === 'Orbe' ? 'Orbe' : f === 'Press Start 2P' ? 'Pixel' : f === 'VT323' ? 'Fósforo CRT' : f}<\/button>`).join('')}<\/div>`);
+    const mov = sec('mov', 'ti-sparkles', 'Movimento', `<div class="ps-ops">${op('anim', 'normal', 'Normal', 'ti-player-play')}${op('anim', 'reduzida', 'Reduzido', 'ti-player-pause')}<\/div>
+  <p class="note">Vidro líquido e sons ficam em <a href="#" data-cfg>Configurações<\/a>.<\/p>`);
+    const fundo = sec('fundo', 'ti-photo', 'Fundo', `<div class="ps-ops">${op('fundo', 'pontos', si ? 'Grade' : 'Pontinhos', si ? 'ti-grid-4x4' : 'ti-grid-dots')}${op('fundo', 'liso', 'Liso', 'ti-square-rounded')}<\/div>
+  <p class="note">Ou um cenário de batalha do Showdown, ou uma imagem sua.<\/p>
   <div class="ps-walls" data-pers-fixo>${WALLS.map(w => `<button class="ps-wall" role="radio" data-pswall="${w}" aria-checked="${wOn(w)}" aria-label="${w}" style="background-image:url(${wallUrl(w)})"><\/button>`).join('')}
-  <label class="ps-wall ps-wall-p" role="radio" aria-checked="${wOn('proprio')}" title="Imagem sua"${localStorage.getItem('orbe-wall') ? ` style="background-image:url(${localStorage.getItem('orbe-wall')})"` : ''}><input type="file" accept="image/*" id="ps-wall-arq" hidden><i class="ti ti-upload"><\/i><span>Sua<\/span><\/label><\/div><\/section>
- <section class="ps-sec ps-k-mov"><h3><i class="ti ti-sparkles"><\/i>Movimento<\/h3><div class="ps-ops">
-  ${op('anim', 'normal', 'Normal', 'ti-player-play')}${op('anim', 'reduzida', 'Reduzido', 'ti-player-pause')}<\/div>
-  <p class="note">Vidro líquido e sons ficam em <a href="#" data-cfg>Configurações<\/a>.<\/p><\/section>`; };
+  <label class="ps-wall ps-wall-p" role="radio" aria-checked="${wOn('proprio')}" title="Imagem sua"${localStorage.getItem('orbe-wall') ? ` style="background-image:url(${localStorage.getItem('orbe-wall')})"` : ''}><input type="file" accept="image/*" id="ps-wall-arq" hidden><i class="ti ti-upload"><\/i><span>Sua<\/span><\/label><\/div>`);
+    const col = (...x) => `<div class="ps-col">${x.join('')}<\/div>`;
+    if (si) return col(estilo, prev, claro) + col(sec('lcd', 'ti-device-tv-old', 'Cor das telas', cores('lcd', LCDS), 'O fósforo das telas CRT: aba escolhida, números, player.'),
+      sec('det', 'ti-droplet', 'Cor dos detalhes', cores('det', DETS), 'Botão principal, luzinhas e marcadores.'), fonte, mov) + col(tam, fundo);
+    return col(estilo, claro, mov) + col(sec('cor', 'ti-droplet', 'Cor de destaque', cores('cor', CORES), 'A faixa do topo, os botões, a pokébola e os detalhes.'), fonte, tam) + col(fundo); };
   const ui = () => dispatchEvent(new Event('orbe-pers-ui'));
+  const estiloPoe = v => { if (v === 'sinal') H.dataset.estilo = 'sinal'; else delete H.dataset.estilo; localStorage.setItem('orbe-estilo', v);
+    const st = document.getElementById('estilo-sinal'); if (st) st.media = v === 'sinal' ? 'all' : 'not all'; aplica(); dispatchEvent(new Event('orbe-pers')); };
   const temaPoe = t => { if (t === 'auto') delete H.dataset.theme; else H.dataset.theme = t; localStorage.setItem('orbe-tema', t); };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-ps],[data-pstema],[data-pswall],#ps-reset'); if (!b) return;
-    if (b.id === 'ps-reset') { reseta(); temaPoe('auto'); ui(); return; }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ps],[data-pstema],[data-pswall],[data-psestilo],#ps-reset'); if (!b) return;
+    if (b.id === 'ps-reset') { reseta(); temaPoe('auto'); estiloPoe('classico'); ui(); return; }
+    if (b.dataset.psestilo) { estiloPoe(b.dataset.psestilo); ui(); return; }
     if (b.dataset.pstema) { temaPoe(b.dataset.pstema); ui(); return; }
     if (b.dataset.pswall) { salva({fundo: 'wall', wall: b.dataset.pswall}); ui(); return; }
     const k = b.dataset.ps, v = b.dataset.pv; salva({[k]: ['texto', 'cantos'].includes(k) ? +v : v}); ui(); });

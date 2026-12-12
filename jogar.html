@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0e10"><link rel="apple-touch-icon" href="icone-192.png"><link rel="icon" type="image/svg+xml" href="orbe.svg"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>try{const t=localStorage.getItem("orbe-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}addEventListener("storage",e=>{if(e.key==="orbe-tema"){const t=e.newValue;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}})</script>
+<script>try{if(localStorage.getItem("orbe-estilo")==="sinal")document.documentElement.dataset.estilo="sinal";const t=localStorage.getItem("orbe-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}addEventListener("storage",e=>{if(e.key==="orbe-tema"){const t=e.newValue;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}})</script>
 <script>(()=>{const q=new URLSearchParams(location.search);if(!q.get('token')||!q.get('user'))return;
  const d={token:q.get('token'),user:q.get('user'),assertion:q.get('assertion')||''};try{localStorage.setItem('orbe-oauth',JSON.stringify({token:d.token,user:d.user,em:Date.now()}))}catch(e){}
  if(window.opener&&!window.opener.closed){try{window.opener.postMessage({orbeOauth:d},location.origin)}catch(e){}window.close()}
@@ -812,8 +812,9 @@ body.sel-aberto{overflow:hidden}
  .sel-h{padding-top:4px}.sel-op{min-height:58px}
 }
 </style>
-<link rel="stylesheet" href="tema.css?v=45">
-<script src="tema.js?v=13" defer></script>
+<link rel="stylesheet" href="tema.css?v=50">
+<link rel="stylesheet" href="tema-sinal.css?v=2" id="estilo-sinal" media="not all"><script>try{if(localStorage.getItem("orbe-estilo")==="sinal")document.getElementById("estilo-sinal").media="all"}catch(e){}</script>
+<script src="tema.js?v=16" defer></script>
 </head>
 <body>
 <header class="top"><nav class="vidro" data-liq="999">

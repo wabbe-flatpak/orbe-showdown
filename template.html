@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0e10"><link rel="apple-touch-icon" href="icone-192.png"><link rel="icon" type="image/svg+xml" href="orbe.svg"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{const t=localStorage.getItem("orbe-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("orbe-lente")==="0")document.documentElement.classList.add("sem-lente")}catch(e){}</script>
+<script>try{if(localStorage.getItem("orbe-estilo")==="sinal")document.documentElement.dataset.estilo="sinal";const t=localStorage.getItem("orbe-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("orbe-lente")==="0")document.documentElement.classList.add("sem-lente")}catch(e){}</script>
 <title>Orbe Showdown</title>
 <meta name="claude:search" content="Caderno de estudo de Pokémon Showdown Doubles Ubers com placar e lista de partidas, botão para compartilhar cada resultado, times com sprites, mecânicas, adversários, replays e notas do vídeo. Visual de vidro líquido em tons neutros com um toque de rosa, vidro só nas barras e menus, sobre um fundo animado e desfocado, com um orbe de cristal como marca e barra flutuante embaixo no celular. Também abre o Pokémon Showdown dentro da página quando aberto no computador.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,6 +234,7 @@ footer{margin:40px auto 0}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--soft)}.stack td:empty{display:none}.g3{grid-template-columns:minmax(0,1fr)}.evr{grid-template-columns:minmax(0,1fr) 80px auto auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /*TEMA_CSS*/
+</style><style id="estilo-sinal" media="not all">/*SINAL_CSS*/</style><script>try{if(localStorage.getItem("orbe-estilo")==="sinal")document.getElementById("estilo-sinal").media="all"}catch(e){}</script><style>
 .est{margin:0 0 14px}.est summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;cursor:pointer}.est summary b{display:flex;gap:6px;align-items:center}
 .eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px}.eg h3{margin:0 0 8px;font-size:15px}
 .eb{display:grid;gap:7px}.ebl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(50px,1fr) auto;align-items:center;gap:4px 8px;font-size:13px}.ebl small{grid-column:1/-1;margin-top:-5px;color:var(--soft);font-size:11.5px}

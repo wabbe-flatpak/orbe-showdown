@@ -76,6 +76,6 @@ data = {
 }
 js = json.dumps(data, ensure_ascii=False).replace("</", r"<\/")
 page = (here / "template.html").read_text(encoding="utf-8").replace("/*DADOS*/null", js)
-page = page.replace("/*LIQUIDO_CSS*/", (here / "liquido.css").read_text(encoding="utf-8")).replace("/*TEMA_CSS*/", (here / "tema.css").read_text(encoding="utf-8")).replace("/*TEMA_JS*/", (here / "tema.js").read_text(encoding="utf-8").replace("</", r"<\/")).replace("/*LIQUIDO_JS*/", (here / "liquido.js").read_text(encoding="utf-8").replace("</", r"<\/"))
+page = page.replace("/*LIQUIDO_CSS*/", (here / "liquido.css").read_text(encoding="utf-8")).replace("/*TEMA_CSS*/", (here / "tema.css").read_text(encoding="utf-8")).replace("/*SINAL_CSS*/", (here / "tema-sinal.css").read_text(encoding="utf-8")).replace("/*TEMA_JS*/", (here / "tema.js").read_text(encoding="utf-8").replace("</", r"<\/")).replace("/*LIQUIDO_JS*/", (here / "liquido.js").read_text(encoding="utf-8").replace("</", r"<\/"))
 (here / "index.html").write_text(page, encoding="utf-8")
 print("ok", len(page), "partidas:", len(partidas), "sprites:", len(sprites))

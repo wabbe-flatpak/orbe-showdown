@@ -92,6 +92,7 @@ box-shadow:inset 0 1.5px 0 rgb(255 255 255/.55),inset 0 -1px 0 rgb(255 255 255/.
 .top nav.vidro .nl.on,.tabbar.vidro a.on{background:linear-gradient(180deg,#ffe45c,#ffd000)!important;color:#121212!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.8),inset 0 -2px 4px rgb(160 110 0/.35),0 4px 12px -4px rgb(0 0 0/.5)}
 :root.rolou .top nav.vidro,:root.rolou .tabbar.vidro{background:light-dark(linear-gradient(180deg,rgb(30 30 34/.55),rgb(10 10 12/.68)),linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/.04)))!important}
 /* hover dos cartões: sem mancha, só sobe um pouco e a borda acende */
+html:not([data-estilo=sinal]) .pt::after,html:not([data-estilo=sinal]) .tb::after{display:none!important}
 .pt,.tb{transition:transform .5s cubic-bezier(.2,.9,.2,1),box-shadow .5s,border-color .5s}
 .pt:hover,.tb:hover{transform:translateY(-4px);border-color:light-dark(rgb(0 0 0/.18),rgb(255 255 255/.32))!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 26px 46px -24px var(--g-shadow)!important}
 /* lupa de vidro: pequena, pouco zoom, só sobre objetos; o cursor vira um ponto */
@@ -581,10 +582,42 @@ dialog.dx:has(.sdr){max-width:min(1320px,97vw)}
    =================================================================================== */
 html:root{--r-painel:12px;--r-ctl:8px;--r-tag:6px;--marca:#ffd60a;--marca-tx:#1d2025;
  --cur-padrao:auto;--cur-clique:pointer;--cur-texto:text;--cur-ajuda:help;--cur-espera:progress;--cur-mira:crosshair;--cur-mover:move;--cur-pegar:grab;--cur-pegando:grabbing;--cur-proibido:not-allowed;--cur-zoom:zoom-in;--cur-lados:ew-resize;--cur-cimabaixo:ns-resize}
+html:root:not([data-estilo=sinal]),html:root:not([data-estilo=sinal])[data-theme=light]{--bg:#f3f4f6;--surf:#ffffff;--line:#dfe2e6;--ink:#1d2025;--soft:#5c6570;--chip:#eceef1;--acc:#1d2025;--accbg:#fff3b0;--g-shadow:rgb(15 20 30/.12)}
+@media (prefers-color-scheme:dark){html:root:not([data-estilo=sinal]):not([data-theme=light]){--bg:#0f1113;--surf:#171a1e;--line:#2a2f35;--ink:#e7e9ec;--soft:#97a0aa;--chip:#20242a;--acc:#ffd60a;--accbg:rgb(255 214 10/.14);--g-shadow:rgb(0 0 0/.5)}}
+html:root:not([data-estilo=sinal])[data-theme=dark]{--bg:#0f1113;--surf:#171a1e;--line:#2a2f35;--ink:#e7e9ec;--soft:#97a0aa;--chip:#20242a;--acc:#ffd60a;--accbg:rgb(255 214 10/.14);--g-shadow:rgb(0 0 0/.5)}
+html:root:not([data-estilo=sinal]) body{background:var(--bg)!important;color:var(--ink)}
+html:root:not([data-estilo=sinal]) body::before,html:root:not([data-estilo=sinal]) body::after{background-image:none!important}
 #lupa,#ponto,.retic,.prisma .aura,.btn-liq .aura{display:none!important}
 html.lupa-on,html.lupa-on *{cursor:auto!important}
+/* superfícies sólidas */
+html:root:not([data-estilo=sinal]) .card,html:root:not([data-estilo=sinal]) .vidro,html:root:not([data-estilo=sinal]) [data-liq]:not(.btn-liq):not(.btn),html:root:not([data-estilo=sinal]) .glass,html:root:not([data-estilo=sinal]) .lb-bat.card,html:root:not([data-estilo=sinal]) .dlg-times .card,html:root:not([data-estilo=sinal]) dialog>.card{background:var(--surf)!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:var(--r-painel)!important}
+html:root:not([data-estilo=sinal]) dialog>.card{box-shadow:0 24px 60px -20px var(--g-shadow)!important}
+html:root:not([data-estilo=sinal]) dialog::backdrop{background:rgb(10 12 15/.55)!important;backdrop-filter:none!important}
+html:root:not([data-estilo=sinal]) .fmt,html:root:not([data-estilo=sinal]) #destaques .fmt{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.pt::after,.tb::after{display:none!important}
+/* barra de cima: faixa sólida, não cápsula de vidro */
+html:root:not([data-estilo=sinal]) .top nav.vidro,html:root:not([data-estilo=sinal]) .tabbar.vidro{background:var(--surf)!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root:not([data-estilo=sinal]) .tab.on,html:root:not([data-estilo=sinal]) .nl.on,html:root:not([data-estilo=sinal]) .tabbar a.on,html:root:not([data-estilo=sinal]) .tabbar .tab.on{background:var(--marca)!important;color:var(--marca-tx)!important}
+html:root:not([data-estilo=sinal]) .tab,html:root:not([data-estilo=sinal]) .nl{border-radius:var(--r-ctl)!important}
+html:root:not([data-estilo=sinal]) .cfg-g{color:var(--ink)!important}
+/* botões: controles de 8px; principal amarelo; secundário cinza claro */
+html:root:not([data-estilo=sinal]) .btn,html:root:not([data-estilo=sinal]) .btn-liq,html:root:not([data-estilo=sinal]) .btn.g{border-radius:var(--r-ctl)!important;border:1px solid var(--line)!important;background:var(--chip)!important;color:var(--ink)!important;box-shadow:none!important;font-weight:700;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
+html:root:not([data-estilo=sinal]) .btn:hover,html:root:not([data-estilo=sinal]) .btn-liq:hover,html:root:not([data-estilo=sinal]) .btn.g:hover{background:var(--line)!important;color:var(--ink)!important}
+html:root:not([data-estilo=sinal]) .btn.a,html:root:not([data-estilo=sinal]) .btn-liq.jogar,html:root:not([data-estilo=sinal]) .btn-liq.jogar:hover{background:var(--marca)!important;color:var(--marca-tx)!important;border-color:transparent!important}
+html:root:not([data-estilo=sinal]) .btn-liq.jogar:hover{filter:brightness(.95)}
+html:root:not([data-estilo=sinal]) .btn-liq::before,html:root:not([data-estilo=sinal]) .btn-liq::after{display:none!important}
+html:root:not([data-estilo=sinal]) .btn.sm{border-radius:var(--r-tag)!important}
+html:root:not([data-estilo=sinal]) input,html:root:not([data-estilo=sinal]) select,html:root:not([data-estilo=sinal]) textarea{border-radius:var(--r-ctl)!important;background:var(--bg)!important;border:1px solid var(--line)!important}
+html:root:not([data-estilo=sinal]) .fmt{border-radius:var(--r-ctl)!important;background:var(--bg)!important;border:1px solid var(--line)!important}
+html:root:not([data-estilo=sinal]) .fmt.on{border-color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink)!important}
+/* tipografia: caixa normal, largura normal */
+html:root:not([data-estilo=sinal]) h1,html:root:not([data-estilo=sinal]) h2,html:root:not([data-estilo=sinal]) h3{font-family:Archivo,system-ui,sans-serif!important;font-stretch:100%!important;letter-spacing:-.015em!important;text-transform:none!important}
+html:root:not([data-estilo=sinal]) h2{font-weight:800}html:root:not([data-estilo=sinal]) h3{font-weight:700}
+html:root:not([data-estilo=sinal]) body{font-family:Manrope,system-ui,sans-serif}
 /* Início: banner amarelo liso, sem sublinhado desenhado nem palavra destacada */
 .banner .risco{display:none!important}.banner h1 b{font-weight:inherit!important}
+html:root:not([data-estilo=sinal]) .banner::before{background-image:none!important}
+html:root:not([data-estilo=sinal]) .vidro::before,html:root:not([data-estilo=sinal]) .vidro::after,html:root:not([data-estilo=sinal]) [data-liq]::before,html:root:not([data-estilo=sinal]) [data-liq]::after,html:root:not([data-estilo=sinal]) .glass::before,html:root:not([data-estilo=sinal]) .glass::after{background:none!important;box-shadow:none!important;border:0!important}
 /* lobby no PC: o cartão Batalha nunca encolhe (o botão Procurar partida não pode ficar coberto); em telas baixas some o que é secundário */
 @media (min-width:1100px){html:root #vLobby .lb-col>.lb-bat{flex:none!important;min-height:auto!important}}
 @media (min-width:1100px) and (max-height:900px){#vLobby .lb-col>.lb-site{display:none!important}#vLobby .lb-des .note{display:none}}
@@ -605,273 +638,7 @@ html:root body .mvb.tipo.tipo:hover:not(:disabled){background:color-mix(in srgb,
 html:root body .mvb.tipo.tipo small{color:var(--soft)!important}
 html:root .mvb{border-radius:var(--r-ctl)!important}
 
-/* ===================================================================================
-   TEMA "ORBE SINAL" (12/12/2026). Referências: Documents/Showdown-Claude/referencias-visual
-   (softsignal/AeroLog: aparelho creme com moldura de metal verde-acinzentado, telas LCD
-   verde-limão, detalhes rosa; Mac antigo: cromado e abas). Sem holográfico.
-   Plástico creme translúcido + vidro líquido que distorce (liquido.js) na barra de cima,
-   cartões do Início, player e diálogos. Botões com mola.
-   Pontos de restauração: git tag ponto-antes-y2k (sóbrio) e ponto-orbe-psp (azul/holo).
-   =================================================================================== */
-html:root:root,html:root:root[data-theme=light],html:root:root[data-theme=dark]{color-scheme:light!important;
- --bg:#1a2223;--surf:#e8e5d0;--surf2:#dcd9c2;--ink:#273021;--soft:#646b56;--line:rgb(60 72 40/.2);--chip:rgb(60 72 40/.08);
- --acc:#d63b70;--accbg:rgb(214 59 112/.12);--ok:#4e8a22;--okbg:rgb(78 138 34/.14);--bad:#cf3150;--badbg:rgb(207 49 80/.12);--warn:#b9851a;
- --metal:linear-gradient(180deg,#e3e6dc 0%,#c2c8b9 45%,#a3ab98 70%,#cdd2c5 100%);--metal-borda:#6d7663;
- --rosa:linear-gradient(180deg,var(--det-claro) 0%,var(--det) 55%,var(--det-escuro) 100%);
- --lcd-bg:#263412;--lcd-borda:#56682c;--creme-claro:#f3f1e3;--papel:#ece9d6;
- --mola:cubic-bezier(.34,1.56,.64,1);
- --lcd:#bfe64e;--lcd-rgb:191 230 78;--det:#e4467c;--det-rgb:228 70 124;--det-claro:#ff7aa6;--det-escuro:#bf2f62;--det-borda:#8f2049;--det-sombra:#7d1b40}
-html:root:root body{background:
- radial-gradient(60vw 40vw at 50% -10%,rgb(var(--lcd-rgb)/.09),transparent 70%),
- linear-gradient(rgb(205 225 170/.06) 1px,transparent 1px) 0 0/24px 24px,
- linear-gradient(90deg,rgb(205 225 170/.06) 1px,transparent 1px) 0 0/24px 24px,
- #1a2223!important;background-attachment:fixed!important;color:var(--ink)!important;font-family:Manrope,system-ui,sans-serif}
-html:root:root body::before,html:root:root body::after{background-image:none!important}
-html:root:root #fundo,html:root:root .veu{display:none!important}
-html:root:root ::selection{background:var(--det);color:#fff}
-html:root:root body *{scrollbar-color:#9aa18c transparent;scrollbar-width:thin}
-
-/* títulos */
-html:root:root h1,html:root:root h2,html:root:root h3{font-family:Archivo,system-ui,sans-serif!important;font-stretch:100%!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--ink)}
-html:root:root h2{font-weight:800}html:root:root h3{font-weight:700}
-html:root:root body .card>h2{display:flex;align-items:center;gap:8px}
-html:root:root body .card>h2::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd0e0,var(--det) 60%,#9c2350);box-shadow:0 0 6px rgb(var(--det-rgb)/.7)}
-
-/* painéis: plástico creme dentro de moldura de metal */
-html:root:root body :is(.card,.pt,.tb,.graf,.amea,.stat):not(dialog *):not(.bn-card){
- background:linear-gradient(180deg,var(--creme-claro),var(--surf) 30%,var(--surf2)) padding-box,var(--metal) border-box!important;
- border:4px solid transparent!important;border-radius:14px!important;
- box-shadow:0 0 0 1px var(--metal-borda),0 14px 30px -16px rgb(0 0 0/.8),inset 0 1px 0 #fff,inset 0 0 0 1px rgb(80 90 60/.25)!important;
- backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--ink)}
-html:root:root body .card .card:not(dialog *){border-width:2px!important;border-radius:10px!important}
-html:root:root body .pt::after,html:root:root body .tb::after{display:none!important}
-
-/* vidro líquido: plástico creme translúcido que distorce o fundo */
-html:root:root body :is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card){background:linear-gradient(180deg,rgb(243 241 227/.62),rgb(220 217 194/.48))!important;border:1px solid rgb(255 255 255/.55)!important;
- backdrop-filter:var(--liq-url,) blur(2px) saturate(150%) brightness(1.05)!important;-webkit-backdrop-filter:blur(14px) saturate(150%)!important;
- box-shadow:inset 1.5px 1.5px 1px -.5px rgb(255 255 255/.95),inset -1px -1.5px 1px -.5px rgb(255 255 255/.5),inset 0 0 22px -8px rgb(255 255 255/.6),0 0 0 1px rgb(60 70 50/.35),0 16px 36px -16px rgb(0 0 0/.8)!important;color:var(--ink)!important}
-html:root:root:not(.refr) body :is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card){backdrop-filter:blur(16px) saturate(150%)!important}
-html:root:root.lite body :is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card){background:var(--surf)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html:root:root body dialog>.card{background:linear-gradient(180deg,rgb(243 241 227/.86),rgb(222 219 196/.92))!important;backdrop-filter:var(--liq-url,) blur(18px) saturate(140%)!important;border-radius:18px!important;animation:y-pop .5s var(--mola)}
-html:root:root:not(.refr) body dialog>.card{backdrop-filter:blur(18px) saturate(140%)!important}
-html:root:root body dialog::backdrop{background:rgb(10 16 14/.55)!important;backdrop-filter:blur(3px)!important}
-@keyframes y-pop{from{opacity:0;transform:scale(.9) translateY(10px)}}
-html:root:root body .aj-p{background:rgb(255 255 255/.45)!important;border:1px solid var(--line)}
-html:root:root body [data-liq]:not(:is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card))::after{display:none!important}
-html:root:root body [data-liq]:not(:is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card)):not(.btn,.btn-liq,.mvb,.card,.pt,.tb,.graf,.amea,.stat){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
-
-/* botões: tecla de metal com mola; principal rosa */
-html:root:root body :is(.btn,.btn-liq,.btn.g){border-radius:9px!important;border:1px solid var(--metal-borda)!important;background:var(--metal)!important;color:#263020!important;font-weight:800;
- text-shadow:0 1px 0 rgb(255 255 255/.7)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgb(0 0 0/.12),0 2px 0 rgb(40 48 30/.45),0 6px 12px -8px rgb(0 0 0/.6)!important;
- backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:transform .4s var(--mola),filter .2s,box-shadow .2s!important}
-html:root:root body :is(.btn,.btn-liq) .ti{color:#3f4a33!important}
-html:root:root body :is(.btn,.btn-liq):hover:not(:disabled){filter:brightness(1.05);transform:translateY(-2px) scale(1.03)}
-html:root:root body :is(.btn,.btn-liq):active:not(:disabled){transform:translateY(1px) scale(.96)!important;box-shadow:inset 0 2px 5px rgb(0 0 0/.3)!important;transition-duration:.08s!important}
-html:root:root body :is(.btn,.btn-liq):disabled{filter:grayscale(.6) brightness(.9);cursor:not-allowed}
-html:root:root body .btn-liq::before,html:root:root body .btn-liq::after{display:none!important}
-html:root:root body :is(.btn.a,.btn-liq.jogar,.btn-liq.jogar.prisma){background:var(--rosa)!important;border:1px solid var(--det-borda)!important;color:#fff!important;
- text-shadow:0 1px 0 rgb(90 10 40/.45)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.6),inset 0 -3px 0 rgb(0 0 0/.18),0 3px 0 var(--det-sombra),0 10px 22px -10px var(--det)!important}
-html:root:root body :is(.btn.a,.btn-liq.jogar) .ti{color:#fff!important}
-html:root:root body .btn.sm{border-radius:7px!important}
-
-/* abas: a escolhida vira uma telinha LCD, com seta rosa embaixo */
-html:root:root body :is(.tab,.nl,.tabbar a,.tabbar .tab){border-radius:9px!important;color:var(--ink)!important;transition:transform .4s var(--mola),background .2s!important}
-html:root:root body :is(.tab,.nl):hover{transform:translateY(-1px)}
-html:root:root body :is(.tab.on,.nl.on,.tabbar a.on,.tabbar .tab.on),html:root:root body .bt-tabs button[aria-selected=true]{background:var(--lcd-bg)!important;color:var(--lcd)!important;position:relative;
- box-shadow:inset 0 2px 6px rgb(0 0 0/.6),0 0 0 1px var(--lcd-borda),0 1px 0 rgb(255 255 255/.5)!important;text-shadow:0 0 8px rgb(var(--lcd-rgb)/.5)}
-html:root:root body :is(.tab.on,.nl.on,.tabbar a.on,.tabbar .tab.on) .ti{color:var(--lcd)!important}
-html:root:root body .top :is(.tab.on,.nl.on)::after{content:"";position:absolute;left:50%;bottom:-9px;border:5px solid transparent;border-top-color:var(--det);transform:translateX(-50%)}
-html:root:root body .bt-tabs button{transition:transform .4s var(--mola)}html:root:root body .bt-tabs button:active{transform:scale(.94)}
-html:root:root body :is(.filtros button.on,.pf-cats .on,[data-pfa].on){background:var(--lcd-bg)!important;color:var(--lcd)!important}
-html:root:root body :is(.cfg-g,.logo,.logo b){color:var(--ink)!important}
-
-/* campos: fenda clara afundada */
-html:root:root body :is(input,select,textarea){background:#f7f5ea!important;border:1px solid #9aa18c!important;border-radius:8px!important;color:var(--ink)!important;box-shadow:inset 0 2px 4px rgb(60 70 40/.25)!important}
-html:root:root body :is(input,select,textarea):focus{border-color:var(--det)!important;outline:0;box-shadow:inset 0 2px 4px rgb(60 70 40/.25),0 0 0 3px rgb(var(--det-rgb)/.2)!important}
-
-/* formatos do lobby: barras de metal com canto cortado (menu PSP); a escolhida é tela LCD com marcador rosa */
-html:root:root body #destaques .fmt{background:var(--metal)!important;color:#263020!important;border:0!important;border-radius:0!important;
- clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
- box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgb(0 0 0/.15)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:transform .4s var(--mola)!important}
-html:root:root body #destaques .fmt small{color:#5a6150!important}html:root:root body #destaques .fmt .ti{color:#3f4a33!important}
-html:root:root body #destaques .fmt:hover{transform:translateX(3px)}
-html:root:root body #destaques .fmt.on{background:var(--lcd-bg)!important;color:var(--lcd)!important;box-shadow:inset 0 2px 8px rgb(0 0 0/.7)!important;text-shadow:0 0 8px rgb(var(--lcd-rgb)/.45)}
-html:root:root body #destaques .fmt.on small{color:rgb(var(--lcd-rgb)/.75)!important}html:root:root body #destaques .fmt.on .ti{color:var(--det-claro)!important}
-
-/* Início */
-html:root:root body .banner,html:root:root body .banner::before{background:transparent!important}
-html:root:root body :is(.banner,.fim-grande,footer){--ink:#ece9d6;--soft:#aeb5a0;color:var(--ink)!important}
-html:root:root body .banner h1{color:#ece9d6!important;text-shadow:0 2px 0 rgb(0 0 0/.35)}
-html:root:root body .banner h1 *{color:inherit!important}
-html:root:root body .banner p,html:root:root body .bn-gratis{color:#aeb5a0!important;opacity:1!important}
-html:root:root body .bn-card{--ink:#273021;--soft:#5d6450}
-html:root:root body .bn-card .k{color:#3a4430!important}html:root:root body .bn-card .k .ti{color:#4e8a22!important}
-html:root:root body .bn-card .k .lv{background:var(--rosa)!important;color:#fff!important}
-html:root:root body .bn-card .nums>*{background:var(--lcd-bg)!important;border:1px solid var(--lcd-borda)!important;border-radius:8px!important;
- box-shadow:inset 0 2px 8px rgb(0 0 0/.7)!important;background-image:repeating-linear-gradient(0deg,rgb(0 0 0/.2) 0 1px,transparent 1px 3px)!important}
-html:root:root body .bn-card .nums b{font-family:VT323,ui-monospace,monospace!important;font-weight:400!important;font-size:46px!important;color:var(--lcd)!important;text-shadow:0 0 10px rgb(var(--lcd-rgb)/.55)}
-html:root:root body .bn-card .nums small{color:rgb(var(--lcd-rgb)/.7)!important;font-family:VT323,monospace!important;font-size:15px!important}
-html:root:root body .bn-card :is(.time,.tm-mini,.bandeja){background:rgb(60 70 40/.08)!important}
-html:root:root body .fim-grande h2{color:#ece9d6!important}
-html:root:root body .fim-grande .arena-vidro{background:var(--rosa)!important;border:1px solid var(--det-borda)!important;color:#fff!important;box-shadow:0 3px 0 var(--det-sombra),0 12px 26px -10px var(--det)!important}
-/* mostrador de sinal atrás dos cartões de vidro: os anéis e o ponteiro aparecem entortados pela lente */
-html:root:root body .bn-stats{position:relative;isolation:isolate}
-html:root:root body .bn-stats::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(440px,74%);aspect-ratio:1;left:14%;top:50%;translate:0 -50%;border-radius:50%;
- background:repeating-conic-gradient(rgb(var(--lcd-rgb)/.55) 0 1.2deg,transparent 1.2deg 10deg),repeating-radial-gradient(circle,transparent 0 30px,rgb(var(--lcd-rgb)/.5) 30px 32px),radial-gradient(circle,#2c3d14,#162009 70%);
- -webkit-mask:radial-gradient(circle,#000 69%,transparent 70%);mask:radial-gradient(circle,#000 69%,transparent 70%);box-shadow:0 0 60px rgb(var(--lcd-rgb)/.25)}
-html:root:root body .bn-stats::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:5px;height:min(160px,26%);left:calc(14% + min(220px,37%) - 2px);top:50%;transform-origin:50% 0;
- background:linear-gradient(var(--det-claro),var(--det));border-radius:3px;box-shadow:0 0 10px var(--det);rotate:200deg;animation:y-ponteiro 6s ease-in-out infinite alternate}
-@keyframes y-ponteiro{to{rotate:150deg}}
-
-/* batalha: golpes coloridos por tipo continuam (regra mvb.tipo acima); textos de apoio */
-html:root:root body :is(.note,.soft){color:var(--soft)!important}
-
-@media (prefers-reduced-motion:reduce){html:root:root body *{transition-duration:0s!important}html:root:root body dialog>.card{animation:none}html:root:root body .bn-stats::after{animation:none}}
-@media (min-width:1100px) and (max-height:780px){html:root:root body .pf-av{width:78px!important;height:78px!important;border-radius:16px!important}html:root:root body .pf-av img{width:66px!important;height:66px!important}html:root:root body .pf-cab{padding-block:8px!important}html:root:root body .pf-cab h2{font-size:20px!important;margin:0!important}html:root:root body .pf-cab .btn{min-height:34px!important;padding-block:4px!important}}
-/* Início: o banner tinha regras próprias mais fortes */
-html:root:root.rolou body .banner .btn-liq:not(.jogar),html:root:root body .banner .btn-liq:not(.jogar){background:var(--metal)!important;color:#263020!important;border:1px solid var(--metal-borda)!important}
-html:root:root.rolou body .banner .btn-liq:not(.jogar) .ti,html:root:root body .banner .btn-liq:not(.jogar) .ti{color:#3f4a33!important}
-html:root:root.rolou body .banner .btn-liq.jogar,html:root:root body .banner .btn-liq.jogar{background:var(--rosa)!important;color:#fff!important;border:1px solid var(--det-borda)!important}
-html:root:root.rolou body .banner .btn-liq.jogar .ti,html:root:root body .banner .btn-liq.jogar .ti{color:#fff!important}
-/* Orbe Sinal na Arena: o amarelo fixo do tema antigo vira rosa (destaque) e LCD (selecionado) */
-html:root:root{--amar:#c22f63;--amar-rgb:214 59 112;--sel-bg:#263412;--sel-ink:var(--lcd)}
-html:root:root body :is(#chMsgs,.lb-msgs,.sd-log,#vBatalha) b[style*="hsl("]{filter:brightness(.55) saturate(1.7)}
-html:root:root body #chMsgs .ch-html{color:var(--ink)!important;background:rgb(255 255 255/.5)!important;border-color:var(--line)!important;box-shadow:inset 0 1px 0 #fff!important}
-html:root:root body .bt-tabs button:not([aria-selected=true]){color:#ece9d6!important;background:rgb(255 255 255/.08)!important;border:1px solid rgb(236 233 214/.25)!important}
-/* ===== Orbe Sinal + referências novas (Winamp Metrix, players verdes, NOPLANS) ===== */
-/* player: carcaça de plástico translúcido (vidro que distorce) com tela LCD e botões redondos de metal */
-html:root:root body #musica{color:var(--ink)!important;--soft:#5d6450}
-html:root:root body #musica::after{display:none!important}
-html:root:root body #musica .mp-capa{border:3px solid transparent;background:var(--metal) border-box!important;box-shadow:0 0 0 1px var(--metal-borda),0 8px 16px -8px rgb(0 0 0/.6)!important}
-html:root:root body #musica .mp-capa .ti{color:#3f4a33!important}
-html:root:root body .mp-lcd{position:relative;display:grid;gap:2px;padding:7px 10px 8px;border-radius:8px;background:var(--lcd-bg);border:1px solid var(--lcd-borda);
- box-shadow:inset 0 2px 8px rgb(0 0 0/.75),0 1px 0 rgb(255 255 255/.6);background-image:repeating-linear-gradient(0deg,rgb(0 0 0/.22) 0 1px,transparent 1px 3px);overflow:hidden}
-html:root:root body .mp-lcd :is(.mp-n,.mp-a,.mp-tempo){color:var(--lcd)!important;text-shadow:0 0 8px rgb(var(--lcd-rgb)/.5)}
-html:root:root body .mp-lcd .mp-n{font:400 22px/1 VT323,ui-monospace,monospace!important;letter-spacing:.02em;padding-right:44px}
-html:root:root body .mp-lcd .mp-a{font:400 15px/1 VT323,ui-monospace,monospace!important;color:rgb(var(--lcd-rgb)/.7)!important;margin:0;padding-right:44px}
-html:root:root body .mp-lcd .mp-tempo{font:400 18px/1 VT323,ui-monospace,monospace!important;margin-top:3px}
-html:root:root body .mp-lcd .mp-bar{height:5px;border-radius:0;background:rgb(var(--lcd-rgb)/.18)}
-html:root:root body .mp-lcd .mp-bar i{background:var(--lcd);border-radius:0;box-shadow:0 0 6px var(--lcd)}
-html:root:root body .mp-lcd .mp-bar b{width:8px;height:12px;margin:-6px 0 0 -4px;border-radius:1px;background:#e9ffb0}
-/* equalizador falso no canto da tela; só mexe quando está tocando */
-html:root:root body .mp-eq{position:absolute;right:9px;top:8px;width:34px;height:22px;display:block;
- background:repeating-linear-gradient(90deg,var(--lcd) 0 4px,transparent 4px 6px);opacity:.85;
- -webkit-mask:linear-gradient(0deg,#000 var(--h1,40%),transparent 0);mask:linear-gradient(0deg,#000 var(--h1,40%),transparent 0);
- filter:drop-shadow(0 0 3px rgb(var(--lcd-rgb)/.6))}
-html:root:root body #musica:has(.mp-play .ti-player-pause-filled) .mp-eq{animation:y-eq .9s steps(4) infinite alternate}
-@keyframes y-eq{0%{--h1:30%}50%{--h1:85%}100%{--h1:55%}}
-@property --h1{syntax:"<percentage>";inherits:false;initial-value:40%}
-html:root:root body #musica .mp-ctl{gap:6px;justify-content:center;margin-top:6px}
-html:root:root body #musica button:not(.mp-min){background:var(--metal)!important;color:#2f3926!important;border:1px solid var(--metal-borda)!important;
- box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgb(0 0 0/.14),0 2px 0 rgb(40 48 30/.45)!important;transition:transform .35s var(--mola)!important}
-html:root:root body #musica button:not(.mp-min):active{transform:scale(.88)!important;box-shadow:inset 0 2px 4px rgb(0 0 0/.35)!important}
-html:root:root body #musica :is(.mp-play,.mp-mini){background:var(--rosa)!important;color:#fff!important;border-color:var(--det-borda)!important}
-html:root:root body #musica .mp-lado.on{color:#c22f63!important}
-html:root:root body #musica .mp-min{color:#2f3926!important}
-html:root:root body #musica .mp-vol{color:#3f4a33}html:root:root body #musica .mp-vol input{accent-color:var(--det)}
-html:root:root body #musica.min .mp-lcd{padding:5px 8px}html:root:root body #musica.min .mp-eq{display:none}
-@media (prefers-reduced-motion:reduce){html:root:root body .mp-eq{animation:none!important}}
-/* títulos dos painéis como plaquinhas de metal (barras cromadas do NOPLANS e dos skins) */
-html:root:root body .card>h2:not(:has(button,a,.btn,select,input)){width:fit-content;max-width:100%;padding:3px 12px 3px 9px;border-radius:7px;background:var(--metal);border:1px solid var(--metal-borda);
- box-shadow:inset 0 1px 0 #fff,0 1px 0 rgb(40 48 30/.35);font-size:15px!important;line-height:1.25}
-html:root:root body #musica button.mp-play{background:var(--rosa)!important;color:#fff!important;border-color:var(--det-borda)!important}
-/* números em LCD: rating das partidas ao vivo e turno da batalha */
-html:root:root body #vivoL a>small{font:400 17px/1 VT323,ui-monospace,monospace!important;color:var(--lcd)!important;background:var(--lcd-bg);padding:2px 6px 1px;border-radius:4px;box-shadow:inset 0 1px 3px rgb(0 0 0/.7);text-shadow:0 0 6px rgb(var(--lcd-rgb)/.5)}
-html:root:root body #vivoL a{background:var(--metal)!important;border:1px solid var(--metal-borda)!important;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);border-radius:0!important;transition:transform .35s var(--mola)}
-html:root:root body #vivoL a:hover{transform:translateX(3px)}
-html:root:root body #campo .info :is(#bTurno,#bTimer:not(:empty)){font:400 24px/1 VT323,ui-monospace,monospace!important;color:var(--lcd)!important;background:var(--lcd-bg)!important;padding:4px 10px 2px;border-radius:6px;border:1px solid var(--lcd-borda);
- box-shadow:inset 0 2px 6px rgb(0 0 0/.7),0 2px 0 rgb(0 0 0/.35);text-shadow:0 0 8px rgb(var(--lcd-rgb)/.55);letter-spacing:.03em}
-/* botões: regras antigas com [data-liq] e :root.rolou eram mais fortes (deixavam o Rever amarelo no hover); :not(#_) sobe a força sem mudar o alvo */
-html:root:root body :is(.btn,.btn-liq):not(#_),html:root:root body :is(.btn,.btn-liq):not(#_):hover{background:var(--metal)!important;color:#263020!important;border:1px solid var(--metal-borda)!important}
-html:root:root body :is(.btn,.btn-liq):not(#_) .ti{color:#3f4a33!important}
-html:root:root body :is(.btn.a,.btn-liq.jogar):not(#_),html:root:root body :is(.btn.a,.btn-liq.jogar):not(#_):hover{background:var(--rosa)!important;color:#fff!important;border-color:var(--det-borda)!important}
-html:root:root body :is(.btn.a,.btn-liq.jogar):not(#_) .ti{color:#fff!important}
-html:root:root body :is(.btn,.btn-liq).on:not(#_),html:root:root body :is(.btn,.btn-liq)[aria-pressed=true]:not(#_){background:var(--lcd-bg)!important;color:var(--lcd)!important;border-color:var(--lcd-borda)!important}
-html:root:root body :is(.btn,.btn-liq).on:not(#_) .ti,html:root:root body :is(.btn,.btn-liq)[aria-pressed=true]:not(#_) .ti{color:var(--lcd)!important}
-/* barras de vidro (cima, baixo no celular) e player: moldura de metal em volta do plástico translúcido, como os aparelhos das referências */
-html:root:root body :is(.top nav.vidro,.tabbar.vidro,#musica,.bn-card):not(#_){border:3px solid transparent!important;
- background:linear-gradient(180deg,rgb(243 241 227/.6),rgb(220 217 194/.46)) padding-box,var(--metal) border-box!important}
-html:root:root body #musica:not(#_){background:linear-gradient(180deg,rgb(243 241 227/.72),rgb(220 217 194/.6)) padding-box,var(--metal) border-box!important}
-html:root:root.lite body :is(.top nav.vidro,.tabbar.vidro,#musica,.bn-card):not(#_){background:var(--surf) padding-box,var(--metal) border-box!important}
-html:root:root body .top nav.vidro .logo{color:#263020!important}
-/* Início: restos amarelos do tema antigo */
-html:root:root body :is(.tab.on,.nl.on,.tabbar a.on,.tabbar .tab.on):not(#_){border-color:var(--lcd-borda)!important;background:var(--lcd-bg)!important;color:var(--lcd)!important}
-html:root:root body .pk-menu a.on:not(#_){background:var(--lcd-bg)!important;color:var(--lcd)!important}
-html:root:root body .vivo:not(#_){background:var(--rosa)!important;color:#fff!important}
-html:root:root body .pk-menu a .ti:not(#_){color:#3f4a33!important;border-color:currentColor!important}html:root:root body .pk-menu a.on .ti:not(#_){color:var(--lcd)!important}
-/* painel de Configurações e menu "Mais": plástico creme quase opaco com moldura de metal (antes deixava o rosa de trás vazar) */
-html:root:root body :is(.cfg,.pk-menu):not(#_){background:linear-gradient(180deg,rgb(243 241 227/.94),rgb(222 219 196/.96)) padding-box,var(--metal) border-box!important;border:3px solid transparent!important;
- backdrop-filter:blur(20px) saturate(140%)!important;-webkit-backdrop-filter:blur(20px) saturate(140%)!important;color:var(--ink)!important;
- box-shadow:0 0 0 1px var(--metal-borda),0 24px 48px -18px rgb(0 0 0/.75),inset 0 1px 0 #fff!important;--vl:rgb(60 72 40/.07);--vl2:rgb(60 72 40/.1);--vs:var(--soft)}
-html:root:root body .cfg .ti-settings:not(#_){color:var(--det)!important;border-color:currentColor!important}
-html:root:root body .cfg-seg:not(#_){background:rgb(60 72 40/.09)!important;box-shadow:inset 0 1px 3px rgb(0 0 0/.15)}
-html:root:root body .cfg-seg button:not(#_){color:var(--ink)!important;background:none!important}
-html:root:root body .cfg-seg button[aria-checked=true]:not(#_){background:var(--lcd-bg)!important;color:var(--lcd)!important;box-shadow:inset 0 2px 6px rgb(0 0 0/.6)!important;text-shadow:0 0 8px rgb(var(--lcd-rgb)/.5)}
-html:root:root body .cfg-sw:not(#_){background:#b9bfae!important;box-shadow:inset 0 2px 4px rgb(0 0 0/.3)}
-html:root:root body .cfg-l[aria-checked=true] .cfg-sw:not(#_){background:var(--lcd-bg)!important}
-html:root:root body .cfg-l[aria-checked=true] .cfg-sw:not(#_)::after{background:var(--lcd)!important;box-shadow:0 0 8px rgb(var(--lcd-rgb)/.7)!important}
-html:root:root body .cfg-sw:not(#_)::after{background:linear-gradient(180deg,#fff,#d6dacd)!important}
-html:root:root body .cfg input[type=range]:not(#_){accent-color:var(--det)}
-html:root:root body .cfg [data-lang]:not(#_){background:var(--metal)!important;color:#263020!important;border:1px solid var(--metal-borda)!important;box-shadow:inset 0 1px 0 #fff,0 1px 0 rgb(40 48 30/.35)!important;backdrop-filter:none!important}
-html:root:root body .cfg [data-lang][aria-checked=true]:not(#_){background:var(--lcd-bg)!important;color:var(--lcd)!important;border-color:var(--lcd-borda)!important;box-shadow:inset 0 2px 6px rgb(0 0 0/.6)!important}
-html:root:root body .cfg :is(.cfg-l,.cfg-x):hover:not(#_){background:rgb(60 72 40/.08)!important}
-
-/* ===== Orbe Sinal ESCURO: aparelho grafite (moldura de metal escuro, telas verde-oliva), mesmas telas LCD e rosa.
-   Vale com Tema = Escuro, ou Automático quando o aparelho está no escuro. Claro = versão creme. ===== */
-html:root:root[data-theme=dark]{color-scheme:dark!important;--surf:#262d22;--surf2:#1f251c;--creme-claro:#2e3629;--papel:#262d22;--ink:#e6e3cd;--soft:#a3aa92;
- --line:rgb(200 220 160/.14);--chip:rgb(200 220 160/.07);--acc:#ff6f9c;--accbg:rgb(255 111 156/.14);--amar:#ff6f9c;--amar-rgb:255 111 156;--ok:#9ad45a;--bad:#ff6b88;
- --gun:linear-gradient(180deg,#5d6656 0%,#3c4437 45%,#2b3127 70%,#4a5244 100%)}
-html:root:root[data-theme=dark] body{background:linear-gradient(rgb(205 225 170/.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgb(205 225 170/.045) 1px,transparent 1px) 0 0/24px 24px,#101513!important;background-attachment:fixed!important}
-html:root:root[data-theme=dark] body :is(.card,.pt,.tb,.graf,.amea,.stat):not(dialog *):not(.bn-card){background:linear-gradient(180deg,#2e3629,#262d22 30%,#1f251c) padding-box,var(--gun) border-box!important;
- box-shadow:0 0 0 1px #11150f,0 14px 30px -16px rgb(0 0 0/.9),inset 0 1px 0 rgb(255 255 255/.07)!important}
-html:root:root[data-theme=dark] body .card>h2:not(:has(button,a,.btn,select,input)){background:var(--gun);border-color:#11150f;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 1px 0 rgb(0 0 0/.4)}
-html:root:root[data-theme=dark] body :is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card){background:linear-gradient(180deg,rgb(46 54 41/.6),rgb(24 29 22/.55))!important;border-color:rgb(255 255 255/.16)!important;
- box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.45),inset 0 0 22px -10px rgb(255 255 255/.25),0 0 0 1px rgb(0 0 0/.5),0 16px 36px -16px rgb(0 0 0/.9)!important}
-html:root:root[data-theme=dark] body :is(.top nav.vidro,.tabbar.vidro,#musica,.bn-card):not(#_){background:linear-gradient(180deg,rgb(46 54 41/.62),rgb(24 29 22/.58)) padding-box,var(--gun) border-box!important}
-html:root:root[data-theme=dark] body #musica:not(#_){background:linear-gradient(180deg,rgb(46 54 41/.8),rgb(24 29 22/.82)) padding-box,var(--gun) border-box!important;--soft:#a3aa92}
-html:root:root[data-theme=dark] body #musica :is(.mp-min,.mp-vol,.mp-capa .ti){color:var(--ink)!important}
-html:root:root[data-theme=dark] body .top nav.vidro .logo{color:var(--ink)!important}
-html:root:root[data-theme=dark] body dialog>.card{background:linear-gradient(180deg,rgb(40 47 36/.9),rgb(26 31 24/.94))!important}
-html:root:root[data-theme=dark] body .aj-p{background:rgb(0 0 0/.25)!important}
-html:root:root[data-theme=dark] body :is(.cfg,.pk-menu):not(#_){background:linear-gradient(180deg,rgb(40 47 36/.96),rgb(28 33 25/.97)) padding-box,var(--gun) border-box!important;--vl:rgb(255 255 255/.05);--vl2:rgb(255 255 255/.08);box-shadow:0 0 0 1px #11150f,0 24px 48px -18px rgb(0 0 0/.9)!important}
-html:root:root[data-theme=dark] body .cfg-seg:not(#_){background:rgb(0 0 0/.25)!important}
-html:root:root[data-theme=dark] body .cfg-sw:not(#_){background:#4a5244!important}
-html:root:root[data-theme=dark] body .pk-menu a .ti:not(#_){color:var(--soft)!important}
-html:root:root[data-theme=dark] body :is(input,select,textarea){background:#141a12!important;border-color:#4b5443!important;box-shadow:inset 0 2px 4px rgb(0 0 0/.6)!important}
-html:root:root[data-theme=dark] body :is(#chMsgs,.lb-msgs,.sd-log,#vBatalha) b[style*="hsl("]{filter:none}
-html:root:root[data-theme=dark] body #chMsgs .ch-html{background:rgb(255 255 255/.06)!important;box-shadow:none!important}
-html:root:root[data-theme=dark] body .bn-card{--ink:#e6e3cd;--soft:#a3aa92}
-html:root:root[data-theme=dark] body .bn-card .k{color:#d6d3bd!important}
-html:root:root[data-theme=dark] body .bn-card :is(.time,.tm-mini,.bandeja){background:rgb(0 0 0/.22)!important}
-html:root:root[data-theme=dark] body #vivoL a{background:var(--gun)!important;border-color:#11150f!important}
-@media (prefers-color-scheme:dark){
-html:root:root:not([data-theme=light]){color-scheme:dark!important;--surf:#262d22;--surf2:#1f251c;--creme-claro:#2e3629;--papel:#262d22;--ink:#e6e3cd;--soft:#a3aa92;
- --line:rgb(200 220 160/.14);--chip:rgb(200 220 160/.07);--acc:#ff6f9c;--accbg:rgb(255 111 156/.14);--amar:#ff6f9c;--amar-rgb:255 111 156;--ok:#9ad45a;--bad:#ff6b88;
- --gun:linear-gradient(180deg,#5d6656 0%,#3c4437 45%,#2b3127 70%,#4a5244 100%)}
-html:root:root:not([data-theme=light]) body{background:linear-gradient(rgb(205 225 170/.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgb(205 225 170/.045) 1px,transparent 1px) 0 0/24px 24px,#101513!important;background-attachment:fixed!important}
-html:root:root:not([data-theme=light]) body :is(.card,.pt,.tb,.graf,.amea,.stat):not(dialog *):not(.bn-card){background:linear-gradient(180deg,#2e3629,#262d22 30%,#1f251c) padding-box,var(--gun) border-box!important;
- box-shadow:0 0 0 1px #11150f,0 14px 30px -16px rgb(0 0 0/.9),inset 0 1px 0 rgb(255 255 255/.07)!important}
-html:root:root:not([data-theme=light]) body .card>h2:not(:has(button,a,.btn,select,input)){background:var(--gun);border-color:#11150f;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 1px 0 rgb(0 0 0/.4)}
-html:root:root:not([data-theme=light]) body :is(.top nav.vidro,.tabbar.vidro,.bn-card,#musica,dialog>.card){background:linear-gradient(180deg,rgb(46 54 41/.6),rgb(24 29 22/.55))!important;border-color:rgb(255 255 255/.16)!important;
- box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.45),inset 0 0 22px -10px rgb(255 255 255/.25),0 0 0 1px rgb(0 0 0/.5),0 16px 36px -16px rgb(0 0 0/.9)!important}
-html:root:root:not([data-theme=light]) body :is(.top nav.vidro,.tabbar.vidro,#musica,.bn-card):not(#_){background:linear-gradient(180deg,rgb(46 54 41/.62),rgb(24 29 22/.58)) padding-box,var(--gun) border-box!important}
-html:root:root:not([data-theme=light]) body #musica:not(#_){background:linear-gradient(180deg,rgb(46 54 41/.8),rgb(24 29 22/.82)) padding-box,var(--gun) border-box!important;--soft:#a3aa92}
-html:root:root:not([data-theme=light]) body #musica :is(.mp-min,.mp-vol,.mp-capa .ti){color:var(--ink)!important}
-html:root:root:not([data-theme=light]) body .top nav.vidro .logo{color:var(--ink)!important}
-html:root:root:not([data-theme=light]) body dialog>.card{background:linear-gradient(180deg,rgb(40 47 36/.9),rgb(26 31 24/.94))!important}
-html:root:root:not([data-theme=light]) body .aj-p{background:rgb(0 0 0/.25)!important}
-html:root:root:not([data-theme=light]) body :is(.cfg,.pk-menu):not(#_){background:linear-gradient(180deg,rgb(40 47 36/.96),rgb(28 33 25/.97)) padding-box,var(--gun) border-box!important;--vl:rgb(255 255 255/.05);--vl2:rgb(255 255 255/.08);box-shadow:0 0 0 1px #11150f,0 24px 48px -18px rgb(0 0 0/.9)!important}
-html:root:root:not([data-theme=light]) body .cfg-seg:not(#_){background:rgb(0 0 0/.25)!important}
-html:root:root:not([data-theme=light]) body .cfg-sw:not(#_){background:#4a5244!important}
-html:root:root:not([data-theme=light]) body .pk-menu a .ti:not(#_){color:var(--soft)!important}
-html:root:root:not([data-theme=light]) body :is(input,select,textarea){background:#141a12!important;border-color:#4b5443!important;box-shadow:inset 0 2px 4px rgb(0 0 0/.6)!important}
-html:root:root:not([data-theme=light]) body :is(#chMsgs,.lb-msgs,.sd-log,#vBatalha) b[style*="hsl("]{filter:none}
-html:root:root:not([data-theme=light]) body #chMsgs .ch-html{background:rgb(255 255 255/.06)!important;box-shadow:none!important}
-html:root:root:not([data-theme=light]) body .bn-card{--ink:#e6e3cd;--soft:#a3aa92}
-html:root:root:not([data-theme=light]) body .bn-card .k{color:#d6d3bd!important}
-html:root:root:not([data-theme=light]) body .bn-card :is(.time,.tm-mini,.bandeja){background:rgb(0 0 0/.22)!important}
-html:root:root:not([data-theme=light]) body #vivoL a{background:var(--gun)!important;border-color:#11150f!important}
-}
+/* ===== comum aos dois temas (Clássico e Orbe Sinal) ===== */
 /* player compacto (12/12/2026): capa menor, controles e volume na mesma linha, volume curto sem o número;
    botão de recolher sempre visível no canto (funciona tocando ou parado) */
 html:root:root body #musica:not(#_){width:400px;padding:10px;gap:10px;border-radius:20px}
@@ -889,93 +656,33 @@ html:root:root body #musica .mp-min:not(#_){opacity:1!important;top:-9px;right:-
 html:root:root body #musica.min:not(#_){width:280px}
 html:root:root body #musica.min .mp-mini:not(#_){width:34px;height:34px;font-size:18px}
 @media (max-width:480px){html:root:root body #musica:not(#_){width:auto}html:root:root body #musica .mp-info{grid-template-columns:1fr}}
-html:root:root body #musica .mp-min:not(#_){background:var(--metal)!important;color:#2f3926!important;border:1px solid var(--metal-borda)!important;border-radius:50%;box-shadow:inset 0 1px 0 #fff,0 2px 4px rgb(0 0 0/.45)!important}
-html:root:root body input:is([type=range],[type=checkbox],[type=radio]):not(#_){background:none!important;border:0!important;box-shadow:none!important;padding:0}
-
-/* ===== Personalizar (Orbe Sinal) ===== */
-/* fundo escolhido: grade (padrão), liso ou wallpaper (o vidro das barras distorce a imagem) */
-html:root:root.fundo-liso:not(#_) body{background:var(--bg)!important}
-html:root:root[data-theme=dark].fundo-liso:not(#_) body{background:#101513!important}
-@media (prefers-color-scheme:dark){html:root:root:not([data-theme=light]).fundo-liso:not(#_) body{background:#101513!important}}
-html:root:root.fundo-wall:not(#_) body{background:linear-gradient(rgb(10 14 12/.38),rgb(10 14 12/.38)),var(--wall) center/cover no-repeat fixed!important}
-/* movimento reduzido: para o ponteiro, o equalizador e as molas */
-html:root:root.calmo body *,html:root:root.calmo body *::before,html:root:root.calmo body *::after{animation:none!important;transition-duration:0s!important}
-
-/* o painel: 3 colunas no PC (cabe sem rolar), uma no celular e dentro de Configurações */
+html:root body .mp-eq{display:none}
+/* Personalizar: 3 colunas no PC (cabe sem rolar), uma no celular e dentro de Configurações */
 html:root:root body dialog.dlg-pers:not(#_){max-width:min(1060px,calc(100% - 24px));width:1060px}
 html:root:root body .dlg-pers #psCorpo{display:grid;grid-template-columns:1fr 1.15fr 1.1fr;gap:10px;align-items:start;overflow:visible}
-@media (min-width:900px){
- html:root:root body .dlg-pers .ps-k-prev{grid-column:1;grid-row:1/3}html:root:root body .dlg-pers .ps-k-tema{grid-column:1;grid-row:3}html:root:root body .dlg-pers .ps-k-tam{grid-column:1;grid-row:4}html:root:root body .dlg-pers .ps-k-mov{grid-column:2;grid-row:4}
- html:root:root body .dlg-pers .ps-k-lcd{grid-column:2;grid-row:1}html:root:root body .dlg-pers .ps-k-det{grid-column:2;grid-row:2}html:root:root body .dlg-pers .ps-k-fonte{grid-column:2;grid-row:3}
- html:root:root body .dlg-pers .ps-k-cantos{grid-column:3;grid-row:1}html:root:root body .dlg-pers .ps-k-fundo{grid-column:3;grid-row:2/6}}
 @media (max-width:899px){html:root:root body .dlg-pers #psCorpo{grid-template-columns:1fr;overflow:auto}}
-html:root:root body .ps-sec:not(#_){padding:10px 12px;border-radius:12px;gap:7px;background:rgb(255 255 255/.32);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgb(255 255 255/.6)}
-html:root:root[data-theme=dark] body .ps-sec:not(#_){background:rgb(0 0 0/.2);box-shadow:none}
-@media (prefers-color-scheme:dark){html:root:root:not([data-theme=light]) body .ps-sec:not(#_){background:rgb(0 0 0/.2);box-shadow:none}}
-html:root:root body .ps-sec h3:not(#_){font-size:14px;gap:7px}html:root:root body .ps-sec h3 .ti{color:var(--det)}
-html:root:root body .ps-sec .note:not(#_){font-size:11.5px;margin:-3px 0 0}
-html:root:root body .ps-ops:not(#_){gap:6px}
-html:root:root body .ps-op:not(#_){min-height:32px;padding:5px 11px;border-radius:8px;font-size:13px;font-weight:700;background:var(--metal);color:#263020;border:1px solid var(--metal-borda);
- box-shadow:inset 0 1px 0 #fff,0 1px 0 rgb(40 48 30/.4);transition:transform .35s var(--mola)}
-html:root:root body .ps-op:not(#_):hover{transform:translateY(-1px)}html:root:root body .ps-op:not(#_):active{transform:scale(.95)}
-html:root:root body .ps-op[aria-checked=true]:not(#_){background:var(--lcd-bg);color:var(--lcd);border-color:var(--lcd-borda);box-shadow:inset 0 2px 6px rgb(0 0 0/.65);text-shadow:0 0 8px rgb(var(--lcd-rgb)/.5)}
-html:root:root body .ps-op .ti{color:inherit}
-/* cores: botões redondos como LEDs numa moldura de metal */
-html:root:root body .ps-cor:not(#_){position:relative;width:30px;height:30px;border-radius:50%;padding:0;border:3px solid transparent;cursor:pointer;
- background:radial-gradient(circle at 35% 30%,#fff8 0 12%,transparent 40%) padding-box,linear-gradient(var(--c),var(--c)) padding-box,var(--metal) border-box;box-shadow:0 0 0 1px var(--metal-borda),0 2px 4px rgb(0 0 0/.35);transition:transform .35s var(--mola)}
-html:root:root body .ps-cor:not(#_):hover{transform:scale(1.12)}
-html:root:root body .ps-cor[aria-checked=true]:not(#_){box-shadow:0 0 0 2px var(--ink),0 0 12px var(--c);transform:scale(1.1)}
-html:root:root body .ps-cor[aria-checked=true]:not(#_)::after{content:"";position:absolute;inset:8px;border-radius:50%;background:rgb(0 0 0/.55)}
-html:root:root body .ps-livre:not(#_){position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--metal);border:1px solid var(--metal-borda);color:#263020;cursor:pointer;overflow:hidden}
-html:root:root body .ps-livre input:not(#_){position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-html:root:root body .ps-fonte:not(#_){font-size:15px}
-html:root:root body .ps-walls:not(#_){grid-template-columns:repeat(3,1fr);gap:6px}
-html:root:root body .ps-wall:not(#_){border-radius:8px;border:2px solid var(--metal-borda);box-shadow:0 1px 0 rgb(255 255 255/.4)}
-html:root:root body .ps-wall[aria-checked=true]:not(#_){border-color:var(--lcd);box-shadow:0 0 0 2px var(--lcd-bg),0 0 10px rgb(var(--lcd-rgb)/.6)}
-html:root:root body .ps-wall-p:not(#_){display:grid;place-items:center;align-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--soft);border-style:dashed}
-/* prévia: um mini aparelho que muda na hora */
-html:root:root body .ps-k-prev:not(#_){padding:8px;background:var(--metal);border-color:var(--metal-borda)}
-.pv2{display:grid;gap:8px;padding:10px;border-radius:10px;background:var(--surf);box-shadow:inset 0 1px 3px rgb(0 0 0/.25)}
-.pv2-cab{display:flex;align-items:center;gap:7px;font:800 12px/1 Archivo,sans-serif;color:var(--ink)}
-.pv2-led{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,var(--det) 60%);box-shadow:0 0 6px var(--det)}
-.pv2-lcd{position:relative;display:grid;padding:6px 10px;border-radius:8px;background:var(--lcd-bg);border:1px solid var(--lcd-borda);box-shadow:inset 0 2px 8px rgb(0 0 0/.7);
- background-image:repeating-linear-gradient(0deg,rgb(0 0 0/.2) 0 1px,transparent 1px 3px)}
-.pv2-lcd small{font:400 13px/1 VT323,monospace;color:rgb(var(--lcd-rgb)/.7)}
-.pv2-lcd b{font:400 38px/1 VT323,monospace;color:var(--lcd);text-shadow:0 0 10px rgb(var(--lcd-rgb)/.55)}
-.pv2-eq{position:absolute;right:10px;bottom:10px;width:30px;height:20px;background:repeating-linear-gradient(90deg,var(--lcd) 0 4px,transparent 4px 6px);-webkit-mask:linear-gradient(0deg,#000 60%,transparent 0);mask:linear-gradient(0deg,#000 60%,transparent 0)}
-.pv2-abas{display:flex;gap:4px}
-.pv2-abas span{flex:1;text-align:center;padding:5px 0;border-radius:7px;font:700 12px/1.2 Manrope,sans-serif;color:var(--ink);background:rgb(0 0 0/.06)}
-.pv2-abas .on{background:var(--lcd-bg);color:var(--lcd);box-shadow:inset 0 2px 5px rgb(0 0 0/.6)}
-.pv2-bts{display:flex;gap:6px}
-.pv2-bt{padding:7px 10px;border-radius:8px;font:800 12px/1.2 Manrope,sans-serif;background:var(--metal);color:#263020;border:1px solid var(--metal-borda);box-shadow:inset 0 1px 0 #fff,0 2px 0 rgb(40 48 30/.4)}
-.pv2-a{flex:1;text-align:center;background:var(--rosa);color:#fff;border-color:var(--det-borda);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 2px 0 var(--det-sombra)}
-
-/* ===== CRT de verdade (no lugar do LCD) =====
-   Telas pequenas (aba escolhida, botões ligados): tubo escuro com vinheta, linhas de varredura, máscara RGB de fósforo e brilho.
-   Telas grandes (player, prévia, números do Início): tudo isso + vidro curvo (filtro SVG #crt do tema.js: barril + aberração cromática),
-   reflexo do vidro, faixa de varredura rolando e cintilação. A cor do fósforo é a "Cor das telas" do Personalizar (--lcd). */
-html:root:root{--crt-tubo:radial-gradient(130% 150% at 50% 42%,color-mix(in srgb,var(--lcd) 17%,#070a07) 0%,color-mix(in srgb,var(--lcd) 6%,#030403) 60%,#000 100%);
- --crt-linhas:repeating-linear-gradient(0deg,rgb(0 0 0/.45) 0 1px,transparent 1px 3px);
- --crt-mascara:repeating-linear-gradient(90deg,rgb(255 50 50/.08) 0 1px,rgb(50 255 50/.08) 1px 2px,rgb(70 70 255/.08) 2px 3px);
- --crt-brilho:0 0 1px rgb(var(--lcd-rgb)/.95),0 0 6px rgb(var(--lcd-rgb)/.6),0 0 16px rgb(var(--lcd-rgb)/.28)}
-html:root:root body :is(.tab.on,.nl.on,.tabbar a.on,.tabbar .tab.on,.bt-tabs button[aria-selected=true],.filtros button.on,.pf-cats .on,[data-pfa].on,#destaques .fmt.on,#vivoL a>small,
- #campo .info #bTurno,.btn.on,.btn-liq.on,.btn[aria-pressed=true],.btn-liq[aria-pressed=true],.pk-menu a.on,.cfg-seg button[aria-checked=true],.cfg [data-lang][aria-checked=true],
- .ps-op[aria-checked=true],.pv2-abas .on):not(#_):not(#_){
- background:var(--crt-linhas),var(--crt-mascara),var(--crt-tubo)!important;color:var(--lcd)!important;text-shadow:var(--crt-brilho)!important;border-color:#050605!important;
- box-shadow:inset 0 0 0 1px rgb(255 255 255/.07),inset 0 0 8px 2px #000,inset 0 0 16px rgb(var(--lcd-rgb)/.14),0 0 0 2px var(--metal-borda),0 0 10px rgb(var(--lcd-rgb)/.22)!important}
-html:root:root body .cfg-l[aria-checked=true] .cfg-sw:not(#_):not(#_){background:var(--crt-linhas),var(--crt-tubo)!important;box-shadow:inset 0 0 6px #000,0 0 8px rgb(var(--lcd-rgb)/.35)!important}
-/* telas grandes: o tubo curvo */
-html:root:root body :is(.mp-lcd,.pv2-lcd,.bn-card .nums>*):not(#_):not(#_){position:relative;isolation:isolate;overflow:hidden;
- background:var(--crt-tubo)!important;border:0!important;border-radius:18px/24px!important;filter:url(#crt);animation:crt-cint 6s infinite;
- box-shadow:inset 0 0 14px 4px #000,inset 0 0 30px rgb(var(--lcd-rgb)/.16),0 0 0 3px #0b0d0a,0 0 0 5px var(--metal-borda),0 3px 10px rgb(0 0 0/.45)!important}
-html:root:root body :is(.mp-lcd,.pv2-lcd,.bn-card .nums>*):not(#_):not(#_) :is(b,small,div,span,.mp-n,.mp-a){color:var(--lcd)!important;text-shadow:var(--crt-brilho)!important}
-html:root:root body :is(.mp-lcd,.pv2-lcd,.bn-card .nums>*):not(#_):not(#_)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
- background:linear-gradient(180deg,transparent 0,rgb(var(--lcd-rgb)/.09) 45%,rgb(255 255 255/.06) 50%,transparent 100%) 0 -60%/100% 40% no-repeat,
-  linear-gradient(160deg,rgb(255 255 255/.16) 0 18%,transparent 34%),
-  radial-gradient(120% 130% at 50% 50%,transparent 55%,rgb(0 0 0/.75) 100%),
-  var(--crt-linhas),var(--crt-mascara);
- animation:crt-rola 7s linear infinite}
-@keyframes crt-rola{to{background-position:0 260%,0 0,0 0,0 0,0 0}}
-@keyframes crt-cint{0%,100%{opacity:1}7%{opacity:.94}8%{opacity:1}52%{opacity:.97}53%{opacity:1}81%{opacity:.95}82%{opacity:1}}
-/* o equalizador do player e o da prévia acendem como fósforo */
-html:root:root body :is(.mp-eq,.pv2-eq):not(#_){filter:drop-shadow(0 0 4px rgb(var(--lcd-rgb)/.7))}
+.ps-col{display:grid;gap:10px;align-content:start;min-width:0}
+html:root body .ps-sec{padding:10px 12px;border-radius:12px;gap:7px}html:root body .ps-sec h3{font-size:14px;gap:7px}html:root body .ps-sec .note{font-size:11.5px;margin:-3px 0 0}
+html:root body .ps-ops{gap:6px}html:root body .ps-op{min-height:32px;padding:5px 11px;font-size:13px}html:root body .ps-fonte{font-size:15px}
+html:root body .ps-cor{width:30px;height:30px;background:var(--c)}html:root body .ps-cor[aria-checked=true]::after{inset:8px}
+html:root body .ps-livre{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);overflow:hidden;cursor:pointer}
+html:root body .ps-livre input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+html:root:root body .ps-walls:not(#_){grid-template-columns:repeat(4,1fr);gap:6px}
+/* escolha do tema do site: dois cartões com miniatura */
+.ps-ests{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ps-est{display:grid;gap:3px;padding:7px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.ps-est:hover{border-color:var(--soft)}.ps-est[aria-checked=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ps-est>b{font-size:13px}.ps-est>small{font-size:11px;color:var(--soft);line-height:1.25}
+.pe-mini{display:block;position:relative;height:36px;border-radius:7px;overflow:hidden}
+.pe-mini>*{position:absolute;display:block}
+.pe-classico{background:#f3f4f6;border:1px solid #dfe2e6}.pe-classico i{left:6px;top:6px;width:40%;height:11px;border-radius:4px;background:#ffd60a}
+.pe-classico b{left:6px;right:6px;top:22px;height:17px;border-radius:5px;background:#fff;border:1px solid #dfe2e6}.pe-classico u{right:12px;top:27px;width:18px;height:7px;border-radius:3px;background:#ffd60a}
+.pe-sinal{background:#1a2223;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:8px 8px}
+.pe-sinal b{left:6px;right:6px;top:6px;bottom:6px;border-radius:6px;background:#e8e5d0;box-shadow:0 0 0 2px #9aa290}
+.pe-sinal i{left:11px;top:11px;width:46%;bottom:11px;border-radius:7px/9px;background:radial-gradient(#3b4d18,#0b1005);box-shadow:inset 0 0 6px #000;
+ background-image:repeating-linear-gradient(0deg,#0007 0 1px,transparent 1px 3px),radial-gradient(#3b4d18,#0b1005)}
+.pe-sinal u{right:12px;top:16px;width:22%;height:9px;border-radius:4px;background:linear-gradient(#ff7aa6,#bf2f62)}
+/* Clássico em telas baixas (1280x720): avatar do Perfil um pouco menor para nada rolar */
+@media (min-width:1100px) and (max-height:780px){html:root:not([data-estilo=sinal]) body .pf-cab .pf-av{width:88px!important;height:88px!important}html:root:not([data-estilo=sinal]) body main.wrap{padding-bottom:6px!important}}
+/* Personalizar pode usar quase a tela toda na altura (assim nada rola dentro dele) */
+html:root:root body dialog.dlg-pers:not(#_),html:root:root body dialog.dlg-pers>.card:not(#_){max-height:calc(100dvh - 24px)}

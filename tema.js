@@ -317,6 +317,8 @@
    Vale para todas as páginas que carregam tema.js. A cor é trocada reescrevendo as regras de CSS já carregadas. */
 (() => {
   const H = document.documentElement, K = 'orbe-pers';
+  /* tema do site: Clássico (amarelo, padrão) ou Orbe Sinal (tema-sinal.css) */
+  const sinal = () => H.dataset.estilo === 'sinal';
   const PADRAO = {cor: '#ffd60a', lcd: '#bfe64e', det: '#e4467c', fonte: 'Orbe', texto: 1, cantos: 1, fundo: 'pontos', wall: '', anim: 'normal', cursor: 'sistema'};
   /* wallpapers: cenários de batalha do próprio Showdown; "proprio" é uma imagem do usuário (guardada à parte, em orbe-wall) */
   const WALLS = ['beach', 'city', 'desert', 'forest', 'meadow', 'icecave', 'deepsea', 'skypillar', 'library', 'earthycave'];
@@ -346,7 +348,7 @@
   const orig = new WeakMap();
   let cfg = le();
   const transforma = (p, v) => {
-    /* cor antiga desligada (tema Orbe Sinal usa --lcd e --det) */
+    if (!sinal() && cfg.cor.toLowerCase() !== PADRAO.cor) v = trocaCor(v); /* no Orbe Sinal a cor vem de --lcd e --det */
     if (cfg.fonte !== 'Orbe' && FONTE_RX.test(v)) v = v.replace(/"?(Unbounded|Archivo)"?/g, `"${cfg.fonte}"`);
     if (cfg.cantos !== 1 && RAD.test(p)) v = v.replace(/(\d*\.?\d+)px/g, (m, n) => Math.round(n * cfg.cantos * 10) / 10 + 'px');
     return v;
@@ -374,7 +376,7 @@
       if (el.closest('[data-pers-fixo]')) continue;
       let m = origA.get(el);
       if (!m) { m = []; for (const a of ATTR) { const v = el.getAttribute(a); if (v && ALVO.test(v)) m.push([a, v]); } origA.set(el, m); }
-      for (const [a, v] of m) { const n = v; if (el.getAttribute(a) !== n) el.setAttribute(a, n); }
+      for (const [a, v] of m) { const n = !sinal() && cfg.cor.toLowerCase() !== PADRAO.cor ? trocaCor(v) : v; if (el.getAttribute(a) !== n) el.setAttribute(a, n); }
     }
   };
   let tocado = false, pend = 0;
@@ -385,7 +387,7 @@
   };
   const aplica = () => {
     cfg = le(); montaMapa(cfg.cor); fonte(cfg.fonte);
-    const padrao = cfg.fonte === 'Orbe' && cfg.cantos === 1;
+    const padrao = (sinal() || cfg.cor.toLowerCase() === PADRAO.cor) && cfg.fonte === 'Orbe' && cfg.cantos === 1;
     if (!padrao || tocado) { css(); attrs(document); tocado = true; }
     H.style.zoom = cfg.texto === 1 ? '' : cfg.texto;
     H.classList.toggle('fundo-liso', cfg.fundo === 'liso');
@@ -394,8 +396,8 @@
     H.classList.toggle('calmo', cfg.anim === 'reduzida');
     H.classList.toggle('cur-sis', true); /* tema Orbe Sinal: sempre o cursor do sistema */
     H.style.setProperty('--pers-cor', cfg.cor);
-    tons('lcd', cfg.lcd, PADRAO.lcd, c => ({'--lcd': toHex(c), '--lcd-rgb': c.join(' '), '--lcd-bg': toHex(mix(c, [8, 10, 6], .85)), '--lcd-borda': toHex(mix(c, [8, 10, 6], .6))}));
-    tons('det', cfg.det, PADRAO.det, c => ({'--det': toHex(c), '--det-rgb': c.join(' '), '--det-claro': toHex(mix(c, [255, 255, 255], .3)), '--det-escuro': toHex(mix(c, [0, 0, 0], .18)),
+    tons('lcd', sinal() ? cfg.lcd : '', PADRAO.lcd, c => ({'--lcd': toHex(c), '--lcd-rgb': c.join(' '), '--lcd-bg': toHex(mix(c, [8, 10, 6], .85)), '--lcd-borda': toHex(mix(c, [8, 10, 6], .6))}));
+    tons('det', sinal() ? cfg.det : '', PADRAO.det, c => ({'--det': toHex(c), '--det-rgb': c.join(' '), '--det-claro': toHex(mix(c, [255, 255, 255], .3)), '--det-escuro': toHex(mix(c, [0, 0, 0], .18)),
       '--det-borda': toHex(mix(c, [0, 0, 0], .4)), '--det-sombra': toHex(mix(c, [0, 0, 0], .48)), '--amar': toHex(mix(c, [0, 0, 0], .12)), '--amar-rgb': c.join(' '), '--acc': toHex(mix(c, [0, 0, 0], .08))}));
   };
   /* põe (ou tira, se for o padrão) as variáveis de uma cor no <html> */
@@ -410,39 +412,45 @@
 
   /* o painel de personalização (o mesmo no site e na Arena). Muda na hora; quem mostra o painel escuta "orbe-pers-ui" para redesenhar */
   const escH = t => String(t ?? '').replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
-  const secoes = () => { const c = le(), tema = localStorage.getItem('orbe-tema') || 'auto';
+  const secoes = () => { const c = le(), tema = localStorage.getItem('orbe-tema') || 'auto', si = sinal(), gl = si ? '' : ' glass';
     const op = (k, v, t, ic) => `<button class="ps-op" role="radio" data-ps="${k}" data-pv="${v}" aria-checked="${String(c[k]) === String(v)}">${ic ? `<i class="ti ${ic}"></i>` : ''}${t}</button>`;
     const LCDS = [['#bfe64e', 'Limão'], ['#7dffb0', 'Menta'], ['#5fe3ff', 'Água'], ['#ffb43a', 'Âmbar'], ['#ff8a5c', 'Laranja'], ['#ff6b8b', 'Vermelho'], ['#d6b4ff', 'Lilás'], ['#eef3ff', 'Gelo']];
     const DETS = [['#e4467c', 'Rosa'], ['#ff7a2f', 'Laranja'], ['#e23b3b', 'Vermelho'], ['#8a5cff', 'Roxo'], ['#2f7bff', 'Azul'], ['#19a974', 'Verde'], ['#4a4f58', 'Grafite']];
+    const CORES = [['#ffd60a', 'Amarelo Orbe'], ['#ff9f1c', 'Laranja'], ['#ff6b6b', 'Coral'], ['#ff7eb6', 'Rosa'], ['#c49bff', 'Lilás'], ['#7cc4ff', 'Céu'], ['#5ee6c8', 'Menta'], ['#9be15d', 'Limão'], ['#f4f1e4', 'Pérola']];
     const cores = (k, lista) => `<div class="ps-ops ps-cores" data-pers-fixo>${lista.map(([v, t]) => `<button class="ps-cor" role="radio" data-ps="${k}" data-pv="${v}" aria-checked="${String(c[k]).toLowerCase() === v}" title="${t}" aria-label="${t}" style="--c:${v}"></button>`).join('')}
   <label class="ps-livre" title="Outra cor"><input type="color" data-psl="${k}" value="${escH(c[k])}" aria-label="Outra cor"><i class="ti ti-color-picker"></i></label></div>`;
+    const sec = (k, ic, t, corpo, nota) => `<section class="ps-sec${gl} ps-k-${k}"><h3><i class="ti ${ic}"></i>${t}</h3>${nota ? `<p class="note">${nota}</p>` : ''}${corpo}</section>`;
     const wOn = w => c.fundo === 'wall' && c.wall === w;
-    return `<section class="ps-sec ps-k-prev" aria-label="Prévia"><div class="pv2"><div class="pv2-cab"><span class="pv2-led"></span>Prévia</div>
+    const estilo = sec('estilo', 'ti-layout-dashboard', 'Tema do site', `<div class="ps-ests">
+  <button class="ps-est" role="radio" data-psestilo="classico" aria-checked="${!si}"><span class="pe-mini pe-classico"><i></i><b></b><u></u></span><b>Clássico</b><small>Amarelo Orbe, limpo e direto</small></button>
+  <button class="ps-est" role="radio" data-psestilo="sinal" aria-checked="${si}"><span class="pe-mini pe-sinal"><b></b><i></i><u></u></span><b>Orbe Sinal</b><small>Creme, metal e telas CRT</small></button></div>`);
+    const prev = `<section class="ps-sec ps-k-prev" aria-label="Prévia"><div class="pv2"><div class="pv2-cab"><span class="pv2-led"></span>Prévia</div>
   <div class="pv2-lcd"><small>rating</small><b>1374</b><i class="pv2-eq"></i></div>
   <div class="pv2-abas"><span class="on">Jogar</span><span>Times</span><span>Perfil</span></div>
-  <div class="pv2-bts"><span class="pv2-bt">Times</span><span class="pv2-bt pv2-a">Procurar partida</span></div></div></section>
- <section class="ps-sec ps-k-tema"><h3><i class="ti ti-sun-moon"></i>Tema</h3><div class="ps-ops">
-  ${[['auto', 'Automático', 'ti-device-desktop'], ['light', 'Claro', 'ti-sun'], ['dark', 'Escuro', 'ti-moon']].map(([v, t, i]) => `<button class="ps-op" role="radio" data-pstema="${v}" aria-checked="${tema === v}"><i class="ti ${i}"></i>${t}</button>`).join('')}</div></section>
- <section class="ps-sec ps-k-lcd"><h3><i class="ti ti-device-tv-old"></i>Cor das telas</h3><p class="note">O fósforo das telas CRT: aba escolhida, números, player.</p>${cores('lcd', LCDS)}</section>
- <section class="ps-sec ps-k-det"><h3><i class="ti ti-droplet"></i>Cor dos detalhes</h3><p class="note">Botão principal, luzinhas e marcadores.</p>${cores('det', DETS)}</section>
- <section class="ps-sec ps-k-fonte"><h3><i class="ti ti-typography"></i>Fonte dos títulos</h3><div class="ps-ops">
-  ${Object.keys(FONTES).map(f => `<button class="ps-op ps-fonte" role="radio" data-ps="fonte" data-pv="${f}" aria-checked="${c.fonte === f}" style="font-family:'${f === 'Orbe' ? 'Archivo' : f}',sans-serif">${f === 'Orbe' ? 'Orbe' : f === 'Press Start 2P' ? 'Pixel' : f === 'VT323' ? 'Fósforo CRT' : f}</button>`).join('')}</div></section>
- <section class="ps-sec ps-k-tam"><h3><i class="ti ti-text-size"></i>Tamanho de tudo</h3><div class="ps-ops">
-  ${op('texto', .9, 'Pequeno')}${op('texto', 1, 'Normal')}${op('texto', 1.1, 'Grande')}${op('texto', 1.2, 'Enorme')}</div></section>
- <section class="ps-sec ps-k-cantos"><h3><i class="ti ti-border-corner-rounded"></i>Cantos</h3><div class="ps-ops">
-  ${op('cantos', 1, 'Redondos', 'ti-circle')}${op('cantos', .55, 'Suaves', 'ti-border-corner-rounded')}${op('cantos', .15, 'Retos', 'ti-square')}</div></section>
- <section class="ps-sec ps-k-fundo"><h3><i class="ti ti-photo"></i>Fundo</h3><div class="ps-ops">
-  ${op('fundo', 'pontos', 'Grade', 'ti-grid-4x4')}${op('fundo', 'liso', 'Liso', 'ti-square-rounded')}</div>
-  <p class="note">Ou um cenário de batalha, ou uma imagem sua. O vidro das barras distorce o que estiver atrás.</p>
+  <div class="pv2-bts"><span class="pv2-bt">Times</span><span class="pv2-bt pv2-a">Procurar partida</span></div></div></section>`;
+    const claro = sec('tema', 'ti-sun-moon', 'Claro ou escuro', `<div class="ps-ops">
+  ${[['auto', 'Automático', 'ti-device-desktop'], ['light', 'Claro', 'ti-sun'], ['dark', 'Escuro', 'ti-moon']].map(([v, t, i]) => `<button class="ps-op" role="radio" data-pstema="${v}" aria-checked="${tema === v}"><i class="ti ${i}"></i>${t}</button>`).join('')}</div>`);
+    const tam = sec('tam', 'ti-text-size', 'Tamanho e cantos', `<div class="ps-ops">${op('texto', .9, 'Pequeno')}${op('texto', 1, 'Normal')}${op('texto', 1.1, 'Grande')}${op('texto', 1.2, 'Enorme')}</div>
+  <div class="ps-ops">${op('cantos', 1, 'Redondos', 'ti-circle')}${op('cantos', .55, 'Suaves', 'ti-border-corner-rounded')}${op('cantos', .15, 'Retos', 'ti-square')}</div>`);
+    const fonte = sec('fonte', 'ti-typography', 'Fonte dos títulos', `<div class="ps-ops">
+  ${Object.keys(FONTES).map(f => `<button class="ps-op ps-fonte" role="radio" data-ps="fonte" data-pv="${f}" aria-checked="${c.fonte === f}" style="font-family:'${f === 'Orbe' ? 'Archivo' : f}',sans-serif">${f === 'Orbe' ? 'Orbe' : f === 'Press Start 2P' ? 'Pixel' : f === 'VT323' ? 'Fósforo CRT' : f}</button>`).join('')}</div>`);
+    const mov = sec('mov', 'ti-sparkles', 'Movimento', `<div class="ps-ops">${op('anim', 'normal', 'Normal', 'ti-player-play')}${op('anim', 'reduzida', 'Reduzido', 'ti-player-pause')}</div>
+  <p class="note">Vidro líquido e sons ficam em <a href="#" data-cfg>Configurações</a>.</p>`);
+    const fundo = sec('fundo', 'ti-photo', 'Fundo', `<div class="ps-ops">${op('fundo', 'pontos', si ? 'Grade' : 'Pontinhos', si ? 'ti-grid-4x4' : 'ti-grid-dots')}${op('fundo', 'liso', 'Liso', 'ti-square-rounded')}</div>
+  <p class="note">Ou um cenário de batalha do Showdown, ou uma imagem sua.</p>
   <div class="ps-walls" data-pers-fixo>${WALLS.map(w => `<button class="ps-wall" role="radio" data-pswall="${w}" aria-checked="${wOn(w)}" aria-label="${w}" style="background-image:url(${wallUrl(w)})"></button>`).join('')}
-  <label class="ps-wall ps-wall-p" role="radio" aria-checked="${wOn('proprio')}" title="Imagem sua"${localStorage.getItem('orbe-wall') ? ` style="background-image:url(${localStorage.getItem('orbe-wall')})"` : ''}><input type="file" accept="image/*" id="ps-wall-arq" hidden><i class="ti ti-upload"></i><span>Sua</span></label></div></section>
- <section class="ps-sec ps-k-mov"><h3><i class="ti ti-sparkles"></i>Movimento</h3><div class="ps-ops">
-  ${op('anim', 'normal', 'Normal', 'ti-player-play')}${op('anim', 'reduzida', 'Reduzido', 'ti-player-pause')}</div>
-  <p class="note">Vidro líquido e sons ficam em <a href="#" data-cfg>Configurações</a>.</p></section>`; };
+  <label class="ps-wall ps-wall-p" role="radio" aria-checked="${wOn('proprio')}" title="Imagem sua"${localStorage.getItem('orbe-wall') ? ` style="background-image:url(${localStorage.getItem('orbe-wall')})"` : ''}><input type="file" accept="image/*" id="ps-wall-arq" hidden><i class="ti ti-upload"></i><span>Sua</span></label></div>`);
+    const col = (...x) => `<div class="ps-col">${x.join('')}</div>`;
+    if (si) return col(estilo, prev, claro) + col(sec('lcd', 'ti-device-tv-old', 'Cor das telas', cores('lcd', LCDS), 'O fósforo das telas CRT: aba escolhida, números, player.'),
+      sec('det', 'ti-droplet', 'Cor dos detalhes', cores('det', DETS), 'Botão principal, luzinhas e marcadores.'), fonte, mov) + col(tam, fundo);
+    return col(estilo, claro, mov) + col(sec('cor', 'ti-droplet', 'Cor de destaque', cores('cor', CORES), 'A faixa do topo, os botões, a pokébola e os detalhes.'), fonte, tam) + col(fundo); };
   const ui = () => dispatchEvent(new Event('orbe-pers-ui'));
+  const estiloPoe = v => { if (v === 'sinal') H.dataset.estilo = 'sinal'; else delete H.dataset.estilo; localStorage.setItem('orbe-estilo', v);
+    const st = document.getElementById('estilo-sinal'); if (st) st.media = v === 'sinal' ? 'all' : 'not all'; aplica(); dispatchEvent(new Event('orbe-pers')); };
   const temaPoe = t => { if (t === 'auto') delete H.dataset.theme; else H.dataset.theme = t; localStorage.setItem('orbe-tema', t); };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-ps],[data-pstema],[data-pswall],#ps-reset'); if (!b) return;
-    if (b.id === 'ps-reset') { reseta(); temaPoe('auto'); ui(); return; }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ps],[data-pstema],[data-pswall],[data-psestilo],#ps-reset'); if (!b) return;
+    if (b.id === 'ps-reset') { reseta(); temaPoe('auto'); estiloPoe('classico'); ui(); return; }
+    if (b.dataset.psestilo) { estiloPoe(b.dataset.psestilo); ui(); return; }
     if (b.dataset.pstema) { temaPoe(b.dataset.pstema); ui(); return; }
     if (b.dataset.pswall) { salva({fundo: 'wall', wall: b.dataset.pswall}); ui(); return; }
     const k = b.dataset.ps, v = b.dataset.pv; salva({[k]: ['texto', 'cantos'].includes(k) ? +v : v}); ui(); });
