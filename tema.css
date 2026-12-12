@@ -798,3 +798,19 @@ html:root:root body :is(.tab.on,.nl.on,.tabbar a.on,.tabbar .tab.on):not(#_){bor
 html:root:root body .pk-menu a.on:not(#_){background:var(--lcd-bg)!important;color:var(--lcd)!important}
 html:root:root body .vivo:not(#_){background:var(--rosa)!important;color:#fff!important}
 html:root:root body .pk-menu a .ti:not(#_){color:#3f4a33!important;border-color:currentColor!important}html:root:root body .pk-menu a.on .ti:not(#_){color:var(--lcd)!important}
+/* painel de Configurações e menu "Mais": plástico creme quase opaco com moldura de metal (antes deixava o rosa de trás vazar) */
+html:root:root body :is(.cfg,.pk-menu):not(#_){background:linear-gradient(180deg,rgb(243 241 227/.94),rgb(222 219 196/.96)) padding-box,var(--metal) border-box!important;border:3px solid transparent!important;
+ backdrop-filter:blur(20px) saturate(140%)!important;-webkit-backdrop-filter:blur(20px) saturate(140%)!important;color:var(--ink)!important;
+ box-shadow:0 0 0 1px var(--metal-borda),0 24px 48px -18px rgb(0 0 0/.75),inset 0 1px 0 #fff!important;--vl:rgb(60 72 40/.07);--vl2:rgb(60 72 40/.1);--vs:var(--soft)}
+html:root:root body .cfg .ti-settings:not(#_){color:#e4467c!important;border-color:currentColor!important}
+html:root:root body .cfg-seg:not(#_){background:rgb(60 72 40/.09)!important;box-shadow:inset 0 1px 3px rgb(0 0 0/.15)}
+html:root:root body .cfg-seg button:not(#_){color:var(--ink)!important;background:none!important}
+html:root:root body .cfg-seg button[aria-checked=true]:not(#_){background:var(--lcd-bg)!important;color:var(--lcd)!important;box-shadow:inset 0 2px 6px rgb(0 0 0/.6)!important;text-shadow:0 0 8px rgb(191 230 78/.5)}
+html:root:root body .cfg-sw:not(#_){background:#b9bfae!important;box-shadow:inset 0 2px 4px rgb(0 0 0/.3)}
+html:root:root body .cfg-l[aria-checked=true] .cfg-sw:not(#_){background:var(--lcd-bg)!important}
+html:root:root body .cfg-l[aria-checked=true] .cfg-sw:not(#_)::after{background:var(--lcd)!important;box-shadow:0 0 8px rgb(191 230 78/.7)!important}
+html:root:root body .cfg-sw:not(#_)::after{background:linear-gradient(180deg,#fff,#d6dacd)!important}
+html:root:root body .cfg input[type=range]:not(#_){accent-color:#e4467c}
+html:root:root body .cfg [data-lang]:not(#_){background:var(--metal)!important;color:#263020!important;border:1px solid var(--metal-borda)!important;box-shadow:inset 0 1px 0 #fff,0 1px 0 rgb(40 48 30/.35)!important;backdrop-filter:none!important}
+html:root:root body .cfg [data-lang][aria-checked=true]:not(#_){background:var(--lcd-bg)!important;color:var(--lcd)!important;border-color:var(--lcd-borda)!important;box-shadow:inset 0 2px 6px rgb(0 0 0/.6)!important}
+html:root:root body .cfg :is(.cfg-l,.cfg-x):hover:not(#_){background:rgb(60 72 40/.08)!important}
