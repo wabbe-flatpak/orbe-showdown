@@ -365,7 +365,7 @@ inicio(){
  ${JOG?`<h3 style="margin:22px 0 10px"><i class="ti ti-user"></i> ${esc(JN)}</h3>`:""}<div class="lista inicio">${P.map((p,i)=>[p,i]).filter(([p])=>p.conta==="walbbeerr").slice(0,12).map(([p,i])=>cardPt(p,i)).join("")}</div>
  <div class="sec-h"><h2>Teambuilder</h2><a class="btn-liq sm mag" data-liq="999" href="jogar.html#times"><i class="ti ti-tools"></i>Abrir</a></div>
  <div class="tb-lista">${meusTimes().map((x,k)=>`<a class="tb glass" href="jogar.html#times-${k}"><b>${esc(x.nome)}</b><span class="note">${esc(x.fmt)}</span>${mons(x.mons)}</a>`).join("")}<a class="tb glass novo" href="jogar.html#times-novo"><i class="ti ti-plus" style="font-size:26px"></i>Novo time</a></div>
- <section class="fim-grande"><div class="objs" aria-hidden="true">${t.mons.map(n=>spr(n)).join("")}</div><h2>Bora<br>jogar?</h2><span class="arena-ima mag mag-ima"><a class="arena-vidro" href="jogar.html" aria-label="Abrir a Arena" title="Abrir a Arena"><i class="ti ti-player-play-filled"></i></a></span></section>`;
+ <section class="fim-grande"><div class="objs" aria-hidden="true">${t.mons.map(n=>spr(n)).join("")}</div><h2>Bora<br>jogar?</h2><span class="arena-ima mag mag-ima"><a class="arena-vidro" href="jogar.html" aria-label="Abrir a Arena" title="Abrir a Arena"><i class="ti ti-player-play-filled"></i>Abrir a Arena</a></span></section>`;
 },
 partidas(){
  const f=[["todas","Todas"],["walbbeerr",JN],["Claude","Claude"],["V","Vitórias"],["D","Derrotas"]];
