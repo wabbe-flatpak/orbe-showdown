@@ -414,7 +414,11 @@ body.vb .top:hover,body.vb .top:focus-within{opacity:1;transform:none}
  #vBatalha .colDir>.card:has(#log){flex:1 1 0;min-height:170px;display:flex;flex-direction:column}
  #vBatalha .colDir>.card:has(#log) .log{flex:1;min-height:0;max-height:none}
  #vBatalha .colDir #dossie{padding:8px 12px;font-size:12.5px;line-height:1.4}#vBatalha .colDir #dossie .ds-k{display:inline;margin:0 6px 0 0}#vBatalha .colDir #dossie .ds-k+p,#vBatalha .colDir #dossie .ds-carrega{display:inline;margin:0}
- #vBatalha .colDir #painelBat{max-height:42%;overflow:auto;scrollbar-width:none}
+ #vBatalha .colDir #painelBat{max-height:36%;overflow:auto;scrollbar-width:thin}
+ #vBatalha .colDir #dossie,#vBatalha .colDir #dicas{max-height:24%;overflow:auto;scrollbar-width:thin}
+ #vBatalha .colDir #dossie:not(.hide)~#dicas{display:none}/* o dossiê já mostra o mesmo que as dicas */
+ #vBatalha .colDir #dossie .ds-det{gap:4px}#vBatalha .colDir #dossie .ds-mon{padding:2px 6px 2px 2px}#vBatalha .colDir #dossie img{width:32px;height:32px}
+ #vBatalha .colDir>.card:has(#log){min-height:240px}
 }
 /* 6. celular: golpes grandes embaixo, cena em cima */
 @media(max-width:760px){
