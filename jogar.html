@@ -118,7 +118,17 @@ main{padding-top:18px;display:grid;gap:14px}
 .pfp-vs{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:12px;background:rgb(255 214 10/.1);color:#ffd60a;font-size:12.5px}
 .pfp-r{display:grid;gap:3px}.pfp-l{display:grid;grid-template-columns:1fr auto 46px;gap:8px;align-items:baseline;padding:5px 8px;border-radius:9px;background:rgb(255 255 255/.04)}.pfp-l span{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfp-l b{font-size:13.5px}.pfp-l small{color:var(--soft);text-align:right;font-size:11px}.pfp-l.at{outline:1px solid rgb(255 214 10/.5)}
 .pfp-r .soft{margin:2px 0 0;font-size:11.5px}.pfp-b{display:flex;flex-wrap:wrap;gap:6px}.pfp-b .btn{flex:1 1 auto;justify-content:center}
-#chMsgs .ch-html{display:block;margin:2px 0 6px;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.06);overflow-x:auto;font-size:12.5px}#chMsgs .ch-html img{max-width:100%;height:auto;vertical-align:middle}#chMsgs .ch-html table{border-collapse:collapse}#chMsgs .ch-html td,#chMsgs .ch-html th{padding:1px 6px}#chMsgs .ch-html ul{margin:0;padding-left:16px}#chMsgs a{color:var(--acc,#8ab4ff);word-break:break-all}.ch-ico{display:inline-block;width:40px;height:30px;vertical-align:middle;background:url(https://play.pokemonshowdown.com/sprites/pokemonicons-sheet.png) no-repeat}
+#chMsgs .ch-html{display:block;width:fit-content;max-width:calc(100% - 8px);margin:3px 0 8px;padding:8px 12px;border-radius:16px 16px 16px 6px;position:relative;overflow:auto;font-size:12.5px;line-height:1.45;color:#f6f3e6;background:linear-gradient(160deg,rgb(255 255 255/.15),rgb(255 255 255/.04) 48%,rgb(255 255 255/.09));border:1px solid rgb(255 255 255/.2);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 1px 0 rgb(255 255 255/.38),inset 0 -1px 0 rgb(0 0 0/.22),0 6px 16px -10px rgb(0 0 0/.6)}
+#chMsgs .ch-html::before{content:"";position:absolute;inset:1px 12px auto;height:40%;border-radius:12px;background:linear-gradient(rgb(255 255 255/.14),transparent);pointer-events:none}
+#chMsgs .ch-html.entra{animation:chBolha .6s cubic-bezier(.34,1.42,.64,1) both;transform-origin:12px 0}
+@keyframes chBolha{0%{opacity:0;transform:translateY(6px) scale(.9)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#chMsgs .ch-html.entra{animation:none}}
+#chMsgs .sd-utilichart{list-style:none;margin:0;padding:0}#chMsgs .sd-utilichart li,#chMsgs .sd-utilichart li>a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:inherit;text-decoration:none;word-break:normal}
+#chMsgs .sd-numcol{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:rgb(255 255 255/.1);opacity:.85}
+#chMsgs .sd-pokemonnamecol,#chMsgs .sd-movenamecol,#chMsgs .sd-itemnamecol,#chMsgs .sd-abilitynamecol{font-weight:800;color:#ffd60a}
+#chMsgs .sd-typecol img{vertical-align:middle;margin-right:2px}#chMsgs .sd-abilitycol,#chMsgs .sd-twoabilitycol{opacity:.9}#chMsgs .sd-abilitycol em,#chMsgs .sd-twoabilitycol em{font-style:normal}
+#chMsgs .sd-statcol{display:inline-flex;flex-direction:column;align-items:center;min-width:28px;font-weight:700;font-variant-numeric:tabular-nums}#chMsgs .sd-statcol em{font-style:normal;font-size:9.5px;font-weight:600;opacity:.6}#chMsgs .sd-statcol br{display:none}
+#chMsgs .sd-bstcol{display:inline-flex;flex-direction:column;align-items:center;min-width:28px;font-weight:800;font-variant-numeric:tabular-nums}#chMsgs .sd-bstcol em{font-style:normal;text-align:center;line-height:1.45}#chMsgs .ch-html img{max-width:100%;height:auto;vertical-align:middle}#chMsgs .ch-html table{border-collapse:collapse}#chMsgs .ch-html td,#chMsgs .ch-html th{padding:1px 6px}#chMsgs .ch-html ul{margin:0;padding-left:16px}#chMsgs a{color:var(--acc,#8ab4ff);word-break:break-all}.ch-ico{display:inline-block;width:40px;height:30px;vertical-align:middle;background:url(https://play.pokemonshowdown.com/sprites/pokemonicons-sheet.png) no-repeat}
 #chMsgs p>b,#tvChat p>b,#sdlog .chat strong{cursor:pointer}#chMsgs p>b:hover,#tvChat p>b:hover,#sdlog .chat strong:hover{text-decoration:underline}
 .lb-news{display:grid;gap:10px}.lb-news .lb-tcab{gap:8px}.lb-news .lb-tcab b{display:flex;align-items:center;gap:6px}.lb-news .lb-tcab .ti-news{color:#ffd60a}
 .nw-abas{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--chip);margin-left:auto}.nw-abas button{border:0;background:none;color:var(--soft);font:800 12px/1 inherit;padding:6px 10px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:5px}
@@ -1153,6 +1163,7 @@ function htmlSeguro(h){const d=new DOMParser().parseFromString('<div>'+h+'</div>
   if(t==='PSICON'){const n=id(el.getAttribute('pokemon')||''),k=(DEX[n]||{}).num,s=d.createElement('span');if(k){s.className='ch-ico';s.style.backgroundPosition=`-${k%12*40}px -${Math.floor(k/12)*30}px`}el.replaceWith(s);continue}
   if(FORA.test(t)){el.remove();continue}if(!OK.test(t)){el.replaceWith(...el.childNodes);continue}
   for(const a of [...el.attributes]){const v=a.name==='href'||a.name==='src'?url(a.value):a.value;
+   if(a.name==='class'){el.className=a.value.split(/\s+/).filter(c=>/^[\w-]+$/.test(c)).map(c=>'sd-'+c).join(' ');continue}
    if(['title','alt','colspan','rowspan'].includes(a.name)||(a.name==='href'||a.name==='src')&&/^https:\/\//i.test(v))el.setAttribute(a.name,v);else el.removeAttribute(a.name)}
   if(t==='A'){el.target='_blank';el.rel='noopener'}if(t==='IMG'){if(!el.src){el.remove();continue}el.loading='lazy'}}
  return r.innerHTML}
@@ -1178,8 +1189,8 @@ function salasDesenha(j){const d=$('#chSalas');if(!d||d.hidden)return;const L=[.
  d.querySelector('ul').innerHTML=L.filter(r=>!f||id(r.title).includes(f)||id(r.desc).includes(f)).map(r=>`<li><button data-sala="${esc(id(r.title))}" data-t="${esc(r.title)}" class="${CH.salas.includes(id(r.title))?'on':''}"><b>${esc(r.title)}</b><span class="soft">${esc(r.desc||'')}</span><i><span class="ti ti-users"></span>${r.userCount||0}</i></button></li>`).join('')||'<li class="soft">Nenhuma sala.</li>';d._j=j}
 function chPoe(k,q,m,ts){const L=CH.abas[k]||(CH.abas[k]=[]),quem=q.trim().replace(/^[ +%@*#&~]/,'');if(/^\/(log|announce) /.test(m))return;
  const h=m.match(/^\/(?:raw|html) ([\s\S]*)/),u=m.match(/^\/uhtml(?:change)? ([^,]*),([\s\S]*)/);
- if(u){const v=L.find(x=>x.u===u[1]);if(v){v.html=u[2];return}L.push({quem,txt:'',html:u[2],u:u[1],ts});return}
- L.push(h?{quem,txt:'',html:h[1],ts}:{quem,txt:m,ts})}
+ if(u){const v=L.find(x=>x.u===u[1]);if(v){v.html=u[2];return}L.push({quem,txt:'',html:u[2],u:u[1],ts,ch:Date.now()});return}
+ L.push(h?{quem,txt:'',html:h[1],ts,ch:Date.now()}:{quem,txt:m,ts})}
 function chatSala(sala,linhas){if(!CH.salas.includes(sala))return false;const k='r:'+sala;
  for(const l of linhas){const p=l.split('|');
   if(p[1]==='init'){CH.abas[k]=[]}
@@ -1187,8 +1198,8 @@ function chatSala(sala,linhas){if(!CH.salas.includes(sala))return false;const k=
   else if(p[1]==='noinit'){salaSai(sala);return true}
   else if(p[1]==='c:'){const m=p.slice(4).join('|');chPoe(k,p[3],m,+p[2])}
   else if(p[1]==='c'){const m=p.slice(3).join('|');chPoe(k,p[2],m,Date.now()/1000)}
-  else if(p[1]==='raw'||p[1]==='html')(CH.abas[k]||(CH.abas[k]=[])).push({quem:'',txt:'',html:p.slice(2).join('|'),ts:Date.now()/1000});
-  else if(p[1]==='uhtml'||p[1]==='uhtmlchange'){const L=CH.abas[k]||(CH.abas[k]=[]),h=p.slice(3).join('|'),v=L.find(x=>x.u===p[2]);if(v)v.html=h;else if(p[1]==='uhtml'&&h)L.push({quem:'',txt:'',html:h,u:p[2],ts:Date.now()/1000})}}
+  else if(p[1]==='raw'||p[1]==='html')(CH.abas[k]||(CH.abas[k]=[])).push({quem:'',txt:'',html:p.slice(2).join('|'),ts:Date.now()/1000,ch:Date.now()});
+  else if(p[1]==='uhtml'||p[1]==='uhtmlchange'){const L=CH.abas[k]||(CH.abas[k]=[]),h=p.slice(3).join('|'),v=L.find(x=>x.u===p[2]);if(v)v.html=h;else if(p[1]==='uhtml'&&h)L.push({quem:'',txt:'',html:h,u:p[2],ts:Date.now()/1000,ch:Date.now()})}}
  const L=CH.abas[k];if(L&&L.length>250)L.splice(0,L.length-250);chatDesenha(k===CH.aba);return true}
 function chatDesenha(msgs=true){if(!$('#chAbas'))return;
  const abas=[...CH.salas.map(r=>'r:'+r),...Object.keys(CH.abas).filter(k=>k.startsWith('pm:'))];if(!abas.includes(CH.aba))CH.aba='r:lobby';
@@ -1197,7 +1208,7 @@ function chatDesenha(msgs=true){if(!$('#chAbas'))return;
   `<input id="chNovo" placeholder="+ Conversar com…" aria-label="Abrir conversa privada com um usuário">`;
  if(!msgs)return;const box=$('#chMsgs'),noFim=box.scrollHeight-box.scrollTop-box.clientHeight<60,L=CH.abas[CH.aba]||[];
  box.innerHTML=L.length?L.map((m,ix)=>{const eu=id(m.quem)===id(EU.nome),me=m.txt.startsWith('/me ');const d=new Date(m.ts*1000);
-  return `<p class="${eu?'eu':''}"><time>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</time>${m.quem?`<b style="${eu?'':`color:${corNome(m.quem)}`}">${esc(m.quem)}</b>`:''}${me?'<i>'+esc(m.txt.slice(4))+'</i>':chatTxt(m,eu,ix<L.length-40)}</p>${m.html!=null?'<div class="ch-html">'+htmlSeguro(m.html)+'</div>':''}`}).join(''):
+  return `<p class="${eu?'eu':''}"><time>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</time>${m.quem?`<b style="${eu?'':`color:${corNome(m.quem)}`}">${esc(m.quem)}</b>`:''}${me?'<i>'+esc(m.txt.slice(4))+'</i>':chatTxt(m,eu,ix<L.length-40)}</p>${m.html!=null?'<div class="ch-html'+(m.ch&&Date.now()-m.ch<700?' entra':'')+'">'+htmlSeguro(m.html)+'</div>':''}`}).join(''):
   `<p class="vazio">${CH.aba.startsWith('pm:')?'Nenhuma mensagem ainda. Diga oi!':ws&&ws.readyState===1?'Entrando na sala…':'Conectando ao Showdown…'}</p>`;
  if(noFim)box.scrollTop=box.scrollHeight;
  $('#chTx').placeholder=EU.logado?(CH.aba.startsWith('pm:')?'Mensagem para '+CH.aba.slice(3)+'…':'Escreva em '+(CH.nome[CH.aba.slice(2)]||CH.aba.slice(2))+'…'):'Entre na sua conta para escrever';}
