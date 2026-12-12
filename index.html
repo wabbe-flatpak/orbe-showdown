@@ -1947,33 +1947,7 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
     addEventListener('scroll', () => { if (eu) { eu = false; return; } if (!rodando) alvo = atual = scrollY; }, {passive: true});
   }
 
-  /* lupa de vidro: aparece só em cima de objetos; aí o cursor some e fica um ponto */
-  /* lupa só no site; na Arena (batalha) fica o cursor amarelo */
-  if (fino && !/jogar\.html$/.test(location.pathname)) {
-    const lupa = document.createElement('div'); lupa.id = 'lupa';
-    /* a lupa (bola que aparecia com o mouse parado ou com Shift) foi tirada; fica só o ponto */
-    const ponto = document.createElement('div'); ponto.id = 'ponto';
-    const poe = () => { document.body.append(ponto); };
-    document.body ? poe() : addEventListener('DOMContentLoaded', poe);
-    let mx = -200, my = -200, texto = false, shift = false, parado = false, dentro = false, tm = 0;
-    const H = document.documentElement;
-    /* o ponto cresce suave até virar a lupa (escala animada por JS: o vidro repinta a cada quadro) */
-    let ls = .22, alvo = .22, anim = 0;
-    const pinta = () => { lupa.style.transform = `translate(${Math.round(mx)}px,${Math.round(my)}px) scale(${ls.toFixed(3)})`; };
-    const passo = () => { ls += (alvo - ls) * .14; if (Math.abs(alvo - ls) < .004) ls = alvo; lupa.style.display = alvo > .5 || ls > .25 ? 'block' : 'none'; if (ls > .32) ponto.style.setProperty('opacity', '0', 'important'); else ponto.style.removeProperty('opacity'); pinta(); anim = ls !== alvo ? requestAnimationFrame(passo) : 0; };
-    const mostra = () => { const on = false; lupa.classList.toggle('on', on); alvo = on ? 1 : .22; if (!anim) anim = requestAnimationFrame(passo); pinta(); const sem = lite() || H.classList.contains('sem-lente'); ponto.classList.toggle('on', dentro && !texto && !sem); H.classList.toggle('lupa-on', dentro && !texto && !sem); };
-    addEventListener('orbe-cfg', mostra); addEventListener('orbe-liquido', mostra);
-    addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY; dentro = true; shift = e.shiftKey;
-      texto = !!(e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'));
-      ponto.style.transform = `translate(${mx}px,${my}px)`;
-      mostra();
-    }, {passive: true});
-    addEventListener('pointerdown', () => { parado = false; clearTimeout(tm); mostra(); }, {passive: true});
-    addEventListener('wheel', () => { parado = false; clearTimeout(tm); mostra(); }, {passive: true});
-    document.addEventListener('pointerleave', () => { dentro = false; clearTimeout(tm); mostra(); });
-  }
+  /* lupa e ponto de vidro no lugar do cursor: tirados (o mouse é o cursor normal) */
 
   /* seções sobem ao entrar na tela */
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'}) : null;
@@ -2021,22 +1995,6 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
   addEventListener('DOMContentLoaded', upd); addEventListener('hashchange', () => setTimeout(upd, 50));
 })();
 
-/* ponto do mouse: lente de vidro de verdade (refrata o fundo), não imagem parada */
-(() => {
-  const T = 22, c = document.createElement('canvas'); c.width = c.height = T;
-  const g = c.getContext('2d'), im = g.createImageData(T, T), d = im.data, R = T / 2, bz = 9;
-  for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) {
-    const px = x + .5 - R, py = y + .5 - R, r = Math.hypot(px, py), i = (y * T + x) * 4;
-    let vx = 0, vy = 0;
-    if (r > R - bz && r < R) { const t = (r - (R - bz)) / bz, e = Math.sin(t * Math.PI) * 1.0; vx = -px / r * e; vy = -py / r * e; } /* só a borda dobra; o meio fica igual */
-    if (r >= R) { vx = 0; vy = 0; }
-    d[i] = 128 - Math.max(-1, Math.min(1, vx)) * 127; d[i + 1] = 128 - Math.max(-1, Math.min(1, vy)) * 127; d[i + 2] = 128; d[i + 3] = 255;
-  }
-  g.putImageData(im, 0, 0);
-  const svg = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pontoVidro" x="0" y="0" width="${T}" height="${T}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${T}" height="${T}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${T * 1.1}" xChannelSelector="R" yChannelSelector="G"/><\/filter><\/svg>`;
-  const poe = () => document.body.insertAdjacentHTML('beforeend', svg);
-  document.body ? poe() : addEventListener('DOMContentLoaded', poe);
-})();
 
 /* botão "sair" do modo vídeo: mesma lente da lupa (zoom 1.6x + borda dobrada), no tamanho dele */
 (() => {
@@ -2086,11 +2044,10 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
     const fino = matchMedia('(pointer:fine)').matches;
     const linha = (k, t, s) => `<button class="cfg-l" role="switch" data-k="${k}"><span><b>${t}<\/b><small>${s}<\/small><\/span><i class="cfg-sw"><\/i><\/button>`;
     p.innerHTML = `<div class="cfg-h"><b><i class="ti ti-settings"><\/i>Configurações<\/b><button class="cfg-x" aria-label="Fechar"><i class="ti ti-x"><\/i><\/button><\/div>
-      ${linha('desemp', 'Alto desempenho', 'Desliga o vidro líquido, a lente do mouse e as animações pesadas. Bom para notebook ou celular mais simples.')}
+      ${linha('desemp', 'Alto desempenho', 'Desliga o vidro líquido e as animações pesadas. Bom para notebook ou celular mais simples.')}
       <div class="cfg-t"><b>Tema<\/b><small>Automático segue o claro/escuro do aparelho.<\/small><\/div>
       <div class="cfg-seg" role="radiogroup" aria-label="Tema"><button role="radio" data-tema="auto"><i class="ti ti-device-desktop"><\/i>Automático<\/button><button role="radio" data-tema="light"><i class="ti ti-sun"><\/i>Claro<\/button><button role="radio" data-tema="dark"><i class="ti ti-moon"><\/i>Escuro<\/button><\/div>
       ${`<div class="cfg-t"><b>Idioma<\/b><small>O site inteiro, as habilidades do teambuilder e a tradução do chat.<\/small><\/div><div class="cfg-lang" role="radiogroup" aria-label="Idioma">${[['pt','Português'],['en','English'],['es','Español'],['fr','Français'],['de','Deutsch'],['it','Italiano'],['ja','日本語'],['ko','한국어'],['zh','中文']].map(([c,n]) => `<button role="radio" data-lang="${c}" lang="${c}" translate="no">${n}<\/button>`).join('')}<\/div>`}
-      ${fino ? linha('lente', 'Lente do mouse', 'O ponto de vidro no lugar do cursor.') : ''}
       ${linha('som', 'Sons dos botões', 'O “bloop” ao apertar os botões de vidro.')}
       ${document.getElementById('campo') ? `<div class="cfg-t"><b>Som da batalha<\/b><small>Vale para as batalhas e replays da Arena.<\/small><\/div>${linha('bmus', 'Música', 'A música do Showdown durante a batalha.')}${linha('bsfx', 'Efeitos sonoros', 'Golpes, gritos e sons da batalha.')}${linha('atimer', 'Ligar o timer sozinho', 'Liga o cronômetro do Showdown no começo de cada batalha sua.')}<label class="cfg-l cfg-vol"><span><b>Volume<\/b><\/span><input type="range" min="0" max="100" data-bvol aria-label="Volume da batalha"><\/label>` : ''}`;
     /* Personalização dentro das Configurações (mesmo painel do site; o Tema já fica lá em cima) */
