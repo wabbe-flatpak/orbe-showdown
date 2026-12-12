@@ -183,4 +183,17 @@ function compartilhar() {
   if (navigator.share) navigator.share({title: 'Perfil de ' + EU.nome + ' na Orbe Arena', url}).catch(() => {});
   else navigator.clipboard.writeText(url).then(() => toast('Link do perfil copiado')).catch(() => prompt('Link do perfil:', url));
 }
+
+/* ---------- golpes: eficácia contra cada adversário em campo (2×, ½×, 0×), para quem não decorou a tabela de tipos ---------- */
+function marcaEf() {
+  const b = B[salaAtiva]; if (!b || !b.eu) return; const op = b.eu === 'p1' ? 'p2' : 'p1';
+  const fo = Object.keys(b.ativos).filter(k => k.startsWith(op)).sort().map(k => b.ativos[k]).filter(a => a && a.hp?.st !== 'fnt'); if (!fo.length) return;
+  $$('#ctr .mvb').forEach(bt => { if (bt.querySelector('.mv-ef')) return; const mv = MOV[id(bt.querySelector('b')?.textContent || '')];
+    if (!mv || mv.category === 'Status' || !mv.type) return;
+    const ch = fo.map(a => { const e = esp(a.esp), m = efe(mv.type, tiposDe(e));
+      return `<i class="${m > 1 ? 'bom' : m === 0 ? 'nulo' : m < 1 ? 'ruim' : ''}" title="${esc(e)}: ${m > 1 ? 'super efetivo' : m === 0 ? 'não afeta' : m < 1 ? 'pouco efetivo' : 'normal'}">${m === .25 ? '¼' : m === .5 ? '½' : m}×</i>`; }).join('');
+    bt.insertAdjacentHTML('beforeend', `<span class="mv-ef">${ch}</span>`); });
+}
+if ($('#ctr')) new MutationObserver(marcaEf).observe($('#ctr'), {childList: true});
+window.marcaEf = marcaEf;
 })();
