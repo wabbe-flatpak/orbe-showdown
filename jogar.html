@@ -78,7 +78,7 @@ dialog.dlg-ajuda>.card{max-height:calc(100dvh - 24px);overflow:auto;background:c
 .pf-grade button{display:grid;justify-items:center;gap:2px;padding:6px 2px 4px;border-radius:14px;background:var(--chip);font-size:10.5px;color:var(--soft);border:2px solid transparent}
 .pf-grade button[hidden]{display:none}#vivoL>a[hidden],.lb-news .nw[hidden]{display:none!important}.pf-grade button:hover{border-color:var(--line)}.pf-grade button.on{border-color:var(--amar,#ffd60a);color:var(--ink)}
 .pf-grade img{width:64px;height:64px;object-fit:contain;image-rendering:pixelated}.pf-grade span{max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pf-sec{font-size:10px;font-weight:800;color:#121212;background:#ffd60a;border-radius:999px;padding:1px 6px}
+.pf-sec{font-size:10px;font-weight:800;color:var(--sel-ink,#121212);background:var(--sel-bg,#ffd60a);border-radius:999px;padding:1px 6px}
 #vLogin{max-width:400px;margin:clamp(20px,8vh,80px) auto 0;padding:26px 24px;display:grid;gap:14px;text-align:center}
 #vLogin h2{margin:0}#vLogin .lg-ic{display:block;width:72px;height:72px;margin:0 auto}#vLogin .lg-ic .orb-logo{width:100%;height:100%;display:block;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}#vLogin .lg-ic .pk-tampa{transform-origin:50px 4px;transform:none;transition-duration:.45s}#vLogin .lg-ic .pk-bt{transform:none!important}#vLogin .lg-ic .pk-luz{opacity:0;transition-delay:.12s}#vLogin .lg-ic:hover .pk-tampa,#vLogin .lg-ic:focus-visible .pk-tampa{transform:translateY(-12px) scaleY(.78);transition-duration:.6s}#vLogin .lg-ic:hover .pk-luz,#vLogin .lg-ic:focus-visible .pk-luz{opacity:1;transition-delay:0s}#vLogin .lg-ic:hover .orb-logo{transform:scale(1.08)}#vLogin h2{font-size:26px;font-weight:800;text-transform:none}#vLogin .lg-sub{margin:-8px 0 0;font-size:13px;color:var(--soft)}body.so-login header.top{display:none}
 #vLogin details>summary{cursor:pointer;color:var(--soft);font-size:13px;list-style:none}#vLogin details>*:not(summary,:last-child){margin-bottom:14px}#vLogin details[open]>summary{margin-bottom:14px}#vLogin details.sem-sum>summary{display:none}#vLogin [hidden]{display:none!important}#vLogin #bOauth{width:100%;justify-content:center}#vLogin .lg-nota{margin:-6px 0 0;font-size:12px;color:var(--soft)}
@@ -195,7 +195,7 @@ dialog.dlg-times{max-width:min(560px,calc(100% - 24px))}dialog.dlg-pers{max-widt
 .titem .spr{width:44px;height:44px;margin:-4px -3px}
 /* time escolhido: vidro líquido amarelado, borda inteira (sem contorno cortado pela rolagem) e ✓ */
 .titem{border:1.5px solid transparent;transition:background .2s,border-color .2s,transform .25s var(--mola)}.titem:active{transform:scale(.98)}
-.titem.on{background:linear-gradient(180deg,rgb(var(--amar-rgb,255 214 10)/.24),rgb(var(--amar-rgb,255 214 10)/.08))!important;border:1.5px solid #ffd60a!important;
+.titem.on{background:linear-gradient(180deg,rgb(var(--amar-rgb,255 214 10)/.24),rgb(var(--amar-rgb,255 214 10)/.08))!important;border:1.5px solid var(--amar,#ffd60a)!important;
  box-shadow:inset 0 1px 0 rgb(255 255 255/.4),inset 0 -6px 14px rgb(var(--amar-rgb,255 214 10)/.12),0 8px 22px -10px rgb(0 0 0/.5)!important}
 .titem .tsel{margin-left:auto;flex:none;font-size:22px;color:var(--amar,#ffd60a)}
 #lobbyTimes{padding:4px}.titem b{display:block;font-size:14px}.titem small{color:var(--soft);font-size:12px}
@@ -723,7 +723,7 @@ body.tb-aberto{overflow:hidden}
  #vLobby.lobby{grid-template-columns:var(--c0,400px) 10px minmax(280px,1fr) 10px var(--c2,minmax(280px,.55fr));gap:14px 4px}
  .lb-split{display:block;align-self:stretch;cursor:col-resize;border-radius:4px;position:relative}
  .lb-split::after{content:"";position:absolute;inset:0 4px;border-radius:2px;background:rgb(255 255 255/.06);transition:background .2s}
- .lb-split:hover::after,.lb-split.on::after{background:#ffd60a}
+ .lb-split:hover::after,.lb-split.on::after{background:var(--amar,#ffd60a)}
  .lb-col .lb-chat{height:var(--chH,100%)}
  /* lobby cabe na janela: a página não rola, cada coluna rola sozinha */
  html:has(#vLobby:not(.hide)),body:has(#vLobby:not(.hide)){overflow:hidden}body:has(#vLobby:not(.hide)){padding-bottom:0!important}body:has(#vLobby:not(.hide)) main.wrap{padding-bottom:0!important}
@@ -812,7 +812,7 @@ body.sel-aberto{overflow:hidden}
  .sel-h{padding-top:4px}.sel-op{min-height:58px}
 }
 </style>
-<link rel="stylesheet" href="tema.css?v=35">
+<link rel="stylesheet" href="tema.css?v=37">
 <script src="tema.js?v=11" defer></script>
 </head>
 <body>
