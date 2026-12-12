@@ -406,6 +406,15 @@ body.vb .top:hover,body.vb .top:focus-within{opacity:1;transform:none}
 @media(min-width:761px){body.vb .top .tab:not(.on) .lb{display:none}body.vb .top .user{font-size:0;gap:0;padding:4px}}
 /* 9. PC: batalha em tela larga, coluna da direita fixa e com rolagem própria */
 @media(min-width:1100px){#vBatalha .colDir{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;padding-right:2px}#vBatalha .bat{align-items:start}}
+/* 9b. PC: a coluna da direita cabe na tela sem rolar: Dossiê e Dano ficam inteiros, o Registro estica/encolhe e só ele rola por dentro */
+@media(min-width:1100px){
+ #vBatalha .colDir{display:flex;flex-direction:column;gap:10px;height:calc(100dvh - 100px);max-height:none!important;overflow:hidden;padding-right:0}
+ #vBatalha .colDir>*{flex:none;min-height:0}
+ #vBatalha .colDir>.card:has(#log){flex:1 1 0;min-height:170px;display:flex;flex-direction:column}
+ #vBatalha .colDir>.card:has(#log) .log{flex:1;min-height:0;max-height:none}
+ #vBatalha .colDir #dossie{padding:8px 12px;font-size:12.5px;line-height:1.4}#vBatalha .colDir #dossie .ds-k{display:inline;margin:0 6px 0 0}#vBatalha .colDir #dossie .ds-k+p,#vBatalha .colDir #dossie .ds-carrega{display:inline;margin:0}
+ #vBatalha .colDir #painelBat{max-height:42%;overflow:auto;scrollbar-width:none}
+}
 /* 6. celular: golpes grandes embaixo, cena em cima */
 @media(max-width:760px){
  body.vb.vbfim #ctr{position:static;max-height:none;box-shadow:none}body.vb.vbfim main.wrap{padding-bottom:20px}body.vb .tabbar{display:none}body.vb main.wrap{padding-bottom:calc(var(--ctrH,240px) + 24px)}
