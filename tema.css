@@ -92,7 +92,6 @@ box-shadow:inset 0 1.5px 0 rgb(255 255 255/.55),inset 0 -1px 0 rgb(255 255 255/.
 .top nav.vidro .nl.on,.tabbar.vidro a.on{background:linear-gradient(180deg,#ffe45c,#ffd000)!important;color:#121212!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.8),inset 0 -2px 4px rgb(160 110 0/.35),0 4px 12px -4px rgb(0 0 0/.5)}
 :root.rolou .top nav.vidro,:root.rolou .tabbar.vidro{background:light-dark(linear-gradient(180deg,rgb(30 30 34/.55),rgb(10 10 12/.68)),linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/.04)))!important}
 /* hover dos cartões: sem mancha, só sobe um pouco e a borda acende */
-html:not([data-estilo=sinal]) .pt::after,html:not([data-estilo=sinal]) .tb::after{display:none!important}
 .pt,.tb{transition:transform .5s cubic-bezier(.2,.9,.2,1),box-shadow .5s,border-color .5s}
 .pt:hover,.tb:hover{transform:translateY(-4px);border-color:light-dark(rgb(0 0 0/.18),rgb(255 255 255/.32))!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 26px 46px -24px var(--g-shadow)!important}
 /* lupa de vidro: pequena, pouco zoom, só sobre objetos; o cursor vira um ponto */
@@ -579,64 +578,38 @@ dialog.dx:has(.sdr){max-width:min(1320px,97vw)}
    REFORMA "site de verdade" (12/12/2026, ver DESIGN.md)
    Superfícies sólidas com borda de 1px, raios com hierarquia, amarelo só como marca,
    títulos em caixa normal, sem lupa/cursor próprio/vidro/efeitos de fundo.
+   Desde os dois temas: o que é visual daqui vale só no Orbe Sinal; o Clássico é a versão de antes (vidro líquido, lupa, cursores, efeitos).
    =================================================================================== */
-html:root{--r-painel:12px;--r-ctl:8px;--r-tag:6px;--marca:#ffd60a;--marca-tx:#1d2025;
- --cur-padrao:auto;--cur-clique:pointer;--cur-texto:text;--cur-ajuda:help;--cur-espera:progress;--cur-mira:crosshair;--cur-mover:move;--cur-pegar:grab;--cur-pegando:grabbing;--cur-proibido:not-allowed;--cur-zoom:zoom-in;--cur-lados:ew-resize;--cur-cimabaixo:ns-resize}
-html:root:not([data-estilo=sinal]),html:root:not([data-estilo=sinal])[data-theme=light]{--bg:#f3f4f6;--surf:#ffffff;--line:#dfe2e6;--ink:#1d2025;--soft:#5c6570;--chip:#eceef1;--acc:#1d2025;--accbg:#fff3b0;--g-shadow:rgb(15 20 30/.12)}
-@media (prefers-color-scheme:dark){html:root:not([data-estilo=sinal]):not([data-theme=light]){--bg:#0f1113;--surf:#171a1e;--line:#2a2f35;--ink:#e7e9ec;--soft:#97a0aa;--chip:#20242a;--acc:#ffd60a;--accbg:rgb(255 214 10/.14);--g-shadow:rgb(0 0 0/.5)}}
-html:root:not([data-estilo=sinal])[data-theme=dark]{--bg:#0f1113;--surf:#171a1e;--line:#2a2f35;--ink:#e7e9ec;--soft:#97a0aa;--chip:#20242a;--acc:#ffd60a;--accbg:rgb(255 214 10/.14);--g-shadow:rgb(0 0 0/.5)}
-html:root:not([data-estilo=sinal]) body{background:var(--bg)!important;color:var(--ink)}
-html:root:not([data-estilo=sinal]) body::before,html:root:not([data-estilo=sinal]) body::after{background-image:none!important}
-#lupa,#ponto,.retic,.prisma .aura,.btn-liq .aura{display:none!important}
-html.lupa-on,html.lupa-on *{cursor:auto!important}
+html:root{--r-painel:12px;--r-ctl:8px;--r-tag:6px;--marca:#ffd60a;--marca-tx:#1d2025;}
+html:root[data-estilo=sinal]{--cur-padrao:auto;--cur-clique:pointer;--cur-texto:text;--cur-ajuda:help;--cur-espera:progress;--cur-mira:crosshair;--cur-mover:move;--cur-pegar:grab;--cur-pegando:grabbing;--cur-proibido:not-allowed;--cur-zoom:zoom-in;--cur-lados:ew-resize;--cur-cimabaixo:ns-resize}
+html[data-estilo=sinal] #lupa,html[data-estilo=sinal] #ponto,html[data-estilo=sinal] .retic,html[data-estilo=sinal] .prisma .aura,html[data-estilo=sinal] .btn-liq .aura{display:none!important}
+html[data-estilo=sinal].lupa-on,html[data-estilo=sinal].lupa-on *{cursor:auto!important}
 /* superfícies sólidas */
-html:root:not([data-estilo=sinal]) .card,html:root:not([data-estilo=sinal]) .vidro,html:root:not([data-estilo=sinal]) [data-liq]:not(.btn-liq):not(.btn),html:root:not([data-estilo=sinal]) .glass,html:root:not([data-estilo=sinal]) .lb-bat.card,html:root:not([data-estilo=sinal]) .dlg-times .card,html:root:not([data-estilo=sinal]) dialog>.card{background:var(--surf)!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:var(--r-painel)!important}
-html:root:not([data-estilo=sinal]) dialog>.card{box-shadow:0 24px 60px -20px var(--g-shadow)!important}
-html:root:not([data-estilo=sinal]) dialog::backdrop{background:rgb(10 12 15/.55)!important;backdrop-filter:none!important}
-html:root:not([data-estilo=sinal]) .fmt,html:root:not([data-estilo=sinal]) #destaques .fmt{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.pt::after,.tb::after{display:none!important}
+html[data-estilo=sinal] .pt::after,html[data-estilo=sinal] .tb::after{display:none!important}
 /* barra de cima: faixa sólida, não cápsula de vidro */
-html:root:not([data-estilo=sinal]) .top nav.vidro,html:root:not([data-estilo=sinal]) .tabbar.vidro{background:var(--surf)!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html:root:not([data-estilo=sinal]) .tab.on,html:root:not([data-estilo=sinal]) .nl.on,html:root:not([data-estilo=sinal]) .tabbar a.on,html:root:not([data-estilo=sinal]) .tabbar .tab.on{background:var(--marca)!important;color:var(--marca-tx)!important}
-html:root:not([data-estilo=sinal]) .tab,html:root:not([data-estilo=sinal]) .nl{border-radius:var(--r-ctl)!important}
-html:root:not([data-estilo=sinal]) .cfg-g{color:var(--ink)!important}
 /* botões: controles de 8px; principal amarelo; secundário cinza claro */
-html:root:not([data-estilo=sinal]) .btn,html:root:not([data-estilo=sinal]) .btn-liq,html:root:not([data-estilo=sinal]) .btn.g{border-radius:var(--r-ctl)!important;border:1px solid var(--line)!important;background:var(--chip)!important;color:var(--ink)!important;box-shadow:none!important;font-weight:700;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
-html:root:not([data-estilo=sinal]) .btn:hover,html:root:not([data-estilo=sinal]) .btn-liq:hover,html:root:not([data-estilo=sinal]) .btn.g:hover{background:var(--line)!important;color:var(--ink)!important}
-html:root:not([data-estilo=sinal]) .btn.a,html:root:not([data-estilo=sinal]) .btn-liq.jogar,html:root:not([data-estilo=sinal]) .btn-liq.jogar:hover{background:var(--marca)!important;color:var(--marca-tx)!important;border-color:transparent!important}
-html:root:not([data-estilo=sinal]) .btn-liq.jogar:hover{filter:brightness(.95)}
-html:root:not([data-estilo=sinal]) .btn-liq::before,html:root:not([data-estilo=sinal]) .btn-liq::after{display:none!important}
-html:root:not([data-estilo=sinal]) .btn.sm{border-radius:var(--r-tag)!important}
-html:root:not([data-estilo=sinal]) input,html:root:not([data-estilo=sinal]) select,html:root:not([data-estilo=sinal]) textarea{border-radius:var(--r-ctl)!important;background:var(--bg)!important;border:1px solid var(--line)!important}
-html:root:not([data-estilo=sinal]) .fmt{border-radius:var(--r-ctl)!important;background:var(--bg)!important;border:1px solid var(--line)!important}
-html:root:not([data-estilo=sinal]) .fmt.on{border-color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink)!important}
 /* tipografia: caixa normal, largura normal */
-html:root:not([data-estilo=sinal]) h1,html:root:not([data-estilo=sinal]) h2,html:root:not([data-estilo=sinal]) h3{font-family:Archivo,system-ui,sans-serif!important;font-stretch:100%!important;letter-spacing:-.015em!important;text-transform:none!important}
-html:root:not([data-estilo=sinal]) h2{font-weight:800}html:root:not([data-estilo=sinal]) h3{font-weight:700}
-html:root:not([data-estilo=sinal]) body{font-family:Manrope,system-ui,sans-serif}
 /* Início: banner amarelo liso, sem sublinhado desenhado nem palavra destacada */
-.banner .risco{display:none!important}.banner h1 b{font-weight:inherit!important}
-html:root:not([data-estilo=sinal]) .banner::before{background-image:none!important}
-html:root:not([data-estilo=sinal]) .vidro::before,html:root:not([data-estilo=sinal]) .vidro::after,html:root:not([data-estilo=sinal]) [data-liq]::before,html:root:not([data-estilo=sinal]) [data-liq]::after,html:root:not([data-estilo=sinal]) .glass::before,html:root:not([data-estilo=sinal]) .glass::after{background:none!important;box-shadow:none!important;border:0!important}
+html[data-estilo=sinal] .banner .risco{display:none!important}html[data-estilo=sinal] .banner h1 b{font-weight:inherit!important}
 /* lobby no PC: o cartão Batalha nunca encolhe (o botão Procurar partida não pode ficar coberto); em telas baixas some o que é secundário */
 @media (min-width:1100px){html:root #vLobby .lb-col>.lb-bat{flex:none!important;min-height:auto!important}}
 @media (min-width:1100px) and (max-height:900px){#vLobby .lb-col>.lb-site{display:none!important}#vLobby .lb-des .note{display:none}}
 @media (min-width:1100px) and (max-height:780px){#vLobby .fmt small{display:none}#vLobby .fmt{padding-block:6px!important}#vLobby .lb-des>b{display:none}#vLobby .card{padding:12px!important}}
 /* Início, fim da página: botão normal no lugar da bola de vidro; sem Pokémon flutuando */
-html:root .fim-grande{gap:22px}
-html:root .fim-grande h2{text-transform:none!important;font-size:clamp(48px,8vw,120px)!important;line-height:.95!important}
-html:root .fim-grande .objs img{animation:none!important}
-html:root .fim-grande .arena-ima{margin:0!important;padding:0!important;position:static!important;transform:none!important;width:auto!important;height:auto!important}
-html:root .fim-grande .arena-vidro{position:static!important;display:inline-flex!important;align-items:center;gap:10px;width:auto!important;height:auto!important;padding:14px 26px!important;border-radius:var(--r-ctl)!important;background:var(--marca)!important;color:var(--marca-tx)!important;border:0!important;box-shadow:none!important;font-weight:800;font-size:17px!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;animation:none!important}
-html:root .fim-grande .arena-vidro i{font-size:18px;color:inherit!important}
-html:root .fim-grande .arena-vidro:hover{filter:brightness(.95)}
+html:root[data-estilo=sinal] .fim-grande{gap:22px}
+html:root[data-estilo=sinal] .fim-grande h2{text-transform:none!important;font-size:clamp(48px,8vw,120px)!important;line-height:.95!important}
+html:root[data-estilo=sinal] .fim-grande .objs img{animation:none!important}
+html:root[data-estilo=sinal] .fim-grande .arena-ima{margin:0!important;padding:0!important;position:static!important;transform:none!important;width:auto!important;height:auto!important}
+html:root[data-estilo=sinal] .fim-grande .arena-vidro{position:static!important;display:inline-flex!important;align-items:center;gap:10px;width:auto!important;height:auto!important;padding:14px 26px!important;border-radius:var(--r-ctl)!important;background:var(--marca)!important;color:var(--marca-tx)!important;border:0!important;box-shadow:none!important;font-weight:800;font-size:17px!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;animation:none!important}
+html:root[data-estilo=sinal] .fim-grande .arena-vidro i{font-size:18px;color:inherit!important}
+html:root[data-estilo=sinal] .fim-grande .arena-vidro:hover{filter:brightness(.95)}
 /* Início, cartões do topo: blocos de número sólidos e rótulos em caixa normal */
-html:root .bn-card .nums small,html:root .bn-card small{text-transform:none!important;letter-spacing:0!important}
+html:root[data-estilo=sinal] .bn-card .nums small,html:root[data-estilo=sinal] .bn-card small{text-transform:none!important;letter-spacing:0!important}
 /* batalha: golpe com a cor do tipo, sólida (faixa à esquerda + fundo tingido) */
-html:root body .mvb.tipo.tipo{background:color-mix(in srgb,var(--tc) 20%,var(--surf))!important;border:1px solid color-mix(in srgb,var(--tc) 50%,var(--line))!important;border-left:5px solid var(--tc)!important;border-radius:var(--r-ctl)!important;box-shadow:none!important;color:var(--ink)!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html:root body .mvb.tipo.tipo:hover:not(:disabled){background:color-mix(in srgb,var(--tc) 32%,var(--surf))!important}
-html:root body .mvb.tipo.tipo small{color:var(--soft)!important}
-html:root .mvb{border-radius:var(--r-ctl)!important}
+html:root[data-estilo=sinal] body .mvb.tipo.tipo{background:color-mix(in srgb,var(--tc) 20%,var(--surf))!important;border:1px solid color-mix(in srgb,var(--tc) 50%,var(--line))!important;border-left:5px solid var(--tc)!important;border-radius:var(--r-ctl)!important;box-shadow:none!important;color:var(--ink)!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root[data-estilo=sinal] body .mvb.tipo.tipo:hover:not(:disabled){background:color-mix(in srgb,var(--tc) 32%,var(--surf))!important}
+html:root[data-estilo=sinal] body .mvb.tipo.tipo small{color:var(--soft)!important}
+html:root[data-estilo=sinal] .mvb{border-radius:var(--r-ctl)!important}
 
 /* ===== comum aos dois temas (Clássico e Orbe Sinal) ===== */
 /* player compacto (12/12/2026): capa menor, controles e volume na mesma linha, volume curto sem o número;
@@ -675,14 +648,14 @@ html:root:root body .ps-walls:not(#_){grid-template-columns:repeat(4,1fr);gap:6p
 .ps-est>b{font-size:13px}.ps-est>small{font-size:11px;color:var(--soft);line-height:1.25}
 .pe-mini{display:block;position:relative;height:36px;border-radius:7px;overflow:hidden}
 .pe-mini>*{position:absolute;display:block}
-.pe-classico{background:#f3f4f6;border:1px solid #dfe2e6}.pe-classico i{left:6px;top:6px;width:40%;height:11px;border-radius:4px;background:#ffd60a}
-.pe-classico b{left:6px;right:6px;top:22px;height:17px;border-radius:5px;background:#fff;border:1px solid #dfe2e6}.pe-classico u{right:12px;top:27px;width:18px;height:7px;border-radius:3px;background:#ffd60a}
+.pe-classico{background:radial-gradient(circle at 20% 30%,#ffd60a99,transparent 45%),radial-gradient(circle at 85% 80%,#ff7eb699,transparent 50%),radial-gradient(circle at 70% 10%,#7cc4ff99,transparent 45%),#eef0f4}.pe-classico i{left:6px;top:5px;width:40%;height:10px;border-radius:999px;background:#ffd60a;box-shadow:0 2px 6px #ffd60a88}
+.pe-classico b{left:6px;right:6px;top:18px;bottom:5px;border-radius:9px;background:#ffffff8c;border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 3px 8px #0002;backdrop-filter:blur(3px)}.pe-classico u{right:12px;top:22px;width:18px;height:7px;border-radius:3px;background:#ffd60a}
 .pe-sinal{background:#1a2223;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:8px 8px}
 .pe-sinal b{left:6px;right:6px;top:6px;bottom:6px;border-radius:6px;background:#e8e5d0;box-shadow:0 0 0 2px #9aa290}
 .pe-sinal i{left:11px;top:11px;width:46%;bottom:11px;border-radius:7px/9px;background:radial-gradient(#3b4d18,#0b1005);box-shadow:inset 0 0 6px #000;
  background-image:repeating-linear-gradient(0deg,#0007 0 1px,transparent 1px 3px),radial-gradient(#3b4d18,#0b1005)}
 .pe-sinal u{right:12px;top:16px;width:22%;height:9px;border-radius:4px;background:linear-gradient(#ff7aa6,#bf2f62)}
-/* Clássico em telas baixas (1280x720): avatar do Perfil um pouco menor para nada rolar */
-@media (min-width:1100px) and (max-height:780px){html:root:not([data-estilo=sinal]) body .pf-cab .pf-av{width:88px!important;height:88px!important}html:root:not([data-estilo=sinal]) body main.wrap{padding-bottom:6px!important}}
 /* Personalizar pode usar quase a tela toda na altura (assim nada rola dentro dele) */
 html:root:root body dialog.dlg-pers:not(#_),html:root:root body dialog.dlg-pers>.card:not(#_){max-height:calc(100dvh - 24px)}
+/* Clássico em telas baixas (1280x720): avatar do Perfil um pouco menor e menos margem embaixo, para nada rolar */
+@media (min-width:1100px) and (max-height:780px){html:root:not([data-estilo=sinal]) body .pf-cab .pf-av{width:88px!important;height:88px!important}html:root:not([data-estilo=sinal]) body main.wrap{padding-bottom:6px!important}}

@@ -319,7 +319,7 @@
   const H = document.documentElement, K = 'orbe-pers';
   /* tema do site: Clássico (amarelo, padrão) ou Orbe Sinal (tema-sinal.css) */
   const sinal = () => H.dataset.estilo === 'sinal';
-  const PADRAO = {cor: '#ffd60a', lcd: '#bfe64e', det: '#e4467c', fonte: 'Orbe', texto: 1, cantos: 1, fundo: 'pontos', wall: '', anim: 'normal', cursor: 'sistema'};
+  const PADRAO = {cor: '#ffd60a', lcd: '#bfe64e', det: '#e4467c', fonte: 'Orbe', texto: 1, cantos: 1, fundo: 'pontos', wall: '', anim: 'normal', cursor: 'site'};
   /* wallpapers: cenários de batalha do próprio Showdown; "proprio" é uma imagem do usuário (guardada à parte, em orbe-wall) */
   const WALLS = ['beach', 'city', 'desert', 'forest', 'meadow', 'icecave', 'deepsea', 'skypillar', 'library', 'earthycave'];
   const wallUrl = w => w === 'proprio' ? (localStorage.getItem('orbe-wall') || '') : WALLS.includes(w) ? `https://play.pokemonshowdown.com/sprites/gen6bgs/bg-${w}.jpg` : '';
@@ -394,7 +394,7 @@
     const wu = cfg.fundo === 'wall' ? wallUrl(cfg.wall) : '';
     H.classList.toggle('fundo-wall', !!wu); if (wu) H.style.setProperty('--wall', `url("${wu}")`); else H.style.removeProperty('--wall');
     H.classList.toggle('calmo', cfg.anim === 'reduzida');
-    H.classList.toggle('cur-sis', true); /* tema Orbe Sinal: sempre o cursor do sistema */
+    H.classList.toggle('cur-sis', sinal() || cfg.cursor === 'sistema'); /* Orbe Sinal: sempre o cursor do sistema */
     H.style.setProperty('--pers-cor', cfg.cor);
     tons('lcd', sinal() ? cfg.lcd : '', PADRAO.lcd, c => ({'--lcd': toHex(c), '--lcd-rgb': c.join(' '), '--lcd-bg': toHex(mix(c, [8, 10, 6], .85)), '--lcd-borda': toHex(mix(c, [8, 10, 6], .6))}));
     tons('det', sinal() ? cfg.det : '', PADRAO.det, c => ({'--det': toHex(c), '--det-rgb': c.join(' '), '--det-claro': toHex(mix(c, [255, 255, 255], .3)), '--det-escuro': toHex(mix(c, [0, 0, 0], .18)),
@@ -422,7 +422,7 @@
     const sec = (k, ic, t, corpo, nota) => `<section class="ps-sec${gl} ps-k-${k}"><h3><i class="ti ${ic}"></i>${t}</h3>${nota ? `<p class="note">${nota}</p>` : ''}${corpo}</section>`;
     const wOn = w => c.fundo === 'wall' && c.wall === w;
     const estilo = sec('estilo', 'ti-layout-dashboard', 'Tema do site', `<div class="ps-ests">
-  <button class="ps-est" role="radio" data-psestilo="classico" aria-checked="${!si}"><span class="pe-mini pe-classico"><i></i><b></b><u></u></span><b>Clássico</b><small>Amarelo Orbe, limpo e direto</small></button>
+  <button class="ps-est" role="radio" data-psestilo="classico" aria-checked="${!si}"><span class="pe-mini pe-classico"><i></i><b></b><u></u></span><b>Clássico</b><small>Vidro líquido, amarelo Orbe e efeitos</small></button>
   <button class="ps-est" role="radio" data-psestilo="sinal" aria-checked="${si}"><span class="pe-mini pe-sinal"><b></b><i></i><u></u></span><b>Orbe Sinal</b><small>Creme, metal e telas CRT</small></button></div>`);
     const prev = `<section class="ps-sec ps-k-prev" aria-label="Prévia"><div class="pv2"><div class="pv2-cab"><span class="pv2-led"></span>Prévia</div>
   <div class="pv2-lcd"><small>rating</small><b>1374</b><i class="pv2-eq"></i></div>
@@ -434,7 +434,8 @@
   <div class="ps-ops">${op('cantos', 1, 'Redondos', 'ti-circle')}${op('cantos', .55, 'Suaves', 'ti-border-corner-rounded')}${op('cantos', .15, 'Retos', 'ti-square')}</div>`);
     const fonte = sec('fonte', 'ti-typography', 'Fonte dos títulos', `<div class="ps-ops">
   ${Object.keys(FONTES).map(f => `<button class="ps-op ps-fonte" role="radio" data-ps="fonte" data-pv="${f}" aria-checked="${c.fonte === f}" style="font-family:'${f === 'Orbe' ? 'Archivo' : f}',sans-serif">${f === 'Orbe' ? 'Orbe' : f === 'Press Start 2P' ? 'Pixel' : f === 'VT323' ? 'Fósforo CRT' : f}</button>`).join('')}</div>`);
-    const mov = sec('mov', 'ti-sparkles', 'Movimento', `<div class="ps-ops">${op('anim', 'normal', 'Normal', 'ti-player-play')}${op('anim', 'reduzida', 'Reduzido', 'ti-player-pause')}</div>
+    const mov = sec('mov', 'ti-sparkles', 'Movimento', `<div class="ps-ops">${op('anim', 'normal', 'Normal', 'ti-player-play')}${op('anim', 'reduzida', 'Reduzido', 'ti-player-pause')}</div>${si ? '' : `
+  <div class="ps-ops">${op('cursor', 'site', 'Cursor do site', 'ti-pointer')}${op('cursor', 'sistema', 'Cursor do sistema', 'ti-click')}</div>`}
   <p class="note">Vidro líquido e sons ficam em <a href="#" data-cfg>Configurações</a>.</p>`);
     const fundo = sec('fundo', 'ti-photo', 'Fundo', `<div class="ps-ops">${op('fundo', 'pontos', si ? 'Grade' : 'Pontinhos', si ? 'ti-grid-4x4' : 'ti-grid-dots')}${op('fundo', 'liso', 'Liso', 'ti-square-rounded')}</div>
   <p class="note">Ou um cenário de batalha do Showdown, ou uma imagem sua.</p>

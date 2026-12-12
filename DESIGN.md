@@ -78,7 +78,7 @@ Pedido: tirar as referências holográficas (cartão e pôsteres) e seguir a fam
 - **CRT no lugar do LCD:** estados escolhidos (abas, botões ligados, seletores) viram tubo CRT pequeno (vinheta, linhas de varredura, máscara RGB, brilho de fósforo). Telas grandes (`.mp-lcd`, `.pv2-lcd`, `.bn-card .nums>*`) ganham vidro curvo via filtro SVG `#crt` (criado no tema.js: barril + aberração cromática), reflexo, faixa de varredura rolando e cintilação. A cor do fósforo continua sendo `--lcd` ("Cor das telas" no Personalizar).
 
 ## Dois temas (12/12/2026)
-- **Clássico (padrão):** o amarelo de antes (tag `ponto-antes-y2k`). As regras só do amarelo ficam em tema.css com `html:root:not([data-estilo=sinal])`; a "Cor de destaque" (troca do amarelo) volta a valer só nele.
+- **Clássico (padrão):** a versão de antes da simplificação (commit 117bcda): vidro líquido, lupa, cursores do site, efeitos de fundo, títulos em caixa alta, bola de vidro no fim do Início. As regras visuais da simplificação agora valem só com `html[data-estilo=sinal]`; o layout sem rolagem (lobby) vale nos dois. "Cor de destaque" e "Cursor do site" voltam no Personalizar do Clássico.
 - **Orbe Sinal:** tudo em `tema-sinal.css` (Arena: `<link id="estilo-sinal" media="not all">`; Início: `<style id="estilo-sinal">` inlinado pelo build.py via `/*SINAL_CSS*/`). Ligado quando `localStorage['orbe-estilo']==='sinal'`: o script do head põe `data-estilo="sinal"` no `<html>` e `media="all"`.
 - Troca em Personalizar > "Tema do site" (também dentro de Configurações). "Voltar ao padrão" volta para o Clássico.
 - Comum aos dois (em tema.css): player compacto, layout do Personalizar em 3 colunas (`.ps-col`), cartões de escolha de tema.
