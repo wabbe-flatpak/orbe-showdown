@@ -386,6 +386,15 @@ backdrop-filter:blur(2px) saturate(1.4);-webkit-backdrop-filter:blur(2px) satura
 .ds-mon{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:center;padding:4px 8px 4px 4px;border-radius:14px;background:var(--chip)}
 .ds-mon b{display:block;font-size:13px}.ds-mon span{display:block;font-size:12px;color:var(--ink);opacity:.85}.ds-mon small{display:block;font-size:12px;color:var(--soft);line-height:1.35}
 .ds-arena .ds-card{background:transparent;border:0;padding:0}
+/* Histórico */
+.hs-lista{display:grid;gap:8px}.hs-item{border-radius:20px;background:var(--surf);border:1px solid var(--line)}.hs-item[hidden]{display:none}
+.hs-item summary{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;list-style:none}.hs-item summary::-webkit-details-marker{display:none}
+.hs-res{flex:none;width:72px;text-align:center;font-weight:800;font-size:12px;padding:4px 0;border-radius:999px;background:var(--chip);color:var(--soft)}.hs-res.bom{background:var(--okbg);color:var(--ok)}.hs-res.ruim{background:var(--badbg);color:var(--bad)}
+.hs-vs{flex:1;min-width:0;display:grid}.hs-vs b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hs-vs small{color:var(--soft);font-size:12px}
+.hs-mini{display:flex;flex:none}.hs-mini img{width:34px;height:34px;object-fit:contain;image-rendering:pixelated}
+.hs-corpo{padding:0 14px 14px;display:grid;gap:6px}.hs-corpo img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
+.hs-acoes{display:flex;flex-wrap:wrap;gap:6px}.hs-acoes a.btn{text-decoration:none}.hs-msg{margin:0;font-size:12px;min-height:0}.hs-msg:empty{display:none}
+@media(max-width:600px){.hs-mini{display:none}}
 /* ===== pokébola da barra: aberta no topo (o conteúdo sai dela), fechada ao rolar ===== */
 .orb-logo{overflow:visible}
 .orb-logo .pk-tampa{transform-box:view-box;transform-origin:6px 50px;transform:rotate(-34deg);transition:transform .6s cubic-bezier(.3,1.5,.5,1);transition-delay:.3s}

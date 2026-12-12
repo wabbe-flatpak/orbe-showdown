@@ -48,6 +48,7 @@ dlg.addEventListener('click', e => { const v = e.target.closest('[data-rv]')?.da
   else if (v === 'reset') { S.reset(); S.play(); } else if (v === 'fim') S.turno(Infinity); else S.passo(+v); });
 $('#repV').onchange = e => REP && REP.velocidade(e.target.value);
 dlg.addEventListener('close', () => { clearInterval(dlg.tk); REP = null; $('#repF').src = 'about:blank'; });
+window.verReplay = verReplay;
 window.reverArena = sala => { const b = B[sala]; if (b && b.raw) return verReplay(Object.values(b.jog).join(' vs '), b.raw.filter(l => !l.startsWith('|request|')), b.eu);
   const x = (window.Dossie ? Dossie.logs() : {})[sala]; if (x) { const lado = (x.log.match(new RegExp('\\|player\\|(p[12])\\|' + (x.conta || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\|')) || [])[1]; verReplay(`${x.conta} vs ${x.op}`, x.log.split('\n'), lado); } };
 

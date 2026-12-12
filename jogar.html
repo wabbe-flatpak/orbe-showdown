@@ -766,7 +766,7 @@ body.sel-aberto{overflow:hidden}
  .sel-h{padding-top:4px}.sel-op{min-height:58px}
 }
 </style>
-<link rel="stylesheet" href="tema.css?v=11">
+<link rel="stylesheet" href="tema.css?v=12">
 <script src="tema.js?v=11" defer></script>
 </head>
 <body>
@@ -774,7 +774,7 @@ body.sel-aberto{overflow:hidden}
  <a class="logo" href="#jogar" id="logoArena"><i></i>Orbe Arena</a>
  <button class="tab on" data-v="lobby"><span class="ti ti-swords"></span><span class="lb">Jogar</span></button>
  <button class="tab" data-v="times"><span class="ti ti-users-group"></span><span class="lb">Times</span></button>
- <button class="tab" data-v="adv"><span class="ti ti-user-search"></span><span class="lb">Adversários</span></button>
+ <button class="tab" data-v="adv"><span class="ti ti-history"></span><span class="lb">Histórico</span></button>
  <button class="tab" data-v="perfil"><span class="ti ti-user-circle"></span><span class="lb">Perfil</span></button>
  <button class="tab hide tbat" data-v="batalha" id="tabBat"><span class="ti ti-bolt"></span><span class="lb">Batalha</span></button>
  <button class="cfg-g" id="cfg-b" aria-label="Configurações" aria-haspopup="dialog" aria-expanded="false" title="Configurações"><span class="ti ti-settings"></span></button>
@@ -784,7 +784,7 @@ body.sel-aberto{overflow:hidden}
  <a href="./"><i class="ti ti-home"></i>Início</a>
  <button class="tab on" data-v="lobby"><i class="ti ti-swords"></i>Jogar</button>
  <button class="tab" data-v="times"><i class="ti ti-users-group"></i>Times</button>
- <button class="tab" data-v="adv"><i class="ti ti-user-search"></i>Rivais</button>
+ <button class="tab" data-v="adv"><i class="ti ti-history"></i>Histórico</button>
  <button class="tab" data-v="perfil"><i class="ti ti-user-circle"></i>Perfil</button>
  <button class="tab hide tbat" data-v="batalha"><i class="ti ti-bolt"></i>Batalha</button>
 </nav>
@@ -858,7 +858,7 @@ body.sel-aberto{overflow:hidden}
 </section>
 
 <section id="vAdv" class="hide" style="display:grid;gap:14px">
- <div><h2 style="margin:0 0 4px">Adversários</h2><p style="margin:0;opacity:.7">Montado sozinho com os replays do Showdown e as batalhas da Arena: o que cada um leva, como abre e o que já mostrou.</p></div>
+ <div><h2 style="margin:0 0 4px">Histórico</h2><p style="margin:0;opacity:.7">Suas partidas (replays do Showdown e batalhas da Arena). Toque numa para ver os times, o que o adversário já mostrou, rever ou salvar o replay.</p></div>
  <div id="dossie-auto"></div>
 </section>
 
@@ -927,7 +927,7 @@ let p=0;new MutationObserver(()=>{if(p)return;p=requestAnimationFrame(()=>{p=0;m
 <script src="https://play.pokemonshowdown.com/data/items.js"></script>
 <script src="https://play.pokemonshowdown.com/data/abilities.js"></script>
 <script src="https://play.pokemonshowdown.com/data/typechart.js"></script>
-<script src="dossie.js?v=4"></script>
+<script src="dossie.js?v=5"></script>
 <script src="avatares.js?v=1"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1647,7 +1647,7 @@ $('#bApagar').onclick=()=>{if(!confirm('Apagar "'+TIMES[edit].nome+'"?'))return;
 /* ---------- navegação ---------- */
 function mostrar(v){if(!EU.logado&&v!=='times'&&v!=='adv'){v='login'}
  $('#vLogin').classList.toggle('hide',v!=='login');document.body.classList.toggle('so-login',v==='login');$('#vLobby').classList.toggle('hide',v!=='lobby');$('#vTimes').classList.toggle('hide',v!=='times');$('#vBatalha').classList.toggle('hide',v!=='batalha');$('#vAdv').classList.toggle('hide',v!=='adv');$('#vPerfil').classList.toggle('hide',v!=='perfil');
- $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));if(v==='times')desenharTimes();if(v==='lobby')desenharLobby();if(v==='batalha')desenharBatalha();if(v==='perfil')desenharPerfil();if(v==='adv'&&window.Dossie)Dossie.preencher($('#dossie-auto'))}
+ $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));if(v==='times')desenharTimes();if(v==='lobby')desenharLobby();if(v==='batalha')desenharBatalha();if(v==='perfil')desenharPerfil();if(v==='adv'&&window.Dossie)Dossie.historico($('#dossie-auto'))}
 document.addEventListener('click',e=>{const t=e.target.closest('.tab,[data-go]');if(t)mostrar(t.dataset.v||t.dataset.go)});
 
 /* ---------- batalha ---------- */
@@ -1768,7 +1768,7 @@ porHash();addEventListener('hashchange',porHash);
 <script src="arena-fx.js?v=4"></script>
 <script src="arena-sd.js?v=17"></script>
 <script src="arena-lado.js?v=1"></script>
-<script src="arena-plus.js?v=7"></script>
+<script src="arena-plus.js?v=8"></script>
 <script>
 /* PC: a tela de batalha cabe na janela sem rolar (só a coluna da direita rola); a cena fica o maior possível, nunca menor que 640×360 (tamanho original do Showdown) */
 (()=>{const col=()=>$('#vBatalha .bat>div');
