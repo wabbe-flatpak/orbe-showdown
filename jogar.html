@@ -414,11 +414,27 @@ body.vb .top:hover,body.vb .top:focus-within{opacity:1;transform:none}
  #vBatalha .colDir>.card:has(#log){flex:1 1 0;min-height:170px;display:flex;flex-direction:column}
  #vBatalha .colDir>.card:has(#log) .log{flex:1;min-height:0;max-height:none}
  #vBatalha .colDir #dossie{padding:8px 12px;font-size:12.5px;line-height:1.4}#vBatalha .colDir #dossie .ds-k{display:inline;margin:0 6px 0 0}#vBatalha .colDir #dossie .ds-k+p,#vBatalha .colDir #dossie .ds-carrega{display:inline;margin:0}
- #vBatalha .colDir #painelBat{max-height:36%;overflow:auto;scrollbar-width:thin}
- #vBatalha .colDir #dossie,#vBatalha .colDir #dicas{max-height:24%;overflow:auto;scrollbar-width:thin}
+ #vBatalha .colDir #painelBat{overflow:visible}
+ #vBatalha .colDir #dossie{overflow:visible}#vBatalha .colDir #dossie .ds-det{grid-template-columns:1fr 1fr}#vBatalha .colDir #dossie .ds-mon b{font-size:12px}#vBatalha .colDir #dossie .ds-mon span,#vBatalha .colDir #dossie .ds-mon small{font-size:11px;line-height:1.25}#vBatalha .colDir #dossie .ds-k{margin-top:2px}#vBatalha .colDir #dossie .ds-card{gap:3px}
  #vBatalha .colDir #dossie:not(.hide)~#dicas{display:none}/* o dossiê já mostra o mesmo que as dicas */
  #vBatalha .colDir #dossie .ds-det{gap:4px}#vBatalha .colDir #dossie .ds-mon{padding:2px 6px 2px 2px}#vBatalha .colDir #dossie img{width:32px;height:32px}
- #vBatalha .colDir>.card:has(#log){min-height:240px}
+ #vBatalha .colDir>.card:has(#log){min-height:150px;order:2}
+ /* abas no alto da coluna: uma parte por vez, inteira; o Registro (chat da partida) fica sempre embaixo */
+ #vBatalha .colDir>.bt-tabs{order:0;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--chip);flex:none}
+ #vBatalha .colDir>#dossie,#vBatalha .colDir>#dicas,#vBatalha .colDir>#painelBat{order:1}
+ #vBatalha .colDir:not([data-aba="3"])>#dossie,#vBatalha .colDir:not([data-aba="3"])>#dicas,#vBatalha .colDir[data-aba="3"]>#painelBat{display:none!important}
+ #vBatalha .colDir[data-aba="0"] #painelBat>div:not(:nth-child(1)),#vBatalha .colDir[data-aba="1"] #painelBat>div:not(:nth-child(2)),#vBatalha .colDir[data-aba="2"] #painelBat>div:not(:nth-child(3)){display:none}
+ #vBatalha .colDir #painelBat{grid-template-columns:1fr}
+ #vBatalha .colDir[data-aba="3"] #dossie.hide+#dicas.hide{display:block!important}
+ #vBatalha .colDir[data-aba="3"] #dicas.hide:empty::after{content:'Nada anotado sobre este adversário ainda.';color:var(--soft);font-size:13px}
+}
+.bt-tabs{display:none}.bt-tabs button{flex:1;border:0;background:none;color:inherit;font:700 12.5px/1 inherit;padding:8px 6px;border-radius:999px;cursor:pointer}.bt-tabs button[aria-selected=true]{background:#ffd60a;color:#121212}
+/* lobby sem rolagem (só o chat rola) */
+@media(min-width:1100px){
+ #vLobby .lb-col{overflow:hidden!important}
+ #vLobby .lb-col>.lb-bat{min-height:0!important}
+ #vLobby .lb-col>.lb-site{padding-top:4px!important;padding-bottom:4px!important;min-height:0!important}
+ body.tem-mp #vLobby .lb-col[data-col="2"]{padding-bottom:2px}
 }
 /* 6. celular: golpes grandes embaixo, cena em cima */
 @media(max-width:760px){
@@ -1650,6 +1666,16 @@ $('#bCopiar').onclick=()=>navigator.clipboard.writeText(TIMES[edit].texto).then(
 $('#bApagar').onclick=()=>{if(!confirm('Apagar "'+TIMES[edit].nome+'"?'))return;TIMES.splice(edit,1);salvarTimes();edit=-1;$('#editor').classList.add('hide');desenharTimes()};
 
 /* ---------- navegação ---------- */
+function caberLobby(){if(innerWidth<1100||$('#vLobby').classList.contains('hide'))return;
+ $$('#vLobby .lb-col').forEach(c=>{const its=[...c.querySelectorAll('#vivoL>a,.lb-news .nw')];its.forEach(x=>x.hidden=false);
+  const lim=()=>c.clientHeight;const fim=()=>Math.max(0,...[...c.children].map(k=>k.getBoundingClientRect().bottom))-c.getBoundingClientRect().top;const vv=[...c.querySelectorAll('#vivoL>a')],nw=[...c.querySelectorAll('.lb-news .nw')];for(const x of [...vv.slice(2).reverse(),...nw.slice(1).reverse()]){if(fim()<=lim()+1)break;x.hidden=true}})}
+setInterval(caberLobby,1500);addEventListener('resize',caberLobby);
+/* abas da coluna da batalha (PC) */
+(()=>{const ABAS=['Dano','Velocidade','Status','Adversário'];let aba=+localStorage.getItem('orbe-bt-aba')||0;
+ setInterval(()=>{const col=$('#vBatalha .colDir');if(!col||col.querySelector('.bt-tabs'))return;const t=document.createElement('div');t.className='bt-tabs';t.setAttribute('role','tablist');
+  t.innerHTML=ABAS.map((n,i)=>`<button type="button" role="tab" data-ab="${i}">${n}</button>`).join('');col.prepend(t);
+  const pinta=()=>{col.dataset.aba=aba;t.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.ab===aba))};
+  t.onclick=e=>{const b=e.target.closest('[data-ab]');if(b){aba=+b.dataset.ab;localStorage.setItem('orbe-bt-aba',aba);pinta()}};pinta()},500)})();
 function mostrar(v){if(!EU.logado&&v!=='times'&&v!=='adv'){v='login'}
  $('#vLogin').classList.toggle('hide',v!=='login');document.body.classList.toggle('so-login',v==='login');$('#vLobby').classList.toggle('hide',v!=='lobby');$('#vTimes').classList.toggle('hide',v!=='times');$('#vBatalha').classList.toggle('hide',v!=='batalha');$('#vAdv').classList.toggle('hide',v!=='adv');$('#vPerfil').classList.toggle('hide',v!=='perfil');
  $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));if(v==='times')desenharTimes();if(v==='lobby')desenharLobby();if(v==='batalha')desenharBatalha();if(v==='perfil')desenharPerfil();if(v==='adv'&&window.Dossie)Dossie.historico($('#dossie-auto'))}
