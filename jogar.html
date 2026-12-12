@@ -381,7 +381,11 @@ dialog.rep{width:min(920px,96vw);padding:0;border:0;background:transparent}dialo
 /* barra de cima: engrenagem no lugar do interruptor; na batalha a barra fica discreta */
 .cfg-g{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:inherit;flex:none}.cfg-g:hover{background:var(--chip)}
 .top nav.vidro .cfg-g{color:var(--vt,#f6f3e6)!important}
-body.vb .top{opacity:.45;transform:scale(.94);transform-origin:top center;transition:opacity .3s,transform .3s}
+/* na batalha a barra fica compacta (menor de verdade, sem apagar nem encolher com scale) */
+body.vb .top{top:6px;margin-top:6px}body.vb .top nav{gap:2px;padding:3px 5px}
+body.vb .top .tab{min-height:30px;padding:5px 9px;font-size:13px;gap:5px}body.vb .top .tab .ti{font-size:16px}
+body.vb .top .logo{font-size:14px;gap:6px}body.vb .top .logo i{width:22px;height:22px}
+body.vb .top .cfg-g{width:30px;height:30px;font-size:16px}body.vb .top .user{padding:3px 6px}body.vb .top .user img{width:18px;height:18px}
 body.vb .top:hover,body.vb .top:focus-within{opacity:1;transform:none}
 @media(min-width:761px){body.vb .top .tab:not(.on) .lb{display:none}body.vb .top .user{font-size:0;gap:0;padding:4px}}
 /* 9. PC: batalha em tela larga, coluna da direita fixa e com rolagem própria */
