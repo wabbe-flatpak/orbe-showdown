@@ -364,3 +364,8 @@ html:root:root body #mais-m:not(#_){background:linear-gradient(180deg,rgb(243 24
 html:root:root body #mais-m:not(#_) :is(a,button){color:var(--ink)!important}
 html:root:root[data-theme=dark] body #mais-m:not(#_){background:linear-gradient(180deg,rgb(40 47 36/.97),rgb(28 33 25/.98)) padding-box,var(--gun) border-box!important}
 @media (prefers-color-scheme:dark){html:root:root:not([data-theme=light]) body #mais-m:not(#_){background:linear-gradient(180deg,rgb(40 47 36/.97),rgb(28 33 25/.98)) padding-box,var(--gun) border-box!important}}
+/* rolagem (12/12/2026): fundo do body com background-attachment:fixed obrigava a repintar a página inteira a cada quadro ao rolar.
+   A grade agora rola junto (é uniforme, fica igual); o papel de parede vai para a camada fixa body::before, que não repinta */
+html[data-estilo=sinal] body:not(#_):not(#_){background-attachment:scroll!important}
+html:root:root.fundo-wall[data-estilo=sinal]:not(#_):not(#_) body{background:transparent!important}
+html:root:root.fundo-wall[data-estilo=sinal]:not(#_):not(#_) body::before{inset:0!important;opacity:1!important;background:linear-gradient(rgb(10 14 12/.38),rgb(10 14 12/.38)),var(--wall) center/cover no-repeat!important}
