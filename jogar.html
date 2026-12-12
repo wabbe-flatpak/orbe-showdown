@@ -56,7 +56,7 @@ textarea{min-height:260px;font:13px/1.45 ui-monospace,Consolas,monospace;resize:
 .pf-cats{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px}.pf-c{padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:transparent;border:1.5px solid var(--line);color:var(--soft)}.pf-c b{font-weight:500;opacity:.65;margin-left:3px}.pf-c.on{border-color:var(--ink);color:var(--ink);background:var(--chip)}.pf-c:disabled{opacity:.35}
 .pf-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;max-height:460px;overflow:auto;padding:2px}
 .pf-grade button{display:grid;justify-items:center;gap:2px;padding:6px 2px 4px;border-radius:14px;background:var(--chip);font-size:10.5px;color:var(--soft);border:2px solid transparent}
-.pf-grade button:hover{border-color:var(--line)}.pf-grade button.on{border-color:#ffd60a;color:var(--ink)}
+.pf-grade button[hidden]{display:none}.pf-grade button:hover{border-color:var(--line)}.pf-grade button.on{border-color:#ffd60a;color:var(--ink)}
 .pf-grade img{width:64px;height:64px;object-fit:contain;image-rendering:pixelated}.pf-grade span{max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pf-sec{font-size:10px;font-weight:800;color:#121212;background:#ffd60a;border-radius:999px;padding:1px 6px}
 #vLogin{max-width:400px;margin:clamp(20px,8vh,80px) auto 0;padding:26px 24px;display:grid;gap:14px;text-align:center}
@@ -431,6 +431,11 @@ body.vb .top:hover,body.vb .top:focus-within{opacity:1;transform:none}
 .bt-tabs{display:none}.bt-tabs button{flex:1;border:0;background:none;color:inherit;font:700 12.5px/1 inherit;padding:8px 6px;border-radius:999px;cursor:pointer}.bt-tabs button[aria-selected=true]{background:#ffd60a;color:#121212}
 /* lobby sem rolagem (só o chat rola) */
 @media(min-width:1100px){
+body{padding-bottom:0!important;display:flow-root}/* os 90px eram para a barra de abas do celular */
+ body.tem-mp:not(.vb) main.wrap{padding-bottom:16px!important}
+ .pf{max-width:none!important;grid-template-columns:minmax(340px,420px) minmax(0,1fr);align-items:start}
+ .pf>.pf-cab{grid-column:1/-1}.pf>.card:has(#pfGrade){grid-column:2;grid-row:2}.pf>#pfJogos{grid-column:2;grid-row:3}
+ .pf-grade{max-height:none!important;overflow:visible!important}/* o player de música flutua (dá para arrastar); não reserva espaço que faria a página rolar */
  #vLobby .lb-col{overflow:hidden!important}
  #vLobby .lb-col>.lb-bat{min-height:0!important}
  #vLobby .lb-col>.lb-site{padding-top:4px!important;padding-bottom:4px!important;min-height:0!important}
@@ -787,7 +792,7 @@ body.sel-aberto{overflow:hidden}
  .sel-h{padding-top:4px}.sel-op{min-height:58px}
 }
 </style>
-<link rel="stylesheet" href="tema.css?v=12">
+<link rel="stylesheet" href="tema.css?v=14">
 <script src="tema.js?v=11" defer></script>
 </head>
 <body>
@@ -948,7 +953,7 @@ let p=0;new MutationObserver(()=>{if(p)return;p=requestAnimationFrame(()=>{p=0;m
 <script src="https://play.pokemonshowdown.com/data/items.js"></script>
 <script src="https://play.pokemonshowdown.com/data/abilities.js"></script>
 <script src="https://play.pokemonshowdown.com/data/typechart.js"></script>
-<script src="dossie.js?v=5"></script>
+<script src="dossie.js?v=7"></script>
 <script src="avatares.js?v=1"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1147,12 +1152,22 @@ function pfGrade(){if(!window.AVATARES)return;const q=id($('#pfBusca').value||''
  $('#pfCats').innerHTML=PF_CATS.map(([k,t])=>`<button class="pf-c${k===pfCat?' on':''}" data-pfc="${k}"${k&&!n[k]?' disabled':''}>${t}<b>${k?n[k]||0:bq.length}</b></button>`).join('');
  const l=pfCat?bq.filter(a=>pfCatDe(a)===pfCat):bq;
  $('#pfNota').textContent=pfAba==='sec'?'Personagens que o Showdown aceita, mas não mostra no seletor normal. '+l.length+' encontrados.':l.length+' personagens.';
- $('#pfGrade').innerHTML=l.map(a=>`<button data-av="${a}" class="${a===cur?'on':''}" title="${a}${sec.has(a)?' (secreto)':''}"><img loading="lazy" src="https://play.pokemonshowdown.com/sprites/trainers/${a}.png" alt=""><span>${a}</span></button>`).join('')||'<p class="soft">Nenhum personagem com esse nome.</p>'}
+ $('#pfGrade').innerHTML=l.map(a=>`<button data-av="${a}" class="${a===cur?'on':''}" title="${a}${sec.has(a)?' (secreto)':''}"><img loading="lazy" src="https://play.pokemonshowdown.com/sprites/trainers/${a}.png" alt=""><span>${a}</span></button>`).join('')||'<p class="soft">Nenhum personagem com esse nome.</p>';setTimeout(pfPag)}
 $('#pfGrade').onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;const a=b.dataset.av;pfSalva({avatar:a});enviar('','/avatar '+a);EU.avatar=a;
  $('#eu').innerHTML=`<img src="${avUrl(a)}" alt="">`+esc(EU.nome);desenharPerfil();toast('Personagem trocado: '+a)};
 $$('[data-pfa]').forEach(b=>b.onclick=()=>{pfAba=b.dataset.pfa;desenharPerfil()});
-$('#pfBusca').oninput=()=>pfGrade();
-$('#pfCats').onclick=e=>{const b=e.target.closest('[data-pfc]');if(!b)return;pfCat=b.dataset.pfc;pfGrade()};
+$('#pfBusca').oninput=()=>{pfPg=0;pfGrade()};
+/* grade de personagens em páginas no PC: mostra só o que cabe na tela, sem rolar */
+let pfPg=0;function pfPag(){const g=$('#pfGrade');if(!g)return;let p=$('#pfPag');
+ if(!p){p=document.createElement('div');p.id='pfPag';p.className='hs-pag';p.innerHTML='<button class="btn sm" data-pp="-1" aria-label="Página anterior"><span class="ti ti-chevron-left"></span></button><span></span><button class="btn sm" data-pp="1" aria-label="Próxima página"><span class="ti ti-chevron-right"></span></button>';g.after(p);
+  p.onclick=e=>{const b=e.target.closest('[data-pp]');if(b){pfPg+=+b.dataset.pp;pfPag()}}}
+ const its=[...g.children];its.forEach(x=>x.hidden=false);if(innerWidth<1100||!its.length||!g.offsetParent){p.hidden=true;return}
+ const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length,rh=its[0].getBoundingClientRect().height+6,jg=$('#pfJogos'),livre=innerHeight-g.getBoundingClientRect().top-p.offsetHeight-40-(jg&&jg.offsetHeight?jg.offsetHeight+14:0);
+ const por=Math.max(cols,cols*Math.floor(livre/rh)),n=Math.ceil(its.length/por);pfPg=Math.min(Math.max(0,pfPg),n-1);
+ its.forEach((x,i)=>x.hidden=i<pfPg*por||i>=(pfPg+1)*por);p.hidden=n<2;p.querySelector('span').textContent=`${pfPg+1} de ${n}`;
+ p.querySelectorAll('[data-pp]').forEach(b=>b.disabled=+b.dataset.pp<0?pfPg===0:pfPg>=n-1)}
+addEventListener('resize',()=>pfPag());
+$('#pfCats').onclick=e=>{const b=e.target.closest('[data-pfc]');if(!b)return;pfCat=b.dataset.pfc;pfPg=0;pfGrade()};
 $('#pfStOk').onclick=()=>{const t=$('#pfSt').value.trim();pfSalva({status:t});enviar('',t?'/status '+t:'/clearstatus');desenharPerfil();toast(t?'Status salvo':'Status limpo')};
 $('#pfStX').onclick=()=>{$('#pfSt').value='';pfSalva({status:''});enviar('','/clearstatus');desenharPerfil();toast('Status limpo')};
 $$('[data-pf]').forEach(c=>c.onchange=()=>{const k=c.dataset.pf,v=c.checked;pfSalva({[k]:v});

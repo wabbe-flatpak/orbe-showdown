@@ -118,7 +118,7 @@
   }
 
 
-  /* aba Histórico: todas as partidas (replays + Arena), mais recentes primeiro; abre detalhes, revê, salva e copia o link */
+  /* aba Histórico: lista paginada (só o que cabe na tela) + detalhe da partida ao lado; nada rola */
   async function historico(el) {
     if (!el) return;
     el.innerHTML = '<p class="ds-carrega">Lendo os replays…</p>';
@@ -128,32 +128,44 @@
     const lista = [...todas.values()].sort((a, b) => b.t - a.t);
     if (!lista.length) { el.innerHTML = '<p class="ds-carrega">Nenhuma partida ainda.</p>'; return; }
     const v = lista.filter(b => b.res === 'V').length, d = lista.filter(b => b.res === 'D').length;
-    const linha = (b, i) => `<details class="hs-item" data-i="${i}" data-nome="${esc(id(b.op))}"><summary>
+    el.innerHTML = `<div class="ds-topo"><input class="ds-busca" placeholder="Buscar adversário…" aria-label="Buscar adversário"><span>${lista.length} partidas · ${v}V-${d}D</span></div>
+      <div class="hs-wrap"><div class="hs-esq"><div class="hs-lista"></div><div class="hs-pag"><button class="btn sm" data-pg="-1" aria-label="Página anterior"><span class="ti ti-chevron-left"></span></button><span></span><button class="btn sm" data-pg="1" aria-label="Próxima página"><span class="ti ti-chevron-right"></span></button></div></div><div class="hs-det"></div></div>`;
+    const L = el.querySelector('.hs-lista'), P = el.querySelector('.hs-pag'), D = el.querySelector('.hs-det'), W = el.querySelector('.hs-wrap');
+    let filtro = lista, pg = 0, porPg = 8, sel = -1;
+    const linha = b => `<button type="button" class="hs-item${lista.indexOf(b) === sel ? ' on' : ''}" data-i="${lista.indexOf(b)}">
       <span class="hs-res ${b.res === 'V' ? 'bom' : b.res === 'D' ? 'ruim' : ''}">${b.res === 'V' ? 'Vitória' : b.res === 'D' ? 'Derrota' : '?'}</span>
       <span class="hs-vs"><b>${esc(b.op)}</b><small>${data(b.t)} · ${esc(b.conta)}${b.origem === 'arena' ? ' · Arena' : ''}</small></span>
-      <span class="hs-mini">${(b.time.length ? b.time : b.leads).slice(0, 6).map(spr).join('')}</span></summary>
-      <div class="hs-corpo"></div></details>`;
-    el.innerHTML = `<div class="ds-topo"><input class="ds-busca" placeholder="Buscar adversário…" aria-label="Buscar adversário"><span>${lista.length} partidas · ${v}V-${d}D</span></div><div class="hs-lista">${lista.map(linha).join('')}</div>`;
-    el.querySelector('.ds-busca').addEventListener('input', e => { const q = id(e.target.value); el.querySelectorAll('.hs-item').forEach(c => c.hidden = q && !c.dataset.nome.includes(q)); });
+      <span class="hs-mini">${(b.time.length ? b.time : b.leads).slice(0, 6).map(spr).join('')}</span></button>`;
+    const desenha = () => { const n = Math.max(1, Math.ceil(filtro.length / porPg)); pg = Math.min(Math.max(0, pg), n - 1);
+      L.innerHTML = filtro.slice(pg * porPg, pg * porPg + porPg).map(linha).join('') || '<p class="ds-carrega">Ninguém com esse nome.</p>';
+      P.querySelector('span').textContent = `${pg + 1} de ${n}`; P.querySelectorAll('[data-pg]').forEach(b => b.disabled = (+b.dataset.pg < 0 ? pg === 0 : pg >= n - 1)); };
+    /* quantas linhas cabem: mede uma linha e o espaço até o fim da tela */
+    const mede = () => { L.innerHTML = linha(lista[0]); const h = L.firstElementChild.getBoundingClientRect().height + 8;
+      const livre = innerHeight - L.getBoundingClientRect().top - P.getBoundingClientRect().height - 28; porPg = Math.max(3, Math.floor(livre / h)); desenha(); };
     const pegaLog = async b => { if (b.sala && logs[b.sala]) return logs[b.sala].log;
       const r = await fetch(`https://replay.pokemonshowdown.com/${b.rid}.json`); if (!r.ok) throw 0; return (await r.json()).log; };
     const link = b => 'https://replay.pokemonshowdown.com/' + b.rid;
-    el.querySelectorAll('.hs-item').forEach(it => it.addEventListener('toggle', () => { const c = it.querySelector('.hs-corpo'); if (!it.open || c.innerHTML) return;
-      const b = lista[+it.dataset.i], o = ops[id(b.op)];
-      const fila = (t, arr) => arr.length ? `<div class="ds-k">${t}</div><div class="ds-time">${arr.map(e => `<span>${spr(e)}</span>`).join('')}</div>` : '';
-      c.innerHTML = `<div class="hs-acoes"><button class="btn sm" data-a="rever"><span class="ti ti-player-play"></span>Rever</button><a class="btn sm" data-a="abrir" href="${link(b)}" target="_blank" rel="noopener"><span class="ti ti-external-link"></span>Abrir no Showdown</a><button class="btn sm" data-a="copiar"><span class="ti ti-copy"></span>Copiar link</button><button class="btn sm" data-a="baixar"><span class="ti ti-download"></span>Salvar replay</button></div><p class="hs-msg soft"></p>
-        ${fila('Seu time', b.meu)}${fila('Time dele', b.time)}${fila('Ele abriu com', b.leads)}
-        ${o ? `<div class="ds-k">Tudo sobre ${esc(o.nome)}</div><div class="ds-arena">${cartao(o)}</div>` : ''}`;
-      const msg = t => c.querySelector('.hs-msg').textContent = t;
-      c.addEventListener('click', async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a || a === 'abrir') return;
-        if (a === 'copiar') { try { await navigator.clipboard.writeText(link(b)); msg('Link copiado.'); } catch { prompt('Copie o link do replay:', link(b)); } return; }
-        msg('Carregando o replay…'); let log; try { log = await pegaLog(b); } catch { msg('Este replay não está salvo no Showdown nem neste navegador.'); return; }
-        if (a === 'rever') { if (!window.verReplay) { msg('O replay abre na Arena.'); return; }
-          const lado = (log.match(new RegExp('\\|player\\|(p[12])\\|' + String(b.conta).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\|')) || [])[1];
-          verReplay(`${b.conta} vs ${b.op}`, log.split('\n'), lado || 'p1'); msg(''); }
-        else { const html = `<!DOCTYPE html>\n<meta charset="utf-8">\n<title>${esc(b.conta)} vs ${esc(b.op)}</title>\n<div class="wrapper replay-wrapper"><div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div></div>\n<script type="text/plain" class="battle-log-data">${log.replace(/\//g, '\\/')}</script>\n<script src="https://play.pokemonshowdown.com/js/replay-embed.js"></script>\n`;
-          const u = URL.createObjectURL(new Blob([html], {type: 'text/html'})), l = document.createElement('a'); l.href = u; l.download = `${b.rid}.html`; l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); msg('Replay salvo nos Downloads (abre em qualquer navegador).'); } });
-    }));
+    const abre = i => { sel = i; const b = lista[i], o = ops[id(b.op)]; W.classList.add('ver-det'); desenha();
+      const fila = (t, arr) => arr.length ? `<div class="hs-fila"><div class="ds-k">${t}</div><div class="ds-time">${arr.map(e => `<span>${spr(e)}</span>`).join('')}</div></div>` : '';
+      D.innerHTML = `<div class="hs-dcab"><button class="btn sm hs-volta" data-a="voltar" aria-label="Voltar para a lista"><span class="ti ti-arrow-left"></span></button><b>${esc(b.conta)} vs ${esc(b.op)}</b><span class="hs-res ${b.res === 'V' ? 'bom' : b.res === 'D' ? 'ruim' : ''}">${b.res === 'V' ? 'Vitória' : b.res === 'D' ? 'Derrota' : '?'}</span><small>${data(b.t)}</small></div>
+        <div class="hs-acoes"><button class="btn sm" data-a="rever"><span class="ti ti-player-play"></span>Rever</button><a class="btn sm" href="${link(b)}" target="_blank" rel="noopener"><span class="ti ti-external-link"></span>Abrir no Showdown</a><button class="btn sm" data-a="copiar"><span class="ti ti-copy"></span>Copiar link</button><button class="btn sm" data-a="baixar"><span class="ti ti-download"></span>Salvar replay</button></div><p class="hs-msg soft"></p>
+        <div class="hs-filas">${fila('Seu time', b.meu)}${fila('Time dele', b.time)}${fila('Ele abriu com', b.leads)}</div>
+        ${o ? `<div class="hs-dos"><div class="ds-k">Tudo sobre ${esc(o.nome)}</div><div class="ds-arena">${cartao(o)}</div></div>` : ''}`; };
+    D.addEventListener('click', async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const b = lista[sel];
+      if (a === 'voltar') { W.classList.remove('ver-det'); return; }
+      const msg = t => D.querySelector('.hs-msg').textContent = t;
+      if (a === 'copiar') { try { await navigator.clipboard.writeText(link(b)); msg('Link copiado.'); } catch { prompt('Copie o link do replay:', link(b)); } return; }
+      msg('Carregando o replay…'); let log; try { log = await pegaLog(b); } catch { msg('Este replay não está salvo no Showdown nem neste navegador.'); return; }
+      if (a === 'rever') { if (!window.verReplay) { msg('O replay abre na Arena.'); return; }
+        const lado = (log.match(new RegExp('\\|player\\|(p[12])\\|' + String(b.conta).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\|')) || [])[1];
+        verReplay(`${b.conta} vs ${b.op}`, log.split('\n'), lado || 'p1'); msg(''); }
+      else { const html = `<!DOCTYPE html>\n<meta charset="utf-8">\n<title>${esc(b.conta)} vs ${esc(b.op)}</title>\n<div class="wrapper replay-wrapper"><div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div></div>\n<script type="text/plain" class="battle-log-data">${log.replace(/\//g, '\\/')}</script>\n<script src="https://play.pokemonshowdown.com/js/replay-embed.js"></script>\n`;
+        const u = URL.createObjectURL(new Blob([html], {type: 'text/html'})), l = document.createElement('a'); l.href = u; l.download = `${b.rid}.html`; l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); msg('Replay salvo nos Downloads (abre em qualquer navegador).'); } });
+    L.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) abre(+b.dataset.i); });
+    P.addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b) { pg += +b.dataset.pg; desenha(); } });
+    el.querySelector('.ds-busca').addEventListener('input', e => { const q = id(e.target.value); filtro = q ? lista.filter(b => id(b.op).includes(q)) : lista; pg = 0; desenha(); });
+    mede(); if (innerWidth >= 1100) abre(0);
+    if (!el.dataset.hsr) { el.dataset.hsr = 1; addEventListener('resize', () => { if (el.isConnected && el.offsetParent) mede(); }); }
   }
 
   /* Arena: o que se sabe do adversário desta batalha */

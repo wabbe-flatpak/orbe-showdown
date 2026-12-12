@@ -386,14 +386,23 @@ backdrop-filter:blur(2px) saturate(1.4);-webkit-backdrop-filter:blur(2px) satura
 .ds-mon{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:center;padding:4px 8px 4px 4px;border-radius:14px;background:var(--chip)}
 .ds-mon b{display:block;font-size:13px}.ds-mon span{display:block;font-size:12px;color:var(--ink);opacity:.85}.ds-mon small{display:block;font-size:12px;color:var(--soft);line-height:1.35}
 .ds-arena .ds-card{background:transparent;border:0;padding:0}
-/* Histórico */
-.hs-lista{display:grid;gap:8px}.hs-item{border-radius:20px;background:var(--surf);border:1px solid var(--line)}.hs-item[hidden]{display:none}
-.hs-item summary{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;list-style:none}.hs-item summary::-webkit-details-marker{display:none}
+/* Histórico: lista paginada + detalhe ao lado (nada rola) */
+.hs-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}
+.hs-lista{display:grid;gap:8px}
+.hs-item{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px;border-radius:18px;background:var(--surf);border:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.hs-item.on{border-color:#ffd60a;box-shadow:0 0 0 1px #ffd60a inset}
 .hs-res{flex:none;width:72px;text-align:center;font-weight:800;font-size:12px;padding:4px 0;border-radius:999px;background:var(--chip);color:var(--soft)}.hs-res.bom{background:var(--okbg);color:var(--ok)}.hs-res.ruim{background:var(--badbg);color:var(--bad)}
 .hs-vs{flex:1;min-width:0;display:grid}.hs-vs b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hs-vs small{color:var(--soft);font-size:12px}
-.hs-mini{display:flex;flex:none}.hs-mini img{width:34px;height:34px;object-fit:contain;image-rendering:pixelated}
-.hs-corpo{padding:0 14px 14px;display:grid;gap:6px}.hs-corpo img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
-.hs-acoes{display:flex;flex-wrap:wrap;gap:6px}.hs-acoes a.btn{text-decoration:none}.hs-msg{margin:0;font-size:12px;min-height:0}.hs-msg:empty{display:none}
+.hs-mini{display:flex;flex:none}.hs-mini img{width:30px;height:30px;object-fit:contain;image-rendering:pixelated}
+.hs-pag{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:var(--soft);font-size:13px}
+.hs-det{border-radius:24px;padding:14px 16px;background:var(--surf);border:1px solid var(--line);display:grid;gap:6px;align-content:start}.hs-det:empty{display:none}
+.hs-dcab{display:flex;align-items:center;gap:10px}.hs-dcab b{font:800 17px/1.1 var(--tipo);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hs-dcab small{margin-left:auto;color:var(--soft)}.hs-volta{display:none}
+.hs-det img{width:36px;height:36px;object-fit:contain;image-rendering:pixelated}
+.hs-filas{display:flex;flex-wrap:wrap;gap:4px 18px}
+.hs-acoes{display:flex;flex-wrap:wrap;gap:6px}.hs-acoes a.btn{text-decoration:none}.hs-msg{margin:0;font-size:12px}.hs-msg:empty{display:none}
+.hs-det .ds-det{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+@media(min-width:1100px){.hs-det{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:16px}.hs-dcab,.hs-acoes,.hs-msg{grid-column:1/-1}.hs-filas{grid-column:1;display:grid;align-content:start;gap:4px}.hs-dos{grid-column:2}}.hs-det .ds-card{gap:3px}
+@media(max-width:1099px){.hs-wrap{grid-template-columns:1fr}.hs-wrap.ver-det .hs-esq,.hs-wrap:not(.ver-det) .hs-det{display:none}.hs-volta{display:inline-flex}}
 @media(max-width:600px){.hs-mini{display:none}}
 /* ===== pokébola da barra: aberta no topo (o conteúdo sai dela), fechada ao rolar ===== */
 .orb-logo{overflow:visible}
