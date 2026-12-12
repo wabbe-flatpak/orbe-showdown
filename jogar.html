@@ -1255,7 +1255,7 @@ function htmlSeguro(h){const d=new DOMParser().parseFromString('<div>'+h+'</div>
   for(const a of [...el.attributes]){const v=a.name==='href'||a.name==='src'?url(a.value):a.value;
    if(a.name==='class'){el.className=a.value.split(/\s+/).filter(c=>/^[\w-]+$/.test(c)).map(c=>'sd-'+c).join(' ');continue}
    if(['title','alt','colspan','rowspan'].includes(a.name)||(a.name==='href'||a.name==='src')&&/^https:\/\//i.test(v))el.setAttribute(a.name,v);else el.removeAttribute(a.name)}
-  if(t==='A'){el.target='_blank';el.rel='noopener'}if(t==='IMG'){if(!el.src){el.remove();continue}el.loading='lazy'}}
+  if(t==='A'){el.target='_blank';el.rel='noopener'}if(t==='IMG'){if(!el.src){el.remove();continue}el.loading='lazy'}if(t==='DETAILS')el.open=true}
  return r.innerHTML}
 function chatTxt(m,eu,velha){if(m.html!=null)return '';const o=lk(esc(m.txt));if(!TR.on||eu||velha&&!TR.cache.has(idiomaSite()+'|'+m.txt)||m.txt.startsWith('/')||!/\p{L}{2}/u.test(m.txt))return o;
  const v=TR.cache.get(idiomaSite()+'|'+m.txt);
