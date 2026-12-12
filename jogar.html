@@ -1723,7 +1723,8 @@ function desenharControles(b){const C=$('#ctr'),r=b.req;
  const usados=b.escolha.filter(x=>x.startsWith('switch')).map(x=>+x.split(' ')[1]);
  const trocas=side.map((m,j)=>({m,j:j+1})).filter(({m,j})=>!m.active&&!/ fnt$/.test(m.condition)&&!usados.includes(j));
  const mon=side[i];
- if(r.forceSwitch&&!r.forceSwitch[i]||(!r.forceSwitch&&/ fnt$/.test(mon.condition))||(r.active&&r.active[i]&&r.active[i].commanding))return proximo(b,'pass')
+ if(r.forceSwitch&&!r.forceSwitch[i])return proximo(b,'pass')
+ if(!r.forceSwitch&&(/ fnt$/.test(mon.condition)||mon.commanding||r.active&&r.active[i]&&r.active[i].commanding))return proximo(b,'')/* o Showdown passa sozinho esse lado (caído ou dentro do Dondozo) */
  const nomeMon=mon.details.split(',')[0];
  if(r.forceSwitch){if(!trocas.length)return proximo(b,'pass')
   C.innerHTML=`<b>Quem entra no lugar de ${esc(nomeMon)}?</b><div class="sw">${trocas.map(({m,j})=>`<button class="swb" data-sw="${j}">${mini(m.details.split(',')[0])}${esc(m.details.split(',')[0])} <small class="soft">${m.condition}</small></button>`).join('')}</div>${voltar(b)}`;
@@ -1741,12 +1742,12 @@ const descEscolha=c=>c.replace(/^move (\d)/,'golpe $1').replace(/^switch (\d)/,'
 function desfaz(e,b){if(e.target.closest('[data-undo]')){b.escolha.pop();desenharControles(b)}}
 function pedirAlvo(b,i,mv,tg,tera,nomeMon){const C=$('#ctr'),eu=b.eu,op=b.eu==='p1'?'p2':'p1',ops=[];
  if(tg!=='adjacentAlly'&&tg!=='adjacentAllyOrSelf')['a','b'].forEach((s,k)=>{const x=b.ativos[op+s];if(x&&x.hp?.st!=='fnt')ops.push([k+1,x.esp,'oponente'])});
- if(tg!=='adjacentFoe'){const ali=i===0?'b':'a',x=b.ativos[eu+ali];if(x&&x.hp?.st!=='fnt')ops.push([-(i===0?2:1),x.esp,'aliado'])}
+ if(tg!=='adjacentFoe'){const ali=i===0?'b':'a',x=b.ativos[eu+ali],cmd=b.req?.side?.pokemon?.[i===0?1:0]?.commanding||b.req?.active?.[i===0?1:0]?.commanding;if(x&&x.hp?.st!=='fnt'&&!cmd)ops.push([-(i===0?2:1),x.esp,'aliado'])}
  if(tg==='adjacentAllyOrSelf')ops.push([-(i+1),nomeMon,'ele mesmo']);
- if(ops.length<=1&&tg!=='adjacentAlly')return proximo(b,'move '+mv+(ops[0]?' '+ops[0][0]:'')+tera);
+ if(ops.length<=1&&tg!=='adjacentAlly')return proximo(b,'move '+mv+' '+(ops[0]?ops[0][0]:1)+tera);
  C.innerHTML=`<b>Em quem?</b><div class="sw">${ops.map(([v,n,t])=>`<button class="swb" data-al="${v}">${mini(n)}${esc(n)} <small class="soft">${t}</small></button>`).join('')}</div><button class="btn" data-x>Cancelar</button>`;
  C.onclick=e=>{const a=e.target.closest('[data-al]');if(a)proximo(b,'move '+mv+' '+a.dataset.al+tera);if(e.target.closest('[data-x]'))desenharControles(b)}}
-function proximo(b,c){b.escolha.push(c);const r=b.req,n=r.forceSwitch?r.forceSwitch.length:r.active.length;if(b.escolha.length>=n)escolher(b,b.escolha.join(', '));desenharControles(b)}
+function proximo(b,c){b.escolha.push(c);const r=b.req,n=r.forceSwitch?r.forceSwitch.length:r.active.length;if(b.escolha.length>=n)escolher(b,b.escolha.filter(Boolean).join(', '));desenharControles(b)}
 function escolher(b,c){enviar(b.sala,'/choose '+c+'|'+b.req.rqid);b.escolha=Array(99).fill('x');desenharControles(b)}
 /* fim da partida: procurar outra no mesmo formato ou desafiar o mesmo adversário, sem sair da tela */
 function fmtDaSala(s){return (String(s).match(/^battle-([a-z0-9]+)-/)||[])[1]||fmtAtual}
