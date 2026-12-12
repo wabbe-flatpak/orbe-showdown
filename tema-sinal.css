@@ -350,3 +350,17 @@ html:root:root body :is(.mp-lcd,.pv2-lcd,.bn-card .nums>*):not(#_):not(#_)::afte
 /* o equalizador do player e o da prévia acendem como fósforo */
 html:root:root body :is(.mp-eq,.pv2-eq):not(#_){filter:drop-shadow(0 0 4px rgb(var(--lcd-rgb)/.7))}
 html:root:root body .ps-est[aria-checked=true]:not(#_){border-color:var(--lcd-borda);box-shadow:0 0 0 1px var(--lcd-borda),0 0 10px rgb(var(--lcd-rgb)/.35)}
+
+/* ===== desempenho (12/12/2026): o Orbe Sinal travava como o Clássico =====
+   1) sem a refração do vidro líquido (só desfoque): o filtro de deslocamento repintava a cada quadro;
+   2) telas CRT paradas: animar dentro do filtro curvo (#crt) obrigava a refazer o filtro a cada quadro;
+   3) ponteiro do mostrador parado (ficava mexendo atrás dos cartões de vidro). */
+html[data-estilo=sinal] *{--liq-url:blur(0px)!important}
+html:root:root body :is(.mp-lcd,.pv2-lcd,.bn-card .nums>*):not(#_):not(#_),html:root:root body :is(.mp-lcd,.pv2-lcd,.bn-card .nums>*):not(#_):not(#_)::after{animation:none!important}
+html:root:root body .bn-stats::after{animation:none!important;rotate:110deg}
+/* restos do Clássico: indicador amarelo da barra e menu "Mais" de vidro */
+html:root:root body .top nav .ind:not(#_){display:none!important}
+html:root:root body #mais-m:not(#_){background:linear-gradient(180deg,rgb(243 241 227/.96),rgb(222 219 196/.97)) padding-box,var(--metal) border-box!important;border:3px solid transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 12px 28px rgb(0 0 0/.35)!important}
+html:root:root body #mais-m:not(#_) :is(a,button){color:var(--ink)!important}
+html:root:root[data-theme=dark] body #mais-m:not(#_){background:linear-gradient(180deg,rgb(40 47 36/.97),rgb(28 33 25/.98)) padding-box,var(--gun) border-box!important}
+@media (prefers-color-scheme:dark){html:root:root:not([data-theme=light]) body #mais-m:not(#_){background:linear-gradient(180deg,rgb(40 47 36/.97),rgb(28 33 25/.98)) padding-box,var(--gun) border-box!important}}

@@ -566,6 +566,7 @@ function go(keep){
  let ult=0;
  function quadro(t){
   if(!calmo)requestAnimationFrame(quadro);
+  if(!W||document.documentElement.dataset.estilo==="sinal")return; /* fundo escondido (Orbe Sinal): não desenha */
   if(document.documentElement.classList.contains("lite")&&ult)return;
   if(t-ult<33&&!calmo)return;ult=t;const s=t/1000;
   const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
