@@ -5,7 +5,7 @@
 (() => {
   const campo = document.getElementById('campo'); if (!campo) return;
   const fr = document.createElement('iframe');
-  fr.className = 'sd-cena'; fr.src = 'sd-cena.html?v=11'; fr.title = 'Batalha'; fr.setAttribute('scrolling', 'no');
+  fr.className = 'sd-cena'; fr.src = 'sd-cena.html?v=13'; fr.title = 'Batalha'; fr.setAttribute('scrolling', 'no');
   campo.append(fr); campo.classList.add('sd'); window.SDCena = true;
   const LINHAS = {}; let pronto = false, mostrada = '', ladoAtual = '', logAntes = '', montagens = 0;
   const sd = () => pronto && fr.contentWindow && fr.contentWindow.SD;
@@ -19,6 +19,13 @@
   addEventListener('orbe-sd-audio', () => { const s = sd(); try { a = Object.assign(a, JSON.parse(localStorage.getItem('orbe-sd-audio') || '{}')); } catch (e) {} if (s) s.audio({mus: a.mus, sfx: a.sfx, vol: a.vol}); });
   bar.addEventListener('click', e => { const b = e.target.closest('button[data-aud]'), s = sd(); if (!b || !s) return; const k = b.dataset.aud, v = b.getAttribute('aria-pressed') !== 'true'; s.audio({[k]: v}); b.setAttribute('aria-pressed', String(v)); b.innerHTML = ico(k, v); });
   bar.addEventListener('input', e => { const s = sd(); if (s && e.target.dataset.aud === 'vol') s.audio({vol: +e.target.value}); });
+
+  /* pular animação: os botões aparecem só enquanto a cena ainda está animando */
+  const pula = document.createElement('div'); pula.className = 'sd-pula'; pula.hidden = true;
+  pula.innerHTML = '<button data-p="1" title="Pular a animação deste turno"><i class="ti ti-player-skip-forward"></i>Pular turno</button><button data-p="2" title="Pular todas as animações até agora"><i class="ti ti-player-track-next"></i>Pular tudo</button>';
+  campo.append(pula);
+  pula.addEventListener('click', e => { const b = e.target.closest('button[data-p]'), s = sd(); if (!b || !s || !s.pular) return; if (b.dataset.p === '1') s.pular(); else s.pularTudo(); });
+  setInterval(() => { const s = sd(); let v = false; try { v = !!(s && s.animando && s.animando()); } catch (e) {} if (pula.hidden === v) pula.hidden = !v; }, 250);
 
   /* Registro: log do Showdown no lugar do log simples */
   const logV = document.getElementById('log'), logN = document.createElement('div');

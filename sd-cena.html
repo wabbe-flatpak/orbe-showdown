@@ -43,6 +43,14 @@ html[data-t=dark]{--vid:rgb(14 14 18/.74);--vtx:#f6f3e6;--vbd:rgb(255 255 255/.1
 .messagebar strong{color:var(--vtx);font-weight:800}.messagebar small{opacity:.75}
 .leftbar,.rightbar{background:var(--lat);border-color:var(--vbd);color:var(--vtx)}
 .trainer strong{font:800 8pt Manrope,sans-serif;color:var(--vtx)}
+/* cartões laterais: vidro discreto, nome em etiqueta, sombra no chão do treinador (sem brilho chamativo) */
+.leftbar,.rightbar{backdrop-filter:blur(6px) saturate(1.2);-webkit-backdrop-filter:blur(6px) saturate(1.2);box-shadow:inset 0 1px 0 rgb(255 255 255/.12)}
+.leftbar{border-right:1px solid var(--vbd)}.rightbar{border-left:1px solid var(--vbd)}
+.trainer strong{display:block;max-width:96px;margin:0 auto 2px;padding:2px 5px;border-radius:7px;background:var(--vid);border:1px solid var(--vbd);overflow-wrap:anywhere;line-height:1.25;letter-spacing:.01em}
+.trainer .trainersprite{filter:drop-shadow(0 3px 2px rgb(0 0 0/.28))}
+.teamicons{opacity:.95}
+.ok>div:first-child:not(:empty){display:inline-block;padding:1px 7px;border-radius:7px;background:var(--vid);border:1px solid var(--vbd)}
+.ok .vs{margin-top:3px;font-size:7pt;font-weight:600;opacity:.7}
 .statbar strong{font-family:Manrope,sans-serif;font-weight:800;color:#121212;text-shadow:#fff 1px 1px 0,#fff 1px -1px 0,#fff -1px 1px 0,#fff -1px -1px 0}
 html[data-t=dark] .statbar strong{color:#f6f3e6;text-shadow:#000 1px 1px 0,#000 1px -1px 0,#000 -1px 1px 0,#000 -1px -1px 0}
 .statbar .hpbar{border:1px solid rgb(0 0 0/.55);background:rgb(20 20 24/.75);border-radius:999px;padding:1px}
@@ -117,6 +125,9 @@ window.SD = {
     audAplica(audLe()); battle.play();
   },
   play() { battle && battle.play(); }, pause() { battle && battle.pause(); }, reset() { battle && battle.reset(); },
+  /* pular animação: até o próximo turno, ou direto ao estado atual (como "Skip turn" / "Skip to end" do Showdown) */
+  pular() { if (battle) try { battle.seekTurn(battle.turn + 1); } catch (e) {} }, pularTudo() { if (battle) try { battle.seekTurn(Infinity); } catch (e) {} },
+  animando() { return !!battle && !battle.atQueueEnd && !battle.paused; },
   passo(n) { battle && battle.seekBy(n); }, turno(n) { battle && battle.seekTurn(n); },
   velocidade(v) { if (!battle) return; const f = {turbo: 40, rapida: 50, normal: 300, lenta: 500}, d = {turbo: 1, rapida: 1, normal: 1, lenta: 1000};
     battle.messageShownTime = d[v]; battle.messageFadeTime = f[v]; battle.scene.updateAcceleration(); },

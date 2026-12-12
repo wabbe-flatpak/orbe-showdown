@@ -354,7 +354,11 @@ dialog::backdrop{background:rgb(0 0 0/.35)}
 .bt-mini-t{display:grid;gap:2px;min-width:0}.bt-mini-t b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bt-mini-t small{font-size:11.5px;color:var(--soft)}
 /* campo = cena do Pokémon Showdown (arena-sd.js) */
 #campo.sd{height:auto!important;min-height:0!important;padding:0!important;background:#000!important;overflow:hidden}
-#campo.sd>*:not(.sd-cena):not(.sd-aud){display:none!important}#campo.sd .sd-aud{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:6px 12px;background:#0b0b0d;color:#f6f3e6}#campo.sd .sd-aud-t{margin-right:auto;font-size:12px;opacity:.6;font-weight:700}#campo.sd .sd-aud input{width:120px;accent-color:#ffd60a}#campo.sd .sd-aud .sdr-b{display:grid;place-items:center;border-radius:50%;border:1px solid rgb(255 255 255/.2);cursor:pointer}#campo.sd .sd-aud .sdr-b[aria-pressed=false]{opacity:.55}
+#campo.sd>*:not(.sd-cena):not(.sd-aud):not(.sd-pula){display:none!important}#campo.sd{position:relative}
+.sd-pula{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;z-index:2}.sd-pula[hidden]{display:none!important}
+.sd-pula button{display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font-weight:700;font-size:12px;line-height:1;color:#fff;cursor:pointer;background:rgba(20,20,24,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.sd-pula button:hover{background:rgba(40,40,48,.75)}.sd-pula .ti{font-size:14px}
+#campo.sd .sd-aud{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:6px 12px;background:#0b0b0d;color:#f6f3e6}#campo.sd .sd-aud-t{margin-right:auto;font-size:12px;opacity:.6;font-weight:700}#campo.sd .sd-aud input{width:120px;accent-color:#ffd60a}#campo.sd .sd-aud .sdr-b{display:grid;place-items:center;border-radius:50%;border:1px solid rgb(255 255 255/.2);cursor:pointer}#campo.sd .sd-aud .sdr-b[aria-pressed=false]{opacity:.55}
 .sd-log{font-size:13px;line-height:1.45}.sd-log h2{font-size:13.5px;margin:10px 0 3px;padding-top:6px;border-top:1px solid rgb(127 127 127/.25);color:light-dark(#121212,#ffd60a)}.sd-log h2:first-child{border-top:0;margin-top:0}.sd-log .battle-history{margin:2px 0}.sd-log small{opacity:.7}.sd-log .spacer{height:4px}.sd-log .chat{margin:3px 0}.sd-log .chat strong{color:light-dark(#3f7d00,#b9f53c)}.sd-log em,.sd-log abbr{font-style:normal;text-decoration:none}#campo.sd .sd-aud .sdr-b{width:34px;height:34px;font-size:17px;color:#f6f3e6;border-color:rgb(255 255 255/.2);background:rgb(255 255 255/.06)}#campo.sd{position:relative;display:flex!important;flex-direction:column}#campo.sd::before,#campo.sd::after{display:none!important}
 .sd-cena{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 /* a cena encolhe para caber com os golpes na tela, sem precisar rolar */
@@ -1719,7 +1723,7 @@ porHash();addEventListener('hashchange',porHash);
 </script>
 <script>window.SDCena = !!document.getElementById("campo")</script>
 <script src="arena-fx.js?v=4"></script>
-<script src="arena-sd.js?v=13"></script>
+<script src="arena-sd.js?v=15"></script>
 <script src="arena-lado.js?v=1"></script>
 <script src="arena-plus.js?v=7"></script>
 <script>
