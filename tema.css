@@ -570,3 +570,5 @@ dialog.dx:has(.sdr){max-width:min(1320px,97vw)}
 
 .cfg-lang{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 10px}.cfg-lang button{padding:8px 4px;border-radius:12px;font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--line);color:var(--soft);background:transparent;cursor:pointer}.cfg-lang button[aria-checked=true]{border-color:var(--ink);color:var(--ink);background:var(--chip)}
 .cfg-vol{cursor:default}.cfg-vol>span{flex:none}.cfg-vol input{flex:1;accent-color:#ffd60a;min-height:0}
+
+.bn-gratis{margin:12px 0 0!important;font-size:13px!important;opacity:.8;display:flex;align-items:center;gap:6px}
