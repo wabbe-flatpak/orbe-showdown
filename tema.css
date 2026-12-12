@@ -737,3 +737,46 @@ html:root:root{--amar:#c22f63;--amar-rgb:214 59 112;--sel-bg:#263412;--sel-ink:#
 html:root:root body :is(#chMsgs,.lb-msgs,.sd-log,#vBatalha) b[style*="hsl("]{filter:brightness(.55) saturate(1.7)}
 html:root:root body #chMsgs .ch-html{color:var(--ink)!important;background:rgb(255 255 255/.5)!important;border-color:var(--line)!important;box-shadow:inset 0 1px 0 #fff!important}
 html:root:root body .bt-tabs button:not([aria-selected=true]){color:#ece9d6!important;background:rgb(255 255 255/.08)!important;border:1px solid rgb(236 233 214/.25)!important}
+/* ===== Orbe Sinal + referências novas (Winamp Metrix, players verdes, NOPLANS) ===== */
+/* player: carcaça de plástico translúcido (vidro que distorce) com tela LCD e botões redondos de metal */
+html:root:root body #musica{color:var(--ink)!important;--soft:#5d6450}
+html:root:root body #musica::after{display:none!important}
+html:root:root body #musica .mp-capa{border:3px solid transparent;background:var(--metal) border-box!important;box-shadow:0 0 0 1px var(--metal-borda),0 8px 16px -8px rgb(0 0 0/.6)!important}
+html:root:root body #musica .mp-capa .ti{color:#3f4a33!important}
+html:root:root body .mp-lcd{position:relative;display:grid;gap:2px;padding:7px 10px 8px;border-radius:8px;background:var(--lcd-bg);border:1px solid var(--lcd-borda);
+ box-shadow:inset 0 2px 8px rgb(0 0 0/.75),0 1px 0 rgb(255 255 255/.6);background-image:repeating-linear-gradient(0deg,rgb(0 0 0/.22) 0 1px,transparent 1px 3px);overflow:hidden}
+html:root:root body .mp-lcd :is(.mp-n,.mp-a,.mp-tempo){color:var(--lcd)!important;text-shadow:0 0 8px rgb(191 230 78/.5)}
+html:root:root body .mp-lcd .mp-n{font:400 22px/1 VT323,ui-monospace,monospace!important;letter-spacing:.02em;padding-right:44px}
+html:root:root body .mp-lcd .mp-a{font:400 15px/1 VT323,ui-monospace,monospace!important;color:rgb(191 230 78/.7)!important;margin:0;padding-right:44px}
+html:root:root body .mp-lcd .mp-tempo{font:400 18px/1 VT323,ui-monospace,monospace!important;margin-top:3px}
+html:root:root body .mp-lcd .mp-bar{height:5px;border-radius:0;background:rgb(191 230 78/.18)}
+html:root:root body .mp-lcd .mp-bar i{background:var(--lcd);border-radius:0;box-shadow:0 0 6px var(--lcd)}
+html:root:root body .mp-lcd .mp-bar b{width:8px;height:12px;margin:-6px 0 0 -4px;border-radius:1px;background:#e9ffb0}
+/* equalizador falso no canto da tela; só mexe quando está tocando */
+html:root:root body .mp-eq{position:absolute;right:9px;top:8px;width:34px;height:22px;display:block;
+ background:repeating-linear-gradient(90deg,var(--lcd) 0 4px,transparent 4px 6px);opacity:.85;
+ -webkit-mask:linear-gradient(0deg,#000 var(--h1,40%),transparent 0);mask:linear-gradient(0deg,#000 var(--h1,40%),transparent 0);
+ filter:drop-shadow(0 0 3px rgb(191 230 78/.6))}
+html:root:root body #musica:has(.mp-play .ti-player-pause-filled) .mp-eq{animation:y-eq .9s steps(4) infinite alternate}
+@keyframes y-eq{0%{--h1:30%}50%{--h1:85%}100%{--h1:55%}}
+@property --h1{syntax:"<percentage>";inherits:false;initial-value:40%}
+html:root:root body #musica .mp-ctl{gap:6px;justify-content:center;margin-top:6px}
+html:root:root body #musica button:not(.mp-min){background:var(--metal)!important;color:#2f3926!important;border:1px solid var(--metal-borda)!important;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgb(0 0 0/.14),0 2px 0 rgb(40 48 30/.45)!important;transition:transform .35s var(--mola)!important}
+html:root:root body #musica button:not(.mp-min):active{transform:scale(.88)!important;box-shadow:inset 0 2px 4px rgb(0 0 0/.35)!important}
+html:root:root body #musica :is(.mp-play,.mp-mini){background:var(--rosa)!important;color:#fff!important;border-color:#8f2049!important}
+html:root:root body #musica .mp-lado.on{color:#c22f63!important}
+html:root:root body #musica .mp-min{color:#2f3926!important}
+html:root:root body #musica .mp-vol{color:#3f4a33}html:root:root body #musica .mp-vol input{accent-color:#e4467c}
+html:root:root body #musica.min .mp-lcd{padding:5px 8px}html:root:root body #musica.min .mp-eq{display:none}
+@media (prefers-reduced-motion:reduce){html:root:root body .mp-eq{animation:none!important}}
+/* títulos dos painéis como plaquinhas de metal (barras cromadas do NOPLANS e dos skins) */
+html:root:root body .card>h2:not(:has(button,a,.btn,select,input)){width:fit-content;max-width:100%;padding:3px 12px 3px 9px;border-radius:7px;background:var(--metal);border:1px solid var(--metal-borda);
+ box-shadow:inset 0 1px 0 #fff,0 1px 0 rgb(40 48 30/.35);font-size:15px!important;line-height:1.25}
+html:root:root body #musica button.mp-play{background:var(--rosa)!important;color:#fff!important;border-color:#8f2049!important}
+/* números em LCD: rating das partidas ao vivo e turno da batalha */
+html:root:root body #vivoL a>small{font:400 17px/1 VT323,ui-monospace,monospace!important;color:var(--lcd)!important;background:var(--lcd-bg);padding:2px 6px 1px;border-radius:4px;box-shadow:inset 0 1px 3px rgb(0 0 0/.7);text-shadow:0 0 6px rgb(191 230 78/.5)}
+html:root:root body #vivoL a{background:var(--metal)!important;border:1px solid var(--metal-borda)!important;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);border-radius:0!important;transition:transform .35s var(--mola)}
+html:root:root body #vivoL a:hover{transform:translateX(3px)}
+html:root:root body #campo .info :is(#bTurno,#bTimer:not(:empty)){font:400 24px/1 VT323,ui-monospace,monospace!important;color:var(--lcd)!important;background:var(--lcd-bg)!important;padding:4px 10px 2px;border-radius:6px;border:1px solid var(--lcd-borda);
+ box-shadow:inset 0 2px 6px rgb(0 0 0/.7),0 2px 0 rgb(0 0 0/.35);text-shadow:0 0 8px rgb(191 230 78/.55);letter-spacing:.03em}

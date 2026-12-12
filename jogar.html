@@ -812,7 +812,7 @@ body.sel-aberto{overflow:hidden}
  .sel-h{padding-top:4px}.sel-op{min-height:58px}
 }
 </style>
-<link rel="stylesheet" href="tema.css?v=32">
+<link rel="stylesheet" href="tema.css?v=35">
 <script src="tema.js?v=11" defer></script>
 </head>
 <body>
@@ -1468,8 +1468,8 @@ $('#vivoAtt').onclick=vivoPede;setInterval(()=>{if(!$('#vLobby').classList.conta
 (()=>{const API='http://localhost:8791',fone=matchMedia('(pointer:coarse)').matches;
  const el=document.createElement('div');el.className='mp vidro'+(localStorage.getItem('orbe-mp-min')==='1'?' min':'');el.id='musica';el.dataset.liq='30';el.dataset.liqForte='';el.setAttribute('role','region');el.setAttribute('aria-label','Música tocando no PC');el.hidden=true;
  el.innerHTML=`<div class="mp-capa" id="mpCapa"><span class="ti ti-music"></span></div>
- <div class="mp-info"><div class="mp-n" id="mpN">Música do PC</div><div class="mp-a" id="mpS">procurando…</div>
-  <div class="mp-tempo"><span id="mpP">0:00</span><div class="mp-bar" id="mpBar" role="slider" aria-label="Posição da música" tabindex="0"><i></i><b></b></div><span id="mpF">0:00</span></div>
+ <div class="mp-info"><div class="mp-lcd"><div class="mp-n" id="mpN">Música do PC</div><div class="mp-a" id="mpS">procurando…</div>
+  <div class="mp-tempo"><span id="mpP">0:00</span><div class="mp-bar" id="mpBar" role="slider" aria-label="Posição da música" tabindex="0"><i></i><b></b></div><span id="mpF">0:00</span></div><i class="mp-eq" aria-hidden="true"></i></div>
   <div class="mp-ctl"><button class="mp-lado" data-mp="shuffle" aria-label="Aleatório"><span class="ti ti-arrows-shuffle"></span></button><button data-mp="prev" aria-label="Anterior"><span class="ti ti-player-track-prev-filled"></span></button><button class="mp-play" data-mp="toggle" aria-label="Tocar ou pausar"><span class="ti ti-player-play-filled"></span></button><button data-mp="next" aria-label="Próxima"><span class="ti ti-player-track-next-filled"></span></button><button class="mp-lado" data-mp="repeat" aria-label="Repetir"><span class="ti ti-repeat"></span></button></div>
   <div class="mp-vol" id="mpVol" hidden><button id="mpMudo" aria-label="Sem som"><span class="ti ti-volume"></span></button><input type="range" min="0" max="100" step="1" id="mpV" aria-label="Volume"><b id="mpVn"></b></div></div>
  <button class="mp-play mp-mini" data-mp="toggle" aria-label="Tocar ou pausar"><span class="ti ti-player-play-filled"></span></button>

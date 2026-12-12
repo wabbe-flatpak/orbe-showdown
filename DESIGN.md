@@ -71,3 +71,4 @@ Pedido: tirar as referências holográficas (cartão e pôsteres) e seguir a fam
 - **Formatos do lobby:** barras de metal com canto cortado (menu PSP).
 - **Vidro líquido real:** barra de cima/baixo, cartões do Início (sobre um mostrador de sinal com ponteiro rosa), player e diálogos, como plástico creme translúcido.
 - **Restaurar:** tag `ponto-orbe-psp` (azul/holo) ou `ponto-antes-y2k` (sóbrio).
+- **Referências novas do Pinterest (06 a 12 na pasta):** player de música virou um Winamp (tela LCD com título, tempo e equalizador em VT323, botões redondos de metal, play rosa); títulos dos painéis viraram plaquinhas de metal; ratings do "Ao vivo" em LCD, em barras de canto cortado.
