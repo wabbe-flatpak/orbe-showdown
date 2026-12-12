@@ -660,3 +660,6 @@ html:root:root body .ps-walls:not(#_){grid-template-columns:repeat(4,1fr);gap:6p
 html:root:root body dialog.dlg-pers:not(#_),html:root:root body dialog.dlg-pers>.card:not(#_){max-height:calc(100dvh - 24px)}
 /* Clássico em telas baixas (1280x720): avatar do Perfil um pouco menor e menos margem embaixo, para nada rolar */
 @media (min-width:1100px) and (max-height:780px){html:root:not([data-estilo=sinal]) body .pf-cab .pf-av{width:88px!important;height:88px!important}html:root:not([data-estilo=sinal]) body main.wrap{padding-bottom:6px!important}}
+
+/* fim do Início: no Clássico é a bola de vidro só com o ícone (o texto é do botão do Orbe Sinal) */
+html:not([data-estilo=sinal]) .fim-grande .arena-tx{display:none}

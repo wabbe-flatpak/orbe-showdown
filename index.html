@@ -944,6 +944,9 @@ html:root:root body dialog.dlg-pers:not(#_),html:root:root body dialog.dlg-pers>
 /* Clássico em telas baixas (1280x720): avatar do Perfil um pouco menor e menos margem embaixo, para nada rolar */
 @media (min-width:1100px) and (max-height:780px){html:root:not([data-estilo=sinal]) body .pf-cab .pf-av{width:88px!important;height:88px!important}html:root:not([data-estilo=sinal]) body main.wrap{padding-bottom:6px!important}}
 
+/* fim do Início: no Clássico é a bola de vidro só com o ícone (o texto é do botão do Orbe Sinal) */
+html:not([data-estilo=sinal]) .fim-grande .arena-tx{display:none}
+
 </style><style id="estilo-sinal" media="not all">/* Tema "Orbe Sinal" (segundo tema). Só vale quando a pessoa escolhe Orbe Sinal no Personalizar:
    o <link>/<style id="estilo-sinal"> fica com media="not all" no tema Clássico. */
 /* ===================================================================================
@@ -1428,7 +1431,7 @@ inicio(){
  ${JOG?`<h3 style="margin:22px 0 10px"><i class="ti ti-user"></i> ${esc(JN)}</h3>`:""}<div class="lista inicio">${P.map((p,i)=>[p,i]).filter(([p])=>p.conta==="walbbeerr").slice(0,12).map(([p,i])=>cardPt(p,i)).join("")}</div>
  <div class="sec-h"><h2>Teambuilder</h2><a class="btn-liq sm mag" data-liq="999" href="jogar.html#times"><i class="ti ti-tools"></i>Abrir</a></div>
  <div class="tb-lista">${meusTimes().map((x,k)=>`<a class="tb glass" href="jogar.html#times-${k}"><b>${esc(x.nome)}</b><span class="note">${esc(x.fmt)}</span>${mons(x.mons)}</a>`).join("")}<a class="tb glass novo" href="jogar.html#times-novo"><i class="ti ti-plus" style="font-size:26px"></i>Novo time</a></div>
- <section class="fim-grande"><div class="objs" aria-hidden="true">${t.mons.map(n=>spr(n)).join("")}</div><h2>Bora<br>jogar?</h2><span class="arena-ima mag mag-ima"><a class="arena-vidro" href="jogar.html" aria-label="Abrir a Arena" title="Abrir a Arena"><i class="ti ti-player-play-filled"></i>Abrir a Arena</a></span></section>`;
+ <section class="fim-grande"><div class="objs" aria-hidden="true">${t.mons.map(n=>spr(n)).join("")}</div><h2>Bora<br>jogar?</h2><span class="arena-ima mag mag-ima"><a class="arena-vidro" href="jogar.html" aria-label="Abrir a Arena" title="Abrir a Arena"><i class="ti ti-player-play-filled"></i><span class="arena-tx">Abrir a Arena</span></a></span></section>`;
 },
 partidas(){
  const f=[["todas","Todas"],["walbbeerr",JN],["Claude","Claude"],["V","Vitórias"],["D","Derrotas"]];

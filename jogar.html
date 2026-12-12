@@ -812,7 +812,7 @@ body.sel-aberto{overflow:hidden}
  .sel-h{padding-top:4px}.sel-op{min-height:58px}
 }
 </style>
-<link rel="stylesheet" href="tema.css?v=53">
+<link rel="stylesheet" href="tema.css?v=55">
 <link rel="stylesheet" href="tema-sinal.css?v=2" id="estilo-sinal" media="not all"><script>try{if(localStorage.getItem("orbe-estilo")==="sinal")document.getElementById("estilo-sinal").media="all"}catch(e){}</script>
 <script src="tema.js?v=19" defer></script>
 </head>
@@ -1150,7 +1150,7 @@ if(!OAUTH_ID)$('#lSenhaBox').classList.add('sem-sum');if(OAUTH_ID){$('#bOauth').
 async function autoEntrar(){if(await oauthEntra())return;const x=sessao();if(!x||EU.logado)return;$('#stx').textContent='entrando como '+x.nome+'…';
  try{await entrar(x.nome,'',x.sid,true)}catch(e){localStorage.removeItem(SESS);$('#stx').textContent='conectado';aviso('Sessão expirou: entre de novo.')}}
 /* tema Orbe PSP: diálogos viram vidro líquido de verdade (o liquido.js calcula a lente pelo tamanho) */
-document.querySelectorAll('dialog>.card').forEach(c=>c.dataset.liq='20');
+const dlgVidro=()=>document.querySelectorAll('dialog>.card').forEach(c=>{if(document.documentElement.dataset.estilo==='sinal')c.dataset.liq='20';else delete c.dataset.liq});dlgVidro();addEventListener('orbe-pers',dlgVidro);
 /* novato: entrar sem conta (nome sem registro, sem senha) e guia "Como jogar" */
 function abrirGuia(){const d=$('#dlgAjuda');if(!d.open)d.showModal();localStorage.setItem('orbe-guia-visto','1')}
 document.addEventListener('click',e=>{if(e.target.closest('#ajuda-b,[data-guia]'))abrirGuia()});
