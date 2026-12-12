@@ -423,10 +423,10 @@
   <div class="pv2-bts"><span class="pv2-bt">Times</span><span class="pv2-bt pv2-a">Procurar partida</span></div></div></section>
  <section class="ps-sec ps-k-tema"><h3><i class="ti ti-sun-moon"></i>Tema</h3><div class="ps-ops">
   ${[['auto', 'Automático', 'ti-device-desktop'], ['light', 'Claro', 'ti-sun'], ['dark', 'Escuro', 'ti-moon']].map(([v, t, i]) => `<button class="ps-op" role="radio" data-pstema="${v}" aria-checked="${tema === v}"><i class="ti ${i}"></i>${t}</button>`).join('')}</div></section>
- <section class="ps-sec ps-k-lcd"><h3><i class="ti ti-device-tv"></i>Cor das telas</h3><p class="note">As telinhas LCD: aba escolhida, números, player.</p>${cores('lcd', LCDS)}</section>
+ <section class="ps-sec ps-k-lcd"><h3><i class="ti ti-device-tv-old"></i>Cor das telas</h3><p class="note">O fósforo das telas CRT: aba escolhida, números, player.</p>${cores('lcd', LCDS)}</section>
  <section class="ps-sec ps-k-det"><h3><i class="ti ti-droplet"></i>Cor dos detalhes</h3><p class="note">Botão principal, luzinhas e marcadores.</p>${cores('det', DETS)}</section>
  <section class="ps-sec ps-k-fonte"><h3><i class="ti ti-typography"></i>Fonte dos títulos</h3><div class="ps-ops">
-  ${Object.keys(FONTES).map(f => `<button class="ps-op ps-fonte" role="radio" data-ps="fonte" data-pv="${f}" aria-checked="${c.fonte === f}" style="font-family:'${f === 'Orbe' ? 'Archivo' : f}',sans-serif">${f === 'Orbe' ? 'Orbe' : f === 'Press Start 2P' ? 'Pixel' : f === 'VT323' ? 'Tela LCD' : f}</button>`).join('')}</div></section>
+  ${Object.keys(FONTES).map(f => `<button class="ps-op ps-fonte" role="radio" data-ps="fonte" data-pv="${f}" aria-checked="${c.fonte === f}" style="font-family:'${f === 'Orbe' ? 'Archivo' : f}',sans-serif">${f === 'Orbe' ? 'Orbe' : f === 'Press Start 2P' ? 'Pixel' : f === 'VT323' ? 'Fósforo CRT' : f}</button>`).join('')}</div></section>
  <section class="ps-sec ps-k-tam"><h3><i class="ti ti-text-size"></i>Tamanho de tudo</h3><div class="ps-ops">
   ${op('texto', .9, 'Pequeno')}${op('texto', 1, 'Normal')}${op('texto', 1.1, 'Grande')}${op('texto', 1.2, 'Enorme')}</div></section>
  <section class="ps-sec ps-k-cantos"><h3><i class="ti ti-border-corner-rounded"></i>Cantos</h3><div class="ps-ops">
@@ -515,3 +515,27 @@
 (() => { const reserva = () => { if (document.getElementById('ti-reserva')) return; const l = document.createElement('link'); l.id = 'ti-reserva'; l.rel = 'stylesheet'; l.href = 'https://unpkg.com/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css'; document.head.append(l); };
   const confere = () => { if (!document.querySelector('.ti') || !document.fonts) return; document.fonts.load('16px "tabler-icons"').then(f => { if (!f.length) reserva(); }).catch(reserva); };
   addEventListener('load', () => setTimeout(confere, 3000)); })();
+
+/* CRT de verdade (tema Orbe Sinal): filtro SVG com curva de tubo (barril) e aberração cromática.
+   As telas grandes usam filter:url(#crt); o mapa de deslocamento é gerado aqui (64x64) e vale para qualquer tamanho (objectBoundingBox). */
+(() => {
+  if (document.getElementById('crt')) return;
+  const N = 64, K = .07, S = .25, cv = document.createElement('canvas'); cv.width = cv.height = N;
+  const g = cv.getContext('2d'), im = g.createImageData(N, N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const px = x / (N - 1) * 2 - 1, py = y / (N - 1) * 2 - 1, r2 = px * px + py * py, i = (y * N + x) * 4;
+    im.data[i] = Math.round(255 * (.5 + (px * K * r2 / 2) / S)); im.data[i + 1] = Math.round(255 * (.5 + (py * K * r2 / 2) / S)); im.data[i + 2] = 0; im.data[i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  const mat = v => `<feColorMatrix type="matrix" values="${v}"`;
+  const d = document.createElement('div');
+  d.innerHTML = `<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><filter id="crt" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+<feImage href="${cv.toDataURL()}" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m"/>
+<feDisplacementMap in="SourceGraphic" in2="m" scale="${S}" xChannelSelector="R" yChannelSelector="G" result="d"/>
+${mat('1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0')} in="d" result="r"/><feOffset in="r" dx="0.004" result="r2"/>
+${mat('0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0')} in="d" result="g"/>
+${mat('0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0')} in="d" result="b"/><feOffset in="b" dx="-0.004" result="b2"/>
+<feBlend in="r2" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg>`;
+  const poe = () => document.body.append(d.firstChild);
+  if (document.body) poe(); else addEventListener('DOMContentLoaded', poe);
+})();
