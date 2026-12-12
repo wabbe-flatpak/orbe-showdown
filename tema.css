@@ -669,3 +669,6 @@ html:root body .bn-card img{animation:none!important}
 html:root body .btn-liq.jogar,html:root body .btn-liq.jogar::before,html:root body .btn-liq.jogar::after{animation:none!important}
 /* Orbe Sinal: o fim do Início é um botão normal; o brilho giratório da bola de vidro ficava solto e enorme pela página */
 html[data-estilo=sinal] body .fim-grande .arena-vidro::before,html[data-estilo=sinal] body .fim-grande .arena-vidro::after{display:none!important;animation:none!important}
+/* desempenho ao rolar (12/12/2026): a barra de cima encolhia animando padding/gap/largura, o que refazia o layout a cada quadro
+   (engasgos ao rolar nos dois temas). Agora ela troca de tamanho na hora; cor, opacidade e movimento continuam animados */
+html:root body .top:not(#_),html:root body .top *:not(#_){transition-property:color,background-color,border-color,opacity,transform,box-shadow!important}
