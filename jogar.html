@@ -953,7 +953,7 @@ body.sel-aberto{overflow:hidden}
   </div>
   <div class="card">
    <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Registro</h3>
-    <div class="row"><button class="btn" id="bTimerOn" title="Ligar timer"><span class="ti ti-clock"></span></button><button class="btn" id="bReplay" title="Salvar replay"><span class="ti ti-upload"></span></button><button class="btn" id="bDesistir" title="Desistir"><span class="ti ti-flag"></span></button></div></div>
+    <div class="row"><button class="btn" id="bMudo" title="Tirar o som" aria-pressed="false"><span class="ti ti-volume"></span></button><button class="btn" id="bTimerOn" title="Ligar timer"><span class="ti ti-clock"></span></button><button class="btn" id="bReplay" title="Salvar replay"><span class="ti ti-upload"></span></button><button class="btn" id="bDesistir" title="Desistir"><span class="ti ti-flag"></span></button></div></div>
    <div class="log" id="log"></div>
    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><button type="button" class="btn ch-tr" data-tr-tg aria-pressed="false" title="Traduzir o chat automaticamente para o idioma do site"><span class="ti ti-language"></span></button><input id="chat" placeholder="Mensagem ou comando (/choose…)"><button type="button" class="btn ch-tr" data-en-de="#chat" title="Passar o que você escreveu para inglês (confira e envie)">EN</button><button class="btn" id="bChat"><span class="ti ti-send"></span></button></div>
   </div>
@@ -1858,8 +1858,8 @@ function porHash(){const h=location.hash.slice(1);if(!h.startsWith('times'))retu
 porHash();addEventListener('hashchange',porHash);
 </script>
 <script>window.SDCena = !!document.getElementById("campo")</script>
-<script src="arena-fx.js?v=4"></script>
-<script src="arena-sd.js?v=17"></script>
+<script src="arena-fx.js?v=5"></script>
+<script src="arena-sd.js?v=18"></script>
 <script src="arena-lado.js?v=2"></script>
 <script src="arena-plus.js?v=9"></script>
 <script>

@@ -17,6 +17,13 @@
   bar.innerHTML = `<span class="sd-aud-t">Som</span><button class="sdr-b" data-aud="mus" aria-pressed="${a.mus}" title="Música">${ico('mus', a.mus)}</button><button class="sdr-b" data-aud="sfx" aria-pressed="${a.sfx}" title="Efeitos sonoros">${ico('sfx', a.sfx)}</button><input type="range" min="0" max="100" value="${a.vol}" data-aud="vol" aria-label="Volume" title="Volume">`;
   /* o som agora fica nas Configurações (engrenagem); a barra não aparece mais */
   addEventListener('orbe-sd-audio', () => { const s = sd(); try { a = Object.assign(a, JSON.parse(localStorage.getItem('orbe-sd-audio') || '{}')); } catch (e) {} if (s) s.audio({mus: a.mus, sfx: a.sfx, vol: a.vol}); });
+  /* botão de mudo na barra da batalha: desliga música e efeitos de uma vez; clicar de novo volta como estava */
+  const mudoB = document.getElementById('bMudo'), mudoPinta = () => { if (!mudoB) return; const m = !a.mus && !a.sfx; mudoB.setAttribute('aria-pressed', String(m)); mudoB.title = m ? 'Ligar o som' : 'Tirar o som'; mudoB.innerHTML = `<span class="ti ti-volume${m ? '-off' : ''}"></span>`; };
+  if (mudoB) mudoB.onclick = () => { const m = !a.mus && !a.sfx; let n;
+    if (m) { try { n = JSON.parse(localStorage.getItem('orbe-sd-audio-antes') || 'null'); } catch (e) {} if (!n || (!n.mus && !n.sfx)) n = {mus: a.mus, sfx: true}; }
+    else { localStorage.setItem('orbe-sd-audio-antes', JSON.stringify({mus: a.mus, sfx: a.sfx})); n = {mus: false, sfx: false}; }
+    localStorage.setItem('orbe-sd-audio', JSON.stringify(Object.assign({}, a, n))); dispatchEvent(new Event('orbe-sd-audio')); };
+  addEventListener('orbe-sd-audio', mudoPinta); mudoPinta();
   bar.addEventListener('click', e => { const b = e.target.closest('button[data-aud]'), s = sd(); if (!b || !s) return; const k = b.dataset.aud, v = b.getAttribute('aria-pressed') !== 'true'; s.audio({[k]: v}); b.setAttribute('aria-pressed', String(v)); b.innerHTML = ico(k, v); });
   bar.addEventListener('input', e => { const s = sd(); if (s && e.target.dataset.aud === 'vol') s.audio({vol: +e.target.value}); });
 

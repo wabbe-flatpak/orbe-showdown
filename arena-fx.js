@@ -24,7 +24,7 @@ const Som = {ctx: null, mus: localStorage.getItem('orbe-musica') === '1', sfx: l
 function ctx() { if (!Som.ctx) { Som.ctx = new (window.AudioContext || window.webkitAudioContext)(); Som.vol = Som.ctx.createGain(); Som.vol.gain.value = .5; Som.vol.connect(Som.ctx.destination); } if (Som.ctx.state === 'suspended') Som.ctx.resume(); return Som.ctx; }
 function tom(f, t, dur, tipo, v, f2) { const c = Som.ctx, o = c.createOscillator(), g = c.createGain(); o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(Som.vol); o.start(t); o.stop(t + dur + .02); }
 function ruido(t, dur, v, freq) { const c = Som.ctx, n = c.createBufferSource(), buf = c.createBuffer(1, c.sampleRate * dur, c.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; n.buffer = buf; const f = c.createBiquadFilter(); f.type = freq > 3000 ? 'highpass' : 'lowpass'; f.frequency.value = freq; const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); n.connect(f); f.connect(g); g.connect(Som.vol); n.start(t); }
-function sfx(q) { if (!Som.sfx || lite()) return; try { const c = ctx(), t = c.currentTime; ({
+function sfx(q) { if (!Som.sfx || lite() || window.SDCena) return; /* com a cena do Showdown o som é só o dela (e o mudo dela vale) */ try { const c = ctx(), t = c.currentTime; ({
   golpe: () => tom(300, t, .12, 'square', .05, 600),
   dano: () => { ruido(t, .18, .25, 1400); tom(140, t, .15, 'square', .06, 70); },
   super: () => { tom(660, t, .08, 'square', .06); tom(990, t + .08, .12, 'square', .06); },
