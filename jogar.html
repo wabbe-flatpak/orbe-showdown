@@ -1822,16 +1822,21 @@ function desenharControles(b){const C=$('#ctr'),r=b.req;
   ${a.trapped||a.maybeTrapped&&!trocas.length?'':`<div><span class="note">Trocar por</span><div class="sw">${trocas.map(({m,j})=>`<button class="swb" data-sw="${j}">${mini(m.details.split(',')[0])}${esc(m.details.split(',')[0])}</button>`).join('')}</div></div>`}${voltar(b)}`;
  C.onclick=e=>{desfaz(e,b);const s=e.target.closest('[data-sw]');if(s)return proximo(b,'switch '+s.dataset.sw);const m=e.target.closest('[data-mv]');if(!m)return;
   const tera=$('#teraCk')?.checked?' terastallize':'',tg=m.dataset.tg;
-  if(b.tipo==='doubles'&&PRECISA_ALVO.has(tg))return pedirAlvo(b,i,m.dataset.mv,tg,tera,nomeMon);proximo(b,'move '+m.dataset.mv+tera)}}
+  if((b.tipo==='doubles'||b.tipo==='freeforall')&&PRECISA_ALVO.has(tg))return pedirAlvo(b,i,m.dataset.mv,tg,tera,nomeMon);proximo(b,'move '+m.dataset.mv+tera)}}
 function cancelaEscolha(b){enviar(b.sala,'/undo');b.escolha=[];desenharControles(b)}
 function voltar(b){return b.escolha.length?`<div class="row"><button class="btn" data-undo><span class="ti ti-arrow-back-up"></span>Mudar a escolha anterior</button><span class="note">${esc(b.escolha.map(descEscolha).join(' · '))}</span></div>`:''}
 const descEscolha=c=>c.replace(/^move (\d)/,'golpe $1').replace(/^switch (\d)/,'troca $1').replace(' terastallize',' + Tera').replace(/ (-?\d)$/,' → alvo $1');
 function desfaz(e,b){if(e.target.closest('[data-undo]')){b.escolha.pop();desenharControles(b)}}
 function pedirAlvo(b,i,mv,tg,tera,nomeMon){const C=$('#ctr'),eu=b.eu,op=b.eu==='p1'?'p2':'p1',ops=[];
+ if(b.tipo==='freeforall'){/* FFA: os outros 3 são inimigos; posição = metade (p1/p3 x p2/p4) + ordem dentro dela, como o Showdown conta */
+  const n=+eu[1]-1,loc=x=>(n%2===x%2?-1:1)*(Math.floor(x/2)+1);
+  if(tg==='adjacentAllyOrSelf')return proximo(b,'move '+mv+' '+loc(n)+tera);if(tg==='adjacentAlly')return proximo(b,'move '+mv+tera);
+  [0,1,2,3].forEach(x=>{const k='p'+(x+1),a=b.ativos[k+'a'];if(x!==n&&a&&a.hp?.st!=='fnt')ops.push([loc(x),a.esp,b.jog[k]||k])});
+  if(ops.length<=1)return proximo(b,'move '+mv+(ops[0]?' '+ops[0][0]:'')+tera)}else{
  if(tg!=='adjacentAlly'&&tg!=='adjacentAllyOrSelf')['a','b'].forEach((s,k)=>{const x=b.ativos[op+s];if(x&&x.hp?.st!=='fnt')ops.push([k+1,x.esp,'oponente'])});
  if(tg!=='adjacentFoe'){const ali=i===0?'b':'a',x=b.ativos[eu+ali],cmd=b.req?.side?.pokemon?.[i===0?1:0]?.commanding||b.req?.active?.[i===0?1:0]?.commanding;if(x&&x.hp?.st!=='fnt'&&!cmd)ops.push([-(i===0?2:1),x.esp,'aliado'])}
  if(tg==='adjacentAllyOrSelf')ops.push([-(i+1),nomeMon,'ele mesmo']);
- if(ops.length<=1&&tg!=='adjacentAlly')return proximo(b,'move '+mv+' '+(ops[0]?ops[0][0]:1)+tera);
+ if(ops.length<=1&&tg!=='adjacentAlly')return proximo(b,'move '+mv+' '+(ops[0]?ops[0][0]:1)+tera)}
  C.innerHTML=`<b>Em quem?</b><div class="sw">${ops.map(([v,n,t])=>`<button class="swb" data-al="${v}">${mini(n)}${esc(n)} <small class="soft">${t}</small></button>`).join('')}</div><button class="btn" data-x>Cancelar</button>`;
  C.onclick=e=>{const a=e.target.closest('[data-al]');if(a)proximo(b,'move '+mv+' '+a.dataset.al+tera);if(e.target.closest('[data-x]'))desenharControles(b)}}
 function proximo(b,c){b.escolha.push(c);const r=b.req,n=r.forceSwitch?r.forceSwitch.length:r.active.length;if(b.escolha.length>=n)escolher(b,b.escolha.filter(Boolean).join(', '));desenharControles(b)}
