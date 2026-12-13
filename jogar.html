@@ -1298,7 +1298,7 @@ function chatSala(sala,linhas){if(!CH.salas.includes(sala))return false;const k=
 function chMais(e){const c=e.firstChild;e.classList.toggle('tem-mais',c.scrollHeight>e.clientHeight+4||!!c.querySelector('.sd-statcol,.sd-abilitycol,.sd-twoabilitycol,.sd-bstcol'))}
 document.addEventListener('click',e=>{const h=e.target.closest('#chMsgs .ch-html');if(!h)return;const m=(CH.abas[CH.aba]||[])[+h.dataset.ix];
  if(!h.classList.contains('aberta')){if(!h.classList.contains('tem-mais'))return;e.preventDefault();h.style.maxHeight=h.clientHeight+'px';h.classList.add('aberta');requestAnimationFrame(()=>{h.style.maxHeight=(h.firstChild.scrollHeight+20)+'px'});h.addEventListener('transitionend',()=>{if(h.classList.contains('aberta'))h.style.maxHeight=''},{once:true});if(m)m.aberta=true;return}
- if(e.target.closest('a'))return;h.style.maxHeight=h.scrollHeight+'px';requestAnimationFrame(()=>{h.classList.remove('aberta');h.style.maxHeight=''});if(m)m.aberta=false});
+ });
 document.addEventListener('load',e=>{const h=e.target.closest&&e.target.closest('#chMsgs .ch-html:not(.aberta)');if(h)chMais(h)},true);
 function chatDesenha(msgs=true){if(!$('#chAbas'))return;
  const abas=[...CH.salas.map(r=>'r:'+r),...Object.keys(CH.abas).filter(k=>k.startsWith('pm:'))];if(!abas.includes(CH.aba))CH.aba='r:lobby';
@@ -1307,7 +1307,7 @@ function chatDesenha(msgs=true){if(!$('#chAbas'))return;
   `<input id="chNovo" placeholder="+ Conversar com…" aria-label="Abrir conversa privada com um usuário">`;
  if(!msgs)return;const box=$('#chMsgs'),noFim=box.scrollHeight-box.scrollTop-box.clientHeight<60,L=CH.abas[CH.aba]||[];
  box.innerHTML=L.length?L.map((m,ix)=>{const eu=id(m.quem)===id(EU.nome),me=m.txt.startsWith('/me ');const d=new Date(m.ts*1000);
-  return `<p class="${eu?'eu':''}"><time>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</time>${m.quem?`<b style="${eu?'':`color:${corNome(m.quem)}`}">${esc(m.quem)}</b>`:''}${me?'<i>'+esc(m.txt.slice(4))+'</i>':chatTxt(m,eu,ix<L.length-40)}</p>${m.html!=null?'<div class="ch-html'+(m.aberta?' aberta tem-mais':'')+(m.ch&&Date.now()-m.ch<700?' entra':'')+'" data-ix="'+ix+'"><div class="ch-hc">'+htmlSeguro(m.html)+'</div></div>':''}`}).join(''):
+  return `<p class="${eu?'eu':''}"><time>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</time>${m.quem?`<b style="${eu?'':`color:${corNome(m.quem)}`}">${esc(m.quem)}</b>`:''}${me?'<i>'+esc(m.txt.slice(4))+'</i>':chatTxt(m,eu,ix<L.length-40)}</p>${m.html!=null?'<div class="ch-html aberta'+/* caixas do chat sempre abertas */(m.ch&&Date.now()-m.ch<700?' entra':'')+'" data-ix="'+ix+'"><div class="ch-hc">'+htmlSeguro(m.html)+'</div></div>':''}`}).join(''):
   `<p class="vazio">${CH.aba.startsWith('pm:')?'Nenhuma mensagem ainda. Diga oi!':ws&&ws.readyState===1?'Entrando na sala…':'Conectando ao Showdown…'}</p>`;
  box.querySelectorAll('.ch-html:not(.aberta)').forEach(chMais);
  if(noFim)box.scrollTop=box.scrollHeight;
