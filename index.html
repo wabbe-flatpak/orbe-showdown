@@ -1318,15 +1318,23 @@ html:root:root body :is(.mp-lcd,.pv2-lcd,.bn-card .nums>*):not(#_):not(#_),html:
 html:root:root body .bn-stats::after{animation:none!important;rotate:110deg}
 /* restos do Clássico: indicador amarelo da barra e menu "Mais" de vidro */
 html:root:root body .top nav .ind:not(#_){display:none!important}
-html:root:root body #mais-m:not(#_){background:linear-gradient(180deg,rgb(243 241 227/.96),rgb(222 219 196/.97)) padding-box,var(--metal) border-box!important;border:3px solid transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 12px 28px rgb(0 0 0/.35)!important}
-html:root:root body #mais-m:not(#_) :is(a,button){color:var(--ink)!important}
-html:root:root[data-theme=dark] body #mais-m:not(#_){background:linear-gradient(180deg,rgb(40 47 36/.97),rgb(28 33 25/.98)) padding-box,var(--gun) border-box!important}
-@media (prefers-color-scheme:dark){html:root:root:not([data-theme=light]) body #mais-m:not(#_){background:linear-gradient(180deg,rgb(40 47 36/.97),rgb(28 33 25/.98)) padding-box,var(--gun) border-box!important}}
+html:root:root body :is(#mais-m,#tmais-m):not(#_){background:linear-gradient(180deg,rgb(243 241 227/.96),rgb(222 219 196/.97)) padding-box,var(--metal) border-box!important;border:3px solid transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 12px 28px rgb(0 0 0/.35)!important}
+html:root:root body :is(#mais-m,#tmais-m):not(#_) :is(a,button){color:var(--ink)!important}
+html:root:root[data-theme=dark] body :is(#mais-m,#tmais-m):not(#_){background:linear-gradient(180deg,rgb(40 47 36/.97),rgb(28 33 25/.98)) padding-box,var(--gun) border-box!important}
+@media (prefers-color-scheme:dark){html:root:root:not([data-theme=light]) body :is(#mais-m,#tmais-m):not(#_){background:linear-gradient(180deg,rgb(40 47 36/.97),rgb(28 33 25/.98)) padding-box,var(--gun) border-box!important}}
 /* rolagem (12/12/2026): fundo do body com background-attachment:fixed obrigava a repintar a página inteira a cada quadro ao rolar.
    A grade agora rola junto (é uniforme, fica igual); o papel de parede vai para a camada fixa body::before, que não repinta */
 html[data-estilo=sinal] body:not(#_):not(#_){background-attachment:scroll!important}
 html:root:root.fundo-wall[data-estilo=sinal]:not(#_):not(#_) body{background:transparent!important}
 html:root:root.fundo-wall[data-estilo=sinal]:not(#_):not(#_) body::before{inset:0!important;opacity:1!important;background:linear-gradient(rgb(10 14 12/.38),rgb(10 14 12/.38)),var(--wall) center/cover no-repeat!important}
+/* rolagem (12/12/2026): sem desfoque de fundo (backdrop-filter) no Orbe Sinal. O desfoque é refeito a cada quadro enquanto
+   o conteúdo passa por baixo da barra e dos cartões; em placa de vídeo fraca é o que engasga. Painéis viram sólidos (igual ao Alto desempenho) */
+html[data-estilo=sinal] body *:not(#_):not(#_),html[data-estilo=sinal] body *:not(#_):not(#_)::before,html[data-estilo=sinal] body *:not(#_):not(#_)::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root:root[data-estilo=sinal] body :is(.top nav.vidro,.tabbar.vidro,#musica,.bn-card):not(#_):not(#_){background:var(--surf) padding-box,var(--metal) border-box!important}
+/* sem o desfoque, o mostrador atrás aparecia pelos cartões do topo: cartões e barra com fundo sólido */
+html:root:root[data-estilo=sinal] body :is(.top nav.vidro,.tabbar.vidro,#musica,.bn-card):not(#_):not(#_){background:linear-gradient(180deg,rgb(243 241 227),rgb(222 219 196)) padding-box,var(--metal) border-box!important}
+html:root:root[data-estilo=sinal][data-theme=dark] body :is(.top nav.vidro,.tabbar.vidro,#musica,.bn-card):not(#_):not(#_){background:linear-gradient(180deg,rgb(40 47 36),rgb(28 33 25)) padding-box,var(--gun) border-box!important}
+@media (prefers-color-scheme:dark){html:root:root[data-estilo=sinal]:not([data-theme=light]) body :is(.top nav.vidro,.tabbar.vidro,#musica,.bn-card):not(#_):not(#_){background:linear-gradient(180deg,rgb(40 47 36),rgb(28 33 25)) padding-box,var(--gun) border-box!important}}
 </style><script>try{if(localStorage.getItem("orbe-estilo")==="sinal")document.getElementById("estilo-sinal").media="all"}catch(e){}</script><style>
 .est{margin:0 0 14px}.est summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;cursor:pointer}.est summary b{display:flex;gap:6px;align-items:center}
 .eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px}.eg h3{margin:0 0 8px;font-size:15px}
