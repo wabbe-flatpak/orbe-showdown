@@ -1739,6 +1739,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('.tab,[data-go]')
 
 /* ---------- batalha ---------- */
 const FRASE={'-damage':'perdeu vida','-heal':'recuperou vida','-supereffective':'É super efetivo!','-resisted':'Não é muito efetivo…','-immune':'Não afeta','-crit':'Golpe crítico!','-miss':'errou','-fail':'Falhou'};
+/* eu saí da partida (desisti ou caí por inatividade): os botões de ataque somem */
+function saiu(b,t){const eu=b.jog[b.eu]||EU.nome;if(eu&&id(t).startsWith(id(eu))&&/forfeit|inactiv|lost/i.test(t||''))b.fora=true}
 function nomeId(ident){return (ident||'').replace(/^p\d[a-d]?: /,'')}
 function hpDe(str){if(!str)return null;const [hp,st]=str.split(' ');if(hp==='0')return {pct:0,st:'fnt',txt:'0'};const [a,b]=hp.split('/').map(Number);return {pct:b?Math.round(a/b*100):0,st:st||'',txt:b===100?a+'%':a+'/'+b}}
 function batalha(sala,linhas){let b=B[sala];if(!b){b=B[sala]={sala,eu:'',jog:{},ativos:{},log:[],req:null,turno:0,tipo:'doubles',clima:'',fim:false,escolha:[],titulo:''};salaAtiva=sala;$$('.tbat').forEach(x=>x.classList.remove('hide'));mostrar('batalha')}
@@ -1755,7 +1757,8 @@ function batalha(sala,linhas){let b=B[sala];if(!b){b=B[sala]={sala,eu:'',jog:{},
    case 'switch':case 'drag':case 'replace':{const pos=p[2].slice(0,3).replace(':','');b.ativos[pos]={nome:nomeId(p[2]),esp:p[3].split(',')[0],hp:hpDe(p[4]),tera:''};lg(`${b.jog[pos.slice(0,2)]||pos} enviou ${p[3].split(',')[0]}`);break}
    case 'detailschange':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos])b.ativos[pos].esp=p[3].split(',')[0];break}
    case '-damage':case '-heal':case '-sethp':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos]){const antes=b.ativos[pos].hp?.pct??100;b.ativos[pos].hp=hpDe(p[3]);const d=b.ativos[pos].hp.pct-antes;if(d)lg(`${nomeId(p[2])} ${d<0?'perdeu':'recuperou'} ${Math.abs(d)}%${p[4]?' ('+p[4].replace('[from] ','')+')':''}`,'c')}break}
-   case 'faint':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos])b.ativos[pos].hp={pct:0,st:'fnt',txt:'0'};lg(nomeId(p[2])+' desmaiou!','r');break}
+   case 'faint':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos])b.ativos[pos].hp={pct:0,st:'fnt',txt:'0'};lg(nomeId(p[2])+' desmaiou!','r');
+    if(pos.startsWith(b.eu)&&b.req?.side){const sp=b.req.side.pokemon;sp.forEach(m=>{if(nomeId(m.ident)===nomeId(p[2]))m.condition='0 fnt'});if(sp.every(m=>/ fnt$/.test(m.condition)))b.fora=true}break}
    case '-status':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos]&&b.ativos[pos].hp)b.ativos[pos].hp.st=p[3];lg(`${nomeId(p[2])}: ${p[3]}`,'c');break}
    case '-curestatus':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos]&&b.ativos[pos].hp)b.ativos[pos].hp.st='';break}
    case '-terastallize':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos])b.ativos[pos].tera=p[3];lg(`${nomeId(p[2])} terastalizou: ${p[3]}`,'r');break}
@@ -1769,7 +1772,8 @@ function batalha(sala,linhas){let b=B[sala];if(!b){b=B[sala]={sala,eu:'',jog:{},
    case '-enditem':case '-item':lg(`${nomeId(p[2])}: ${p[3]}`,'c');break;
    case 'turn':b.turno=+p[2];lg('Turno '+p[2],'t');break;
    case 'win':b.fim=true;lg(p[2]+' venceu!','r');break;case 'tie':b.fim=true;lg('Empate','r');break;
-   case 'raw':case 'html':lg(p.slice(2).join('|').replace(/<[^>]+>/g,'').replace(/&rarr;/g,'→'),'r');break;
+   case '-message':lg(p[2]||'','r');saiu(b,p[2]);break;
+   case 'raw':case 'html':saiu(b,p.slice(2).join('|').replace(/<[^>]+>/g,''));lg(p.slice(2).join('|').replace(/<[^>]+>/g,'').replace(/&rarr;/g,'→'),'r');break;
    case 'error':lg(p.slice(2).join('|'),'r');if(/Invalid choice|Can't/.test(l)){b.escolha=[]}break;
    case 'inactive':case 'inactiveoff':b.timer=p[2];break;
    case 'c':case 'c:':{const off=c==='c:'?1:0;lg(`${p[2+off].trim()}: ${p.slice(3+off).join('|')}`,'c');break}
@@ -1796,6 +1800,7 @@ function analisar(sala){const b=B[sala];if(!b)return;const pos=Object.keys(b.ati
 const PRECISA_ALVO=new Set(['normal','any','adjacentFoe','adjacentAlly','adjacentAllyOrSelf']);
 function desenharControles(b){const C=$('#ctr'),r=b.req;
  if(b.fim){C.innerHTML=`<div class="row"><b>Fim da partida.</b><button class="btn-liq jogar" data-liq="999" onclick="novaPartida('${b.sala}')"><span class="ti ti-swords"></span>Procurar nova partida</button><button class="btn" onclick="revanche('${b.sala}')"><span class="ti ti-refresh"></span>Revanche</button><button class="btn" onclick="ULT_REPLAY?open(ULT_REPLAY,'_blank','noopener'):enviar('${b.sala}','/savereplay')" title="O replay é salvo sozinho; clique para abrir"><span class="ti ti-cloud-check"></span>Replay salvo</button><button class="btn" onclick="copiaReplay('${b.sala}',this)" title="Copiar o link do replay"><span class="ti ti-copy"></span>Copiar replay</button><button class="btn" onclick="analisar('${b.sala}')"><span class="ti ti-calculator"></span>Analisar</button><button class="btn-liq mag" data-liq="999" onclick="sair('${b.sala}')"><span class="ti ti-arrow-back-up"></span>Voltar ao lobby</button></div>`;return}
+ if(b.fora){C.innerHTML=`<div class="row" style="justify-content:space-between"><p class="soft" style="margin:0">Você saiu desta partida. Pode assistir até o fim.</p><button class="btn" onclick="sair('${b.sala}')"><span class="ti ti-arrow-back-up"></span>Sair</button></div>`;return}
  if(!r||r.wait){C.innerHTML='<p class="soft" style="margin:0">Aguardando o oponente…</p>';return}
  const side=r.side.pokemon;
  if(r.teamPreview&&b.escolha.length>=99){const sd=r.side.pokemon,ok=b.ordemOk||[];/* pronto: só os escolhidos, na ordem, sem as outras opções */
