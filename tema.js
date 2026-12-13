@@ -70,7 +70,7 @@
     const rolavel = el => { for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) { const o = getComputedStyle(el).overflowY; if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true; } return false; };
     const passo = () => { atual += (alvo - atual) * .07; if (Math.abs(alvo - atual) < .5) { atual = alvo; rodando = false; } eu = true; scrollTo({top: atual, behavior: 'instant'}); if (rodando) requestAnimationFrame(passo); };
     addEventListener('wheel', e => {
-      if (e.ctrlKey || e.defaultPrevented || lite() || Math.abs(e.deltaX) > Math.abs(e.deltaY) || rolavel(e.target) || document.querySelector('dialog[open]')) return;
+      if (e.ctrlKey || e.defaultPrevented || lite() || document.documentElement.dataset.estilo === 'sinal' || Math.abs(e.deltaX) > Math.abs(e.deltaY) || rolavel(e.target) || document.querySelector('dialog[open]')) return;
       e.preventDefault();
       const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
       if (!rodando) alvo = atual = scrollY;
@@ -121,7 +121,7 @@
 /* retícula do banner: conforme rola, os pontos crescem e sobem pelo amarelo */
 (() => {
   let pend = false;
-  const upd = () => { pend = false; const b = document.querySelector('.banner'); if (!b) return;
+  const upd = () => { pend = false; const b = document.querySelector('.banner'); if (!b || document.documentElement.dataset.estilo === 'sinal') return; /* Orbe Sinal não tem a retícula */
     const r = Math.min(1, Math.max(0, scrollY / Math.max(200, b.offsetHeight * .8)));
     b.style.setProperty('--rol', r.toFixed(3)); };
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(upd); } }, {passive: true});
