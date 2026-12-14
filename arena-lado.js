@@ -43,8 +43,8 @@
     const vivas = ks.filter(k => !B[k].fim);
     volta.hidden = !vivas.length;
     volta.innerHTML = vivas.map(k => `<div class="bt-v"><button class="btn" data-k="${esc(k)}"><span class="ti ti-swords"></span>Voltar para a partida: <b translate="no">${esc(nome(k))}</b>${suaVez(k) ? ' <em>sua vez</em>' : ''}</button><button class="btn" data-x="${esc(k)}" title="Fechar esta partida" aria-label="Fechar esta partida"><span class="ti ti-x"></span></button></div>`).join('');
-    abas.hidden = ks.length < 2;
-    abas.innerHTML = ks.map(k => `<button role="tab" aria-selected="${k === salaAtiva}" data-k="${esc(k)}"${suaVez(k) && k !== salaAtiva ? ' class="vez"' : ''}><i class="ti ti-${B[k].fim ? 'flag' : 'swords'}"></i><span translate="no">${esc(nome(k))}</span>${suaVez(k) && k !== salaAtiva ? '<em>sua vez</em>' : ''}${B[k].fim ? `<i class="ti ti-x bt-x" data-x="${esc(k)}" title="Fechar esta partida" aria-label="Fechar"></i>` : ''}</button>`).join('');
+    abas.hidden = !ks.length;
+    abas.innerHTML = ks.map(k => `<button role="tab" aria-selected="${k === salaAtiva}" data-k="${esc(k)}"${suaVez(k) && k !== salaAtiva ? ' class="vez"' : ''}><i class="ti ti-${B[k].fim ? 'flag' : 'swords'}"></i><span translate="no">${esc(nome(k))}</span>${suaVez(k) && k !== salaAtiva ? '<em>sua vez</em>' : ''}<i class="ti ti-x bt-x" data-x="${esc(k)}" title="${B[k].fim ? 'Fechar esta partida' : 'Desistir e fechar'}" aria-label="${B[k].fim ? 'Fechar' : 'Desistir e fechar'}"></i></button>`).join('');
     const outras = ks.filter(k => k !== salaAtiva);
     for (const k of Object.keys(MINI)) if (!outras.includes(k)) { MINI[k].el.remove(); delete MINI[k]; }
     vb.classList.toggle('com-lado', outras.length > 0);
@@ -54,7 +54,7 @@
       m.el.querySelector('b').textContent = nome(k); m.el.querySelector('small').textContent = B[k].fim ? 'Acabou' : suaVez(k) ? 'Sua vez!' : 'Turno ' + (B[k].turno || 0);
       m.el.classList.toggle('vez', suaVez(k)); }
   }
-  abas.onclick = e => { const x = e.target.closest('[data-x]'); if (x) { e.stopPropagation(); sair(x.dataset.x); return; } const b = e.target.closest('[data-k]'); if (b) traz(b.dataset.k); };
+  abas.onclick = e => { const x = e.target.closest('[data-x]'); if (x) { e.stopPropagation(); const k = x.dataset.x; if (B[k] && !B[k].fim) { if (!confirm('Desistir desta partida?')) return; enviar(k, '/forfeit'); } sair(k); return; } const b = e.target.closest('[data-k]'); if (b) traz(b.dataset.k); };
   lado.onclick = e => { const b = e.target.closest('.bt-mini'); if (b) traz(b.dataset.k); };
   setInterval(() => { if (Object.keys(B).length) desenha(); }, 1500);
 })();
