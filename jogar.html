@@ -378,7 +378,7 @@ dialog::backdrop{background:rgb(0 0 0/.35)}
 @media (max-width:820px){.pvg{grid-template-columns:repeat(3,minmax(0,1fr))}.pvm img{max-height:52px}#campo.previa{height:auto;min-height:420px}#campo.previa .lado{position:static;padding:40px 10px 10px!important}#campo.previa>div:nth-child(2){position:static;display:grid;gap:12px;padding-bottom:50px}}
 /* várias batalhas (arena-lado.js): abas em cima e, em tela larga, as outras batalhas num painel ao lado */
 .bt-abas{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}.bt-abas .bt-x{margin-left:2px;padding:2px;border-radius:99px;opacity:.7}.bt-abas .bt-x:hover{opacity:1;background:rgb(127 127 127/.3)}
-.bt-volta{display:grid;gap:8px;margin-bottom:12px}.bt-volta[hidden]{display:none}.bt-volta button{justify-content:center;gap:8px}.bt-volta em{font-style:normal;color:#ff4d6d;font-weight:800}.bt-abas[hidden]{display:none}
+.bt-volta{display:grid;gap:8px;margin-bottom:12px}.bt-volta[hidden]{display:none}.bt-volta button{justify-content:center;gap:8px}.bt-v{display:flex;gap:8px}.bt-v [data-k]{flex:1;min-width:0}.bt-volta em{font-style:normal;color:#ff4d6d;font-weight:800}.bt-abas[hidden]{display:none}
 .bt-abas button{display:flex;align-items:center;gap:6px;flex:none;max-width:260px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--chip);color:inherit;font:600 12.5px/1 inherit;cursor:pointer}
 .bt-abas button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bt-abas button[aria-selected=true]{background:var(--sel-bg,#ffd60a);color:var(--sel-ink,#121212);border-color:var(--amar,#ffd60a)}
 .bt-abas em,.bt-mini.vez small{font-style:normal;color:#ff4d6d;font-weight:800}.bt-abas button.vez{border-color:#ff4d6d}.bt-abas em{font-size:11px}
@@ -1865,7 +1865,7 @@ porHash();addEventListener('hashchange',porHash);
 <script>window.SDCena = !!document.getElementById("campo")</script>
 <script src="arena-fx.js?v=6"></script>
 <script src="arena-sd.js?v=18"></script>
-<script src="arena-lado.js?v=2"></script>
+<script src="arena-lado.js?v=3"></script>
 <script src="arena-plus.js?v=9"></script>
 <script>
 /* PC: a tela de batalha cabe na janela sem rolar (só a coluna da direita rola); a cena fica o maior possível, nunca menor que 640×360 (tamanho original do Showdown) */
