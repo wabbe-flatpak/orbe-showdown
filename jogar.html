@@ -1754,14 +1754,14 @@ function batalha(sala,linhas){let b=B[sala];if(!b){b=B[sala]={sala,eu:'',jog:{},
     if(!b.timerAuto&&b.req.side&&!b.fim&&localStorage.getItem('orbe-autotimer')==='1'){b.timerAuto=true;enviar(sala,'/timer on')}}break;
    case 'teampreview':lg('Escolha a ordem do time','r');break;
    case 'poke':(b.prev=b.prev||{})[p[2]]=(b.prev[p[2]]||[]).concat(p[3].split(',')[0]);break;
-   case 'switch':case 'drag':case 'replace':{const pos=p[2].slice(0,3).replace(':','');b.ativos[pos]={nome:nomeId(p[2]),esp:p[3].split(',')[0],hp:hpDe(p[4]),tera:''};lg(`${b.jog[pos.slice(0,2)]||pos} enviou ${p[3].split(',')[0]}`);break}
+   case 'switch':case 'drag':case 'replace':{const pos=p[2].slice(0,3).replace(':','');b.ativos[pos]={nome:nomeId(p[2]),esp:p[3].split(',')[0],hp:hpDe(p[4]),tera:(b.teraDe||{})[pos.slice(0,2)+':'+nomeId(p[2])]||''};lg(`${b.jog[pos.slice(0,2)]||pos} enviou ${p[3].split(',')[0]}`);break}
    case 'detailschange':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos])b.ativos[pos].esp=p[3].split(',')[0];break}
    case '-damage':case '-heal':case '-sethp':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos]){const antes=b.ativos[pos].hp?.pct??100;b.ativos[pos].hp=hpDe(p[3]);const d=b.ativos[pos].hp.pct-antes;if(d)lg(`${nomeId(p[2])} ${d<0?'perdeu':'recuperou'} ${Math.abs(d)}%${p[4]?' ('+p[4].replace('[from] ','')+')':''}`,'c')}break}
    case 'faint':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos])b.ativos[pos].hp={pct:0,st:'fnt',txt:'0'};lg(nomeId(p[2])+' desmaiou!','r');
     if(pos.startsWith(b.eu)&&b.req?.side){const sp=b.req.side.pokemon;sp.forEach(m=>{if(nomeId(m.ident)===nomeId(p[2]))m.condition='0 fnt'});if(sp.every(m=>/ fnt$/.test(m.condition)))b.fora=true}break}
    case '-status':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos]&&b.ativos[pos].hp)b.ativos[pos].hp.st=p[3];lg(`${nomeId(p[2])}: ${p[3]}`,'c');break}
    case '-curestatus':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos]&&b.ativos[pos].hp)b.ativos[pos].hp.st='';break}
-   case '-terastallize':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos])b.ativos[pos].tera=p[3];lg(`${nomeId(p[2])} terastalizou: ${p[3]}`,'r');break}
+   case '-terastallize':{const pos=p[2].slice(0,3).replace(':','');if(b.ativos[pos])b.ativos[pos].tera=p[3];(b.teraDe=b.teraDe||{})[pos.slice(0,2)+':'+nomeId(p[2])]=p[3];lg(`${nomeId(p[2])} terastalizou: ${p[3]}`,'r');break}
    case 'move':lg(`${nomeId(p[2])} usou ${p[3]}${p[4]&&p[4]!==p[2]&&!p.includes('[spread]')?' em '+nomeId(p[4]):''}`);break;
    case '-supereffective':case '-resisted':case '-crit':case '-immune':case '-miss':case '-fail':lg(FRASE[c]+(p[2]&&c!=='-crit'?' ('+nomeId(p[2])+')':''),'c');break;
    case '-boost':case '-unboost':lg(`${nomeId(p[2])}: ${p[3]} ${c==='-boost'?'+':'-'}${p[4]}`,'c');break;
@@ -1863,7 +1863,7 @@ function porHash(){const h=location.hash.slice(1);if(!h.startsWith('times'))retu
 porHash();addEventListener('hashchange',porHash);
 </script>
 <script>window.SDCena = !!document.getElementById("campo")</script>
-<script src="arena-fx.js?v=5"></script>
+<script src="arena-fx.js?v=6"></script>
 <script src="arena-sd.js?v=18"></script>
 <script src="arena-lado.js?v=2"></script>
 <script src="arena-plus.js?v=9"></script>

@@ -15,7 +15,7 @@ const mult = s => s >= 0 ? (2 + s) / 2 : 2 / (2 - s);
 const stat = (b, L, ev, iv, nat, hp) => hp ? Math.floor((2 * b + iv + Math.floor(ev / 4)) * L / 100) + L + 10 : Math.floor((Math.floor((2 * b + iv + Math.floor(ev / 4)) * L / 100) + 5) * nat);
 const nivel = det => +((/, L(\d+)/.exec(det || '') || [])[1] || 100);
 function ef(tipo, defs) { let m = 1; for (const t of defs) { const d = (TC[id(t)] || {}).damageTaken || {}; m *= ({0: 1, 1: 2, 2: .5, 3: 0})[d[tipo] ?? 0]; } return m; }
-const tiposDe = m => m.tera ? [m.tera] : ((DEX[id(m.esp)] || {}).types || []);
+const tiposDe = m => m.tera && m.tera !== 'Stellar' ? [m.tera] : ((DEX[id(m.esp)] || {}).types || []);
 const X = b => b.x || (b.x = {vis: {}, lado: {p1: {}, p2: {}, p3: {}, p4: {}}, campo: {}, est: {p1: {ko: 0, dano: 0, maior: ['', 0]}, p2: {ko: 0, dano: 0, maior: ['', 0]}}, ultMove: {}});
 const vis = (b, s) => { const x = X(b), k = lado_(s) + ':' + nomeId(s); return x.vis[k] || (x.vis[k] = {moves: [], item: '', hab: ''}); };
 
@@ -183,21 +183,23 @@ function dano(b, eu, k, mv, alvo, tera) {
   let BP = mv.basePower || 0; if (!BP || mv.category === 'Status') return null;
   if (['eruption', 'waterspout', 'dragonenergy'].includes(mv.id)) { const [h, m] = eu.condition.split(' ')[0].split('/').map(Number); BP = Math.max(1, Math.floor(150 * h / m)); }
   const fis = mv.category === 'Physical', a = b.ativos[k] || {}, L = nivel(eu.details), it = id(eu.item);
-  let A = Math.floor(eu.stats[fis ? 'atk' : 'spa'] * mult((a.bst || {})[fis ? 'atk' : 'spa'] || 0));
-  if (it === (fis ? 'choiceband' : 'choicespecs')) A = Math.floor(A * 1.5);
-  const d = DEX[id(alvo.esp)]; if (!d) return null; const Lt = alvo.lv || 100, ds = fis ? 'def' : 'spd', bD = mult((alvo.bst || {})[ds] || 0);
+  const bA = (a.bst || {})[fis ? 'atk' : 'spa'] || 0, it15 = it === (fis ? 'choiceband' : 'choicespecs') ? 1.5 : 1;
+  const A = Math.floor(Math.floor(eu.stats[fis ? 'atk' : 'spa'] * mult(bA)) * it15), Ac = Math.floor(Math.floor(eu.stats[fis ? 'atk' : 'spa'] * mult(Math.max(bA, 0))) * it15);
+  const d = DEX[id(alvo.esp)]; if (!d) return null; const Lt = alvo.lv || 100, ds = fis ? 'def' : 'spd', bDs = (alvo.bst || {})[ds] || 0, bD = mult(bDs), bDc = mult(Math.min(bDs, 0));
   const av = !fis && id(vis(b, lado_(Object.keys(b.ativos).find(z => b.ativos[z] === alvo)) + ': ' + alvo.nome).item) === 'assaultvest' ? 1.5 : 1;
   const Dlo = Math.floor(stat(d.baseStats[ds], Lt, 0, 31, 1) * bD * av), Dhi = Math.floor(stat(d.baseStats[ds], Lt, 252, 31, 1.1) * bD * av);
+  const Dclo = Math.floor(stat(d.baseStats[ds], Lt, 0, 31, 1) * bDc * av), Dchi = Math.floor(stat(d.baseStats[ds], Lt, 252, 31, 1.1) * bDc * av);
   const Hlo = stat(d.baseStats.hp, Lt, 0, 31, 1, true), Hhi = stat(d.baseStats.hp, Lt, 252, 31, 1, true);
-  const base = D => Math.floor(Math.floor(Math.floor(2 * L / 5 + 2) * BP * A / D) / 50) + 2;
+  const base = (D, At = A) => Math.floor(Math.floor(Math.floor(2 * L / 5 + 2) * BP * At / D) / 50) + 2;
   const orig = (DEX[id(eu.details.split(',')[0])] || {}).types || [], tt = tera || eu.terastallized || '';
   let m = 1; const nAlvos = Object.keys(b.ativos).filter(z => !z.startsWith(b.eu) && b.ativos[z].hp?.st !== 'fnt').length;
   if (['allAdjacentFoes', 'allAdjacent'].includes(mv.target) && nAlvos > 1) m *= .75;
   const cl = b.clima; if (/Rain|Primordial/.test(cl)) m *= mv.type === 'Water' ? 1.5 : mv.type === 'Fire' ? .5 : 1; if (/Sun|Desolate/.test(cl)) m *= mv.type === 'Fire' ? 1.5 : mv.type === 'Water' ? .5 : 1;
   const stab = (orig.includes(mv.type) && tt === mv.type) ? 2 : (orig.includes(mv.type) || tt === mv.type) ? 1.5 : 1; m *= stab;
   const e = ef(mv.type, tiposDe(alvo)); m *= e; if (it === 'lifeorb') m *= 1.3; if (it === 'expertbelt' && e > 1) m *= 1.2;
-  if (!e) return {lo: 0, hi: 0, e};
-  return {lo: Math.floor(Math.floor(base(Dhi) * .85) * m) / Hhi * 100, hi: base(Dlo) * m / Hlo * 100, e};
+  if (!e) return {lo: 0, hi: 0, clo: 0, chi: 0, e};
+  const cb = D => Math.floor(base(D, Ac) * 1.5);
+  return {lo: Math.floor(Math.floor(base(Dhi) * .85) * m) / Hhi * 100, hi: base(Dlo) * m / Hlo * 100, clo: Math.floor(Math.floor(cb(Dchi) * .85) * m) / Hhi * 100, chi: cb(Dclo) * m / Hlo * 100, e};
 }
 const ALVO_PT = {normal: 'um alvo ao lado', any: 'qualquer alvo', adjacentFoe: 'um oponente', allAdjacentFoes: 'os dois oponentes', allAdjacent: 'todos ao lado (inclui aliado)', self: 'ele mesmo', adjacentAlly: 'o aliado', adjacentAllyOrSelf: 'ele ou o aliado', allySide: 'o seu lado', foeSide: 'o lado do oponente', all: 'o campo todo', randomNormal: 'oponente aleatório', allies: 'você e o aliado', scripted: 'quem bateu nele'};
 let DESCM = null;
@@ -209,7 +211,7 @@ function dicaGolpe(mv, m, alvos, tera) {
   const ex = [mv.priority ? `<b>Prioridade ${mv.priority > 0 ? '+' : ''}${mv.priority}</b>` : '', fl.contact ? 'faz contato' : '', fl.sound ? 'som (passa Substitute)' : '', fl.protect ? '' : (mv.category !== 'Status' || mv.target !== 'self' ? 'passa Protect' : '')].filter(Boolean);
   const ds = alvos.filter(([al]) => al).map(([al, r]) => { if (!r) return ''; const hp = al.hp?.pct ?? 100, lo = Math.round(r.lo), hi = Math.round(r.hi);
     const tag = !r.e ? 'imune' : lo >= hp ? 'KO garantido' : hi >= hp ? 'pode dar KO' : Math.ceil(hp / Math.max(hi, 1)) + ' golpes p/ KO';
-    return `<div class="dg"><span>${esc(al.nome)} <small class="soft">${hp}%</small></span><b class="${lo >= hp ? 'ko' : hi >= hp ? 'tk' : ''}">${r.e ? lo + '–' + hi + '%' : '—'}</b><small>${r.e && r.e !== 1 ? r.e + 'x · ' : ''}${tag}</small></div>`; }).join('');
+    return `<div class="dg"><span>${esc(al.nome)} <small class="soft">${hp}%</small></span><b class="${lo >= hp ? 'ko' : hi >= hp ? 'tk' : ''}">${r.e ? lo + '–' + hi + '%' : '—'}</b><small>${r.e && r.e !== 1 ? r.e + 'x · ' : ''}${tag}${r.e ? ' · crítico ' + Math.round(r.clo) + '–' + Math.round(r.chi) + '%' : ''}${al.tera ? ' · Tera ' + esc(al.tera) : ''}</small></div>`; }).join('');
   return `<div class="bh"><b>${esc(mv.name)}</b>${tc(tera && mv.type === tera ? mv.type : mv.type)}</div>
   <p style="margin:6px 0 2px;font-weight:700">${lin.join(' · ')}</p><p class="soft" style="margin:0 0 6px">Alvo: ${ALVO_PT[m.target || mv.target] || m.target || mv.target}${ex.length ? ' · ' + ex.join(' · ') : ''}</p>
   ${(DESCM || {})[id(mv.name)] ? `<p>${esc(DESCM[id(mv.name)])}</p>` : ''}${ds ? `<div class="dgs"><small class="soft">Dano estimado</small>${ds}</div>` : ''}`;
@@ -224,7 +226,7 @@ function anotar(b) {
   $$('#ctr .mvb').forEach((bt, j) => { const mv = MOV[id((a.moves[j] || {}).move)]; if (!mv) return; bt.style.setProperty('--tc', COR[mv.type] || '#777'); bt.classList.add('tipo', 'vidro'); bt.dataset.liq = '16';
     const cel = alvos.map(z => { const al = b.ativos[z], r2 = dano(b, eu, k, mv, al, tera); if (!r2) return '<td class="soft">–</td>';
       const hp = al.hp?.pct ?? 100, lo = Math.round(r2.lo), hi = Math.round(r2.hi), tag = !r2.e ? 'imune' : lo >= hp ? 'KO' : hi >= hp ? 'pode KO' : '';
-      return `<td class="${tag === 'KO' ? 'ko' : tag === 'pode KO' ? 'tk' : ''}">${r2.e ? `${lo}–${hi}%` : 'imune'}${r2.e && r2.e !== 1 ? ` <small>${r2.e}x</small>` : ''}${tag && tag !== 'imune' ? ` <small>${tag}</small>` : ''}</td>`; }).join('');
+      return `<td class="${tag === 'KO' ? 'ko' : tag === 'pode KO' ? 'tk' : ''}"${r2.e ? ` title="Crítico: ${Math.round(r2.clo)}–${Math.round(r2.chi)}%"` : ''}>${r2.e ? `${lo}–${hi}%` : 'imune'}${r2.e && r2.e !== 1 ? ` <small>${r2.e}x</small>` : ''}${tag && tag !== 'imune' ? ` <small>${tag}</small>` : ''}</td>`; }).join('');
     const curto = alvos.map(z => { const al = b.ativos[z], r2 = dano(b, eu, k, mv, al, tera); if (!r2) return ''; const hp = al.hp?.pct ?? 100, lo = Math.round(r2.lo), hi = Math.round(r2.hi);
       return `<span class="cl ${r2.e && lo >= hp ? 'ko' : r2.e && hi >= hp ? 'tk' : ''}">${esc(al.nome.slice(0, 10))} ${r2.e ? lo + '–' + hi + '%' + (lo >= hp ? ' KO' : hi >= hp ? ' KO?' : '') : 'imune'}</span>`; }).filter(Boolean).join('');
     bt.querySelector('.calc')?.remove(); if (curto) bt.insertAdjacentHTML('beforeend', `<span class="calc">${curto}</span>`);
