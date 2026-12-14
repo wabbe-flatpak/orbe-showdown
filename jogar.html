@@ -1777,7 +1777,7 @@ function batalha(sala,linhas){let b=B[sala];if(!b){b=B[sala]={sala,eu:'',jog:{},
    case 'error':lg(p.slice(2).join('|'),'r');if(/Invalid choice|Can't/.test(l)){b.escolha=[]}break;
    case 'inactive':case 'inactiveoff':b.timer=p[2];break;
    case 'c':case 'c:':{const off=c==='c:'?1:0;lg(`${p[2+off].trim()}: ${p.slice(3+off).join('|')}`,'c');break}
-   case 'deinit':delete B[sala];if(salaAtiva===sala){salaAtiva=Object.keys(B)[0]||'';if(salaAtiva)desenharBatalha();else{$$('.tbat').forEach(x=>x.classList.add('hide'));mostrar('lobby')}}return;
+   case 'noinit':case 'deinit':delete B[sala];if(salaAtiva===sala){salaAtiva=Object.keys(B)[0]||'';if(salaAtiva)desenharBatalha();else{$$('.tbat').forEach(x=>x.classList.add('hide'));mostrar('lobby')}}return;
   }}
  /* dossiê: o que já se sabe do adversário; ao terminar, a batalha fica anotada */
  if(!b.dsPedido&&window.Dossie&&Object.keys(b.jog).length>1){const op=Object.values(b.jog).find(n=>id(n)!==id(EU.nome));if(op){b.dsPedido=1;Dossie.painel(op).then(h=>{b.dsHtml=h;if(sala===salaAtiva)desenharBatalha()}).catch(()=>{})}}
