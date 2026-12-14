@@ -1086,7 +1086,7 @@ const salvarTimes=()=>localStorage.setItem('orbe-times',JSON.stringify(TIMES));
 
 /* ---------- conexão ---------- */
 let ws,challstr='',EU={nome:'',logado:false},FORMATOS=[],fmtAtual=localStorage.getItem('orbe-fmt')||'gen9doublesubers',timeAtual=+localStorage.getItem('orbe-time')||0,buscando=false;
-const B={},AUTO=new Set();let salaAtiva='';/* AUTO: salas reabertas sozinhas ao entrar (se já acabaram, a Arena sai delas) */
+const B={},AUTO=new Set(),FECH=new Set((()=>{try{return JSON.parse(localStorage.getItem('orbe-fechadas')||'[]')}catch(e){return []}})());/* FECH: partidas que você fechou no X; o site não reabre mais */let salaAtiva='';/* AUTO: salas reabertas sozinhas ao entrar (se já acabaram, a Arena sai delas) */
 function conectar(){ws=new WebSocket('wss://sim3.psim.us/showdown/websocket');
  ws.onopen=()=>{$('#dot').classList.add('on');$('#stx').textContent='conectado'};
  ws.onclose=()=>{$('#dot').classList.remove('on');$('#stx').textContent='desconectado, reconectando…';EU.logado=false;setTimeout(conectar,3000)};
@@ -1102,7 +1102,7 @@ function receber(d){let sala='';if(d[0]==='>'){const i=d.indexOf('\n');sala=d.sl
    try{EU.cfg=JSON.parse(p[5]||'{}')}catch(e){EU.cfg={}}
    $('#eu').innerHTML=(EU.avatar?`<img src="${avUrl(EU.avatar)}" alt="">`:'')+esc(nome);if(EU.logado&&!antes)perfilAplica();if(!$('#vPerfil').classList.contains('hide'))desenharPerfil();$('#eu').classList.toggle('hide',!EU.logado);if(EU.logado&&!antes&&$('#vTimes').classList.contains('hide')&&$('#vBatalha').classList.contains('hide')){mostrar('lobby')}break}
   case 'formats':lerFormatos(p.slice(2));break;
-  case 'updatesearch':{const j=JSON.parse(p[2]||'{}');buscando=!!(j.searching&&j.searching.length);for(const g in (j.games||{}))if(!B[g]){AUTO.add(g);enviar('','/join '+g)}$('#bBuscar').innerHTML='<span class="aura"></span>'+(buscando?'<span class="ti ti-x"></span>Cancelar busca':'<span class="ti ti-search"></span>Procurar partida');$('#buscaTx').textContent=buscando?'procurando oponente…':'';break}
+  case 'updatesearch':{const j=JSON.parse(p[2]||'{}');buscando=!!(j.searching&&j.searching.length);for(const g in (j.games||{}))if(!B[g]&&!FECH.has(g)){AUTO.add(g);enviar('','/join '+g)}$('#bBuscar').innerHTML='<span class="aura"></span>'+(buscando?'<span class="ti ti-x"></span>Cancelar busca':'<span class="ti ti-search"></span>Procurar partida');$('#buscaTx').textContent=buscando?'procurando oponente…':'';break}
   case 'popup':if(/replay has been (uploaded|saved)|replay\.pokemonshowdown\.com/i.test(p.slice(2).join('|'))){const u=(/https?:\/\/replay\.pokemonshowdown\.com\/[^"'\s<]+/.exec(p.slice(2).join('|'))||[])[0];if(u)ULT_REPLAY=u;break}aviso(p.slice(2).join('|').replace(/\|\|/g,'\n').replace(/<[^>]+>/g,''));break;
   case 'pm':{const m=p.slice(4).join('|');const de=p[2].trim().replace(/^[ +%@*#&~]/,'');
    if(m.startsWith('/challenge ')&&id(de)!==id(EU.nome)){DES[de]=m.slice(11).split('|')[0];desenharDesafios()}
@@ -1850,7 +1850,7 @@ function escolher(b,c){enviar(b.sala,'/choose '+c+'|'+b.req.rqid);b.escolha=Arra
 function fmtDaSala(s){return (String(s).match(/^battle-([a-z0-9]+)-/)||[])[1]||fmtAtual}
 function novaPartida(s){const f=fmtDaSala(s);if(buscando){toast('Já procurando…');return}if(prepararTime(f)){enviar('','/search '+f);toast('Procurando nova partida…')}}
 function revanche(s){const b=B[s],f=fmtDaSala(s),op=b&&Object.values(b.jog).find(n=>id(n)!==id(EU.nome));if(!op)return toast('Adversário não encontrado');if(prepararTime(f)){enviar('','/challenge '+op+', '+f);toast('Revanche enviada para '+op)}}
-function sair(s){enviar('','/leave '+s);delete B[s];salaAtiva=Object.keys(B)[0]||'';if(!salaAtiva){$$('.tbat').forEach(x=>x.classList.add('hide'));mostrar('lobby')}else desenharBatalha()}
+function sair(s){FECH.add(s);localStorage.setItem('orbe-fechadas',JSON.stringify([...FECH].slice(-50)));enviar('','/leave '+s);delete B[s];salaAtiva=Object.keys(B)[0]||'';if(!salaAtiva){$$('.tbat').forEach(x=>x.classList.add('hide'));mostrar('lobby')}else desenharBatalha()}
 $('#bTimerOn').onclick=()=>salaAtiva&&enviar(salaAtiva,'/timer on');
 $('#bReplay').onclick=()=>salaAtiva&&enviar(salaAtiva,'/savereplay');
 $('#bDesistir').onclick=()=>salaAtiva&&confirm('Desistir desta partida?')&&enviar(salaAtiva,'/forfeit');
@@ -1865,7 +1865,7 @@ porHash();addEventListener('hashchange',porHash);
 <script>window.SDCena = !!document.getElementById("campo")</script>
 <script src="arena-fx.js?v=8"></script>
 <script src="arena-sd.js?v=19"></script>
-<script src="arena-lado.js?v=4"></script>
+<script src="arena-lado.js?v=5"></script>
 <script src="arena-plus.js?v=9"></script>
 <script>
 /* PC: a tela de batalha cabe na janela sem rolar (só a coluna da direita rola); a cena fica o maior possível, nunca menor que 640×360 (tamanho original do Showdown) */

@@ -34,7 +34,7 @@
     f.src = 'sd-cena.html?v=12'; return m; }
 
   /* no lobby: aviso com atalho de volta para as partidas abertas */
-  const volta = document.createElement('div'); volta.className = 'bt-volta'; volta.hidden = true; document.getElementById('vLobby')?.prepend(volta);
+  const volta = document.createElement('div'); volta.className = 'bt-volta'; volta.hidden = true; (document.querySelector('#vLobby .lb-col[data-col="0"]') || document.getElementById('vLobby'))?.prepend(volta); /* dentro da 1ª coluna: não desmonta a grade do lobby */
   volta.onclick = e => { const x = e.target.closest('[data-x]'); if (x) { sair(x.dataset.x); return; } const b = e.target.closest('[data-k]'); if (b) { salaAtiva = b.dataset.k; mostrar('batalha'); desenharBatalha(); desenha(); } };
   function desenha() {
     const ks = Object.keys(B);
