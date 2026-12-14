@@ -31,7 +31,7 @@
     el.innerHTML = '<span class="bt-mini-c"><iframe tabindex="-1" scrolling="no" title="Batalha ao lado"></iframe></span><span class="bt-mini-t"><b></b><small></small></span>';
     const f = el.querySelector('iframe'); m = MINI[k] = {el, f, ok: false};
     f.onload = () => { const w = f.contentWindow; try { w.SD.nova(k, (LIN[k] || []).slice()); w.BattleSound.setMute(true); m.ok = true; } catch (e) {} };
-    f.src = 'sd-cena.html?v=11'; return m; }
+    f.src = 'sd-cena.html?v=12'; return m; }
 
   /* no lobby: aviso com atalho de volta para as partidas abertas */
   const volta = document.createElement('div'); volta.className = 'bt-volta'; volta.hidden = true; document.getElementById('vLobby')?.prepend(volta);

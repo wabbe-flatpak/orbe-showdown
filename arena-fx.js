@@ -146,7 +146,7 @@ function efeitos(b) {
         const o = document.createElement('i'); o.className = 'proj'; o.style.color = cor; cp.append(o); const x0 = ra.left - r0.left + ra.width / 2 - 14, y0 = ra.top - r0.top + ra.height / 2 - 14;
         o.animate([{transform: `translate(${x0}px,${y0}px) scale(.5)`, opacity: 0}, {transform: `translate(${x0}px,${y0}px) scale(.9)`, opacity: 1, offset: .25}, {transform: `translate(${x0 + dx}px,${y0 + dy}px) scale(1.6)`, opacity: .3}], {duration: 850, easing: 'cubic-bezier(.4,0,.7,1)'}).onfinish = () => o.remove(); } }
     else if (a) a.animate([{transform: 'none'}, {transform: 'translateY(-14px)'}, {transform: 'none'}], {duration: 600}); }
-  if (b.flash) { cp.classList.remove('flash'); void cp.offsetWidth; cp.classList.add('flash'); }
+  if (b.flash && !window.SDCena) { cp.classList.remove('flash'); void cp.offsetWidth; cp.classList.add('flash'); }
   b.fx = {}; b.num = {}; b.golpe = null; b.flash = 0;
 }
 
