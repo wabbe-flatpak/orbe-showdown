@@ -814,7 +814,7 @@ body.sel-aberto{overflow:hidden}
 </style>
 <link rel="stylesheet" href="tema.css?v=57">
 <link rel="stylesheet" href="tema-sinal.css?v=5" id="estilo-sinal" media="not all"><script>try{if(localStorage.getItem("orbe-estilo")==="sinal")document.getElementById("estilo-sinal").media="all"}catch(e){}</script>
-<script src="tema.js?v=20" defer></script>
+<script src="tema.js?v=21" defer></script>
 </head>
 <body>
 <header class="top"><nav class="vidro" data-liq="999">
@@ -969,7 +969,7 @@ body.sel-aberto{overflow:hidden}
 <dialog id="dlgAjuda" class="dlg-ajuda"><div class="card"><div class="aj-cab"><span class="ti ti-sparkles" style="font-size:22px;color:var(--acc)"></span><b>Como jogar</b><button class="btn sm" id="ajFecha" aria-label="Fechar"><span class="ti ti-x"></span></button></div><p class="aj-sub">Nunca jogou Pokémon Showdown? Em 1 minuto você entende o básico.</p><div class="aj-grade"><div class="aj-p" style="--i:0"><i class="n">1</i><span class="ti ti-pokeball"></span><b>O que é isto</b><p>Batalhas Pokémon online, de graça, contra pessoas reais do mundo todo. Funciona no navegador e no celular.</p></div><div class="aj-p" style="--i:1"><i class="n">2</i><span class="ti ti-dice-5"></span><b>Comece pelo Random Battle</b><p>O jogo sorteia um time pronto para você. Não precisa entender de times nem montar nada.</p></div><div class="aj-p" style="--i:2"><i class="n">3</i><span class="ti ti-hand-click"></span><b>Cada turno</b><p>Escolha um golpe ou troque de Pokémon. Os dois lados escolhem ao mesmo tempo; o mais rápido age primeiro.</p></div><div class="aj-p" style="--i:3"><i class="n">4</i><span class="ti ti-flame"></span><b>Tipos importam</b><p>Água vence Fogo, Fogo vence Planta, Planta vence Água. Golpe "super efetivo" tira o dobro. A aba Dano mostra quanto cada golpe tira.</p></div><div class="aj-p" style="--i:4"><i class="n">5</i><span class="ti ti-trophy"></span><b>Como vencer</b><p>Derrube todos os Pokémon do adversário. Cada vitória sobe seu rating; o Histórico guarda suas partidas.</p></div><div class="aj-p" style="--i:5"><i class="n">6</i><span class="ti ti-users-group"></span><b>Depois</b><p>Monte seus próprios times na aba Times e experimente Doubles (2 contra 2) e o VGC, o formato oficial.</p></div></div><div class="aj-pe"><span class="soft">Este guia fica no botão <span class="ti ti-help-circle"></span> lá em cima.</span><button class="btn" id="ajOk">Entendi</button><button class="btn-liq jogar mag" data-liq="999" id="ajRandom"><span class="ti ti-dice-5"></span>Usar Random Battle</button></div></div></dialog>
 <dialog id="dlg"><div class="card"><div id="dlgTx" style="white-space:pre-wrap"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn-liq mag" data-liq="999" onclick="dlg.close()">OK</button></div></div></dialog>
 
-<script src="liquido.js?v=5" defer></script>
+<script src="liquido.js?v=6" defer></script>
 <script>/* botões da Arena no mesmo vidro da tela inicial (Compartilhar / Ver aqui) */
 (()=>{const marca=()=>document.querySelectorAll('main.wrap :is(.btn,.btn-liq):not(.jogar):not(.a):not([data-liq])').forEach(b=>b.setAttribute('data-liq','999'));
 let p=0;new MutationObserver(()=>{if(p)return;p=requestAnimationFrame(()=>{p=0;marca()})}).observe(document.documentElement,{childList:true,subtree:true});marca()})();</script>
@@ -1863,7 +1863,7 @@ function porHash(){const h=location.hash.slice(1);if(!h.startsWith('times'))retu
 porHash();addEventListener('hashchange',porHash);
 </script>
 <script>window.SDCena = !!document.getElementById("campo")</script>
-<script src="arena-fx.js?v=6"></script>
+<script src="arena-fx.js?v=7"></script>
 <script src="arena-sd.js?v=18"></script>
 <script src="arena-lado.js?v=3"></script>
 <script src="arena-plus.js?v=9"></script>

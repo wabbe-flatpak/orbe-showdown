@@ -10,23 +10,8 @@
   const aplicaModo = () => { H.classList.toggle('lite', !ligado); H.classList.toggle('liq', ligado); H.classList.toggle('refr', ligado && temUrl) };
   aplicaModo();
 
-  /* ---------- som ---------- */
-  let ac;
-  function bloop(alto) {
-    if (!ligado || localStorage.getItem('orbe-som') === '0') return;
-    try {
-      ac = ac || new AudioContext();
-      const t = ac.currentTime, o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
-      f.type = 'lowpass'; f.frequency.value = 1800;
-      o.type = 'sine'; o2.type = 'triangle';
-      const a = alto ? 380 : 620, b = alto ? 900 : 210;
-      o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + .11);
-      o2.frequency.setValueAtTime(a * 1.5, t); o2.frequency.exponentialRampToValueAtTime(b * 1.5, t + .09);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + .18);
-      o.connect(f); o2.connect(f); f.connect(g); g.connect(ac.destination);
-      o.start(t); o2.start(t); o.stop(t + .2); o2.stop(t + .2);
-    } catch (e) {}
-  }
+  /* sem som nos botões */
+  function bloop() {}
 
   /* ---------- lente: mapa de deslocamento por tamanho ---------- */
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

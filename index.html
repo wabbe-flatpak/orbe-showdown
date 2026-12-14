@@ -2088,7 +2088,6 @@ $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()}
       <div class="cfg-t"><b>Tema<\/b><small>Automático segue o claro/escuro do aparelho.<\/small><\/div>
       <div class="cfg-seg" role="radiogroup" aria-label="Tema"><button role="radio" data-tema="auto"><i class="ti ti-device-desktop"><\/i>Automático<\/button><button role="radio" data-tema="light"><i class="ti ti-sun"><\/i>Claro<\/button><button role="radio" data-tema="dark"><i class="ti ti-moon"><\/i>Escuro<\/button><\/div>
       ${`<div class="cfg-t"><b>Idioma<\/b><small>O site inteiro, as habilidades do teambuilder e a tradução do chat.<\/small><\/div><div class="cfg-lang" role="radiogroup" aria-label="Idioma">${[['pt','Português'],['en','English'],['es','Español'],['fr','Français'],['de','Deutsch'],['it','Italiano'],['ja','日本語'],['ko','한국어'],['zh','中文']].map(([c,n]) => `<button role="radio" data-lang="${c}" lang="${c}" translate="no">${n}<\/button>`).join('')}<\/div>`}
-      ${linha('som', 'Sons dos botões', 'O “bloop” ao apertar os botões de vidro.')}
       ${document.getElementById('campo') ? `<div class="cfg-t"><b>Som da batalha<\/b><small>Vale para as batalhas e replays da Arena.<\/small><\/div>${linha('bmus', 'Música', 'A música do Showdown durante a batalha.')}${linha('bsfx', 'Efeitos sonoros', 'Golpes, gritos e sons da batalha.')}${linha('atimer', 'Ligar o timer sozinho', 'Liga o cronômetro do Showdown no começo de cada batalha sua.')}<label class="cfg-l cfg-vol"><span><b>Volume<\/b><\/span><input type="range" min="0" max="100" data-bvol aria-label="Volume da batalha"><\/label>` : ''}`;
     /* Personalização dentro das Configurações (mesmo painel do site; o Tema já fica lá em cima) */
     p.insertAdjacentHTML('beforeend', `<details class="cfg-pers"><summary class="cfg-t"><b><i class="ti ti-palette"><\/i> Personalização<\/b><small>Cor, fonte, tamanho, cantos, fundo e wallpaper.<\/small><\/summary><div class="cfg-pers-c"><\/div><button class="cfg-l cfg-reset" id="ps-reset"><span><b>Voltar ao padrão<\/b><\/span><i class="ti ti-restore"><\/i><\/button><\/details>`);
@@ -2404,23 +2403,8 @@ ${mat('0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0')} in="d" result="b"/><feOffset i
   const aplicaModo = () => { H.classList.toggle('lite', !ligado); H.classList.toggle('liq', ligado); H.classList.toggle('refr', ligado && temUrl) };
   aplicaModo();
 
-  /* ---------- som ---------- */
-  let ac;
-  function bloop(alto) {
-    if (!ligado || localStorage.getItem('orbe-som') === '0') return;
-    try {
-      ac = ac || new AudioContext();
-      const t = ac.currentTime, o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
-      f.type = 'lowpass'; f.frequency.value = 1800;
-      o.type = 'sine'; o2.type = 'triangle';
-      const a = alto ? 380 : 620, b = alto ? 900 : 210;
-      o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + .11);
-      o2.frequency.setValueAtTime(a * 1.5, t); o2.frequency.exponentialRampToValueAtTime(b * 1.5, t + .09);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + .18);
-      o.connect(f); o2.connect(f); f.connect(g); g.connect(ac.destination);
-      o.start(t); o2.start(t); o.stop(t + .2); o2.stop(t + .2);
-    } catch (e) {}
-  }
+  /* sem som nos botões */
+  function bloop() {}
 
   /* ---------- lente: mapa de deslocamento por tamanho ---------- */
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
