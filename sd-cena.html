@@ -96,18 +96,37 @@ html[data-t=dark] .ok .dl.up{color:#5dff8a}html[data-t=dark] .ok .dl.dn{color:#f
 #fimTela.on{opacity:1;pointer-events:auto}#fimTela.sai{opacity:0;pointer-events:none}
 #fimTela .raios{position:absolute;inset:-40%;opacity:0;background:repeating-conic-gradient(from 0deg,rgb(255 214 10/.16) 0 8deg,transparent 8deg 20deg);
  -webkit-mask:radial-gradient(circle,#000 10%,transparent 55%);mask:radial-gradient(circle,#000 10%,transparent 55%)}
-#fimTela.v .raios{animation:raios 1.2s .2s ease-out forwards,gira 30s linear infinite}@keyframes raios{to{opacity:1}}@keyframes gira{to{rotate:360deg}}
-#fimTela small{position:relative;font:700 9pt Manrope,sans-serif;letter-spacing:.06em;opacity:.85}
-#fimTela h1{position:relative;margin:2px 0 6px;font:800 58px/1 Unbounded,Manrope,sans-serif;letter-spacing:-.01em}
-#fimTela.v h1{color:var(--y);text-shadow:0 0 28px color-mix(in srgb,var(--y) 60%,transparent),0 3px 0 rgb(0 0 0/.35);animation:vEntra .7s cubic-bezier(.2,1.4,.4,1) both}
-#fimTela.d h1{color:#e9e6dc;text-shadow:0 3px 0 rgb(0 0 0/.5);animation:dEntra 1s cubic-bezier(.2,.7,.2,1) both}
+#fimTela.n .raios{animation:raios 1.2s .2s ease-out forwards,gira 30s linear infinite}@keyframes raios{to{opacity:1}}@keyframes gira{to{rotate:360deg}}
+#fimTela.v .raios{opacity:1;z-index:1;animation:gira 30s linear infinite}
+#fimTela small{position:relative;z-index:5;font:700 9pt Manrope,sans-serif;letter-spacing:.06em;opacity:.85}
+#fimTela h1{position:relative;z-index:5;margin:2px 0 6px;font:800 58px/1 Unbounded,Manrope,sans-serif;letter-spacing:-.01em}
+#fimTela.v h1{color:var(--y);text-shadow:0 0 28px color-mix(in srgb,var(--y) 60%,transparent),0 3px 0 rgb(0 0 0/.35)}
+#fimTela.d h1{color:#cdd6e3;text-shadow:0 0 22px rgb(110 140 185/.35),0 3px 0 rgb(0 0 0/.6)}
 #fimTela.n h1{font-size:34px;animation:dEntra .8s ease both}
-@keyframes vEntra{from{opacity:0;scale:1.8;filter:blur(6px)}}@keyframes dEntra{from{opacity:0;translate:0 -14px;letter-spacing:.2em}}
-#fimTela .info{position:relative;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;animation:dEntra .6s .5s ease both}
+@keyframes dEntra{from{opacity:0;translate:0 -14px;letter-spacing:.2em}}
+#fimTela .info{position:relative;z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#fimTela.n .info{animation:dEntra .6s .5s ease both}
 #fimTela .info span{padding:2px 9px;border-radius:999px;background:rgb(0 0 0/.55);font:800 8.5pt Manrope,sans-serif}
+#fimTela.d .info span{background:rgb(16 22 32/.75);color:#d5dde8}
 #fimTela .info .up{color:#5dff8a}#fimTela .info .dn{color:#ff7a7a}
-#fimTela .dica{margin-top:10px;font-weight:600;font-size:7.5pt;opacity:.6;letter-spacing:0;animation:dEntra .6s 1.2s ease both}
-@media (prefers-reduced-motion:reduce){#fimTela.v .raios{animation:none}.battle{transition:none}}
+#fimTela .dica{margin-top:10px;font-weight:600;font-size:7.5pt;opacity:.6;letter-spacing:0}
+#fimTela.n .dica{animation:dEntra .6s 1.2s ease both}
+/* pokébola: entra, suga a cena, balança 3 vezes; vitória trava com estrelas e abre em luz,
+   derrota trinca, fica cinza e quebra. Tudo em SVG + Web Animations (transform/opacity). */
+#fimTela.v,#fimTela.d{transition-duration:.15s}
+#fimTela .fundo{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 75% at 50% 52%,#2e2107 0,#0d0b07 78%)}
+#fimTela.d .fundo{background:radial-gradient(ellipse 80% 75% at 50% 52%,#1c2533 0,#06080c 78%)}
+#fimTela .luz{position:absolute;left:160px;top:22px;width:320px;height:320px;z-index:2;border-radius:50%;opacity:0;pointer-events:none;
+ background:radial-gradient(circle,#fff 0,color-mix(in srgb,var(--y) 80%,#fff) 20%,color-mix(in srgb,var(--y) 45%,transparent) 40%,transparent 68%)}
+#fimTela.d .luz{background:radial-gradient(circle,#eef4ff 0,#9db1cf 22%,rgb(90 112 150/.35) 44%,transparent 68%)}
+#fimTela .bola{position:absolute;left:278px;top:98px;width:84px;height:84px;z-index:3;transform-origin:50% 94%;filter:drop-shadow(0 6px 5px rgb(0 0 0/.5))}
+#fimTela .bola svg{display:block;width:100%;height:100%;overflow:visible;transition:filter .7s}
+#fimTela .bola.cinza svg{filter:grayscale(.92) brightness(.78)}
+#fimTela .cima{transform-origin:6px 50px}#fimTela .baixo,#fimTela .btn{transform-origin:50px 50px}
+#fimTela #fxp{z-index:4}
+#fimTela.ja .bola,#fimTela.ja .luz{display:none}
+#wrap.fim #oh{opacity:0;transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){#fimTela .raios{animation:none}#fimTela.n .raios{opacity:1}.battle{transition:none}}
 </style>
 </head>
 <body>
@@ -316,14 +335,14 @@ const pc = document.createElement('canvas'); pc.id = 'fxp'; pc.setAttribute('ari
 const px = pc.getContext('2d'), P = [], livres = [], bolas = new Map();
 let rafP = 0, tP = 0, kP = 1;
 const rnd = (a, b) => a + Math.random() * (b - a), pega = l => l[Math.random() * l.length | 0];
-function pPrepara() { const b = bt(); if (!b) return false; if (pc.parentNode !== b) b.append(pc);
+function pPrepara() { const b = fimEl.classList.contains('on') && !fimEl.classList.contains('n') ? fimEl : bt(); if (!b) return false; if (pc.parentNode !== b) b.append(pc);
   const k = Math.min(3, Math.min(innerWidth / 640, innerHeight / 360) * (devicePixelRatio || 1));
   if (Math.abs(k - kP) > .01 || pc.width !== Math.round(640 * k)) { kP = k; pc.width = Math.round(640 * k); pc.height = Math.round(360 * k); } return true; }
 /* círculo suave pronto (gradiente desenhado uma vez por cor) */
 function bola(cor) { if (!/^#[0-9a-f]{6}$/i.test(cor)) cor = '#ffd60a'; let c = bolas.get(cor); if (c) return c; c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   r.addColorStop(0, cor); r.addColorStop(.45, cor + '99'); r.addColorStop(1, cor + '00'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); bolas.set(cor, c); return c; }
 /* forma: 0 risco (faísca), 1 bola suave, 2 caco, 3 estrela, 4 anel */
-function solta(o) { if (P.length > 320) return; const p = livres.pop() || {}; Object.assign(p, {vx: 0, vy: 0, g: 0, ar: 0, t: 0, cresce: 0, rot: 0, vr: 0, soma: false, a: 1}, o); P.push(p); }
+function solta(o) { if (P.length > 420) return; const p = livres.pop() || {}; Object.assign(p, {vx: 0, vy: 0, g: 0, ar: 0, t: 0, cresce: 0, rot: 0, vr: 0, soma: false, a: 1}, o); P.push(p); }
 function pCiclo(now) {
   const dt = Math.min(.05, (now - tP) / 1000 || 0); tP = now;
   px.setTransform(kP, 0, 0, kP, 0, 0); px.clearRect(0, 0, 640, 360);
@@ -374,25 +393,128 @@ Battle.prototype.runMinor = function (a, ...r) { try { if (pode(this)) fxMinor(t
 Battle.prototype.runMajor = function (a, ...r) {
   try { if (this === battle && (a[0] === 'win' || a[0] === 'tie')) { const n = a[0] === 'tie' ? '' : a[1], b = this; if (b.seeking !== null) fim(n); else setTimeout(() => { if (battle === b) fim(n); }, 1100); } else if (pode(this)) fxMajor(this, a); } catch (e) {}
   return _maj.call(this, a, ...r); };
-/* tela de vitória / derrota (ou "fulano venceu" para quem assiste) */
-let fimNome = '';
+/* tela de vitória / derrota (ou "fulano venceu" para quem assiste, na versão simples) */
+const BOLA = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs>'
+  + '<radialGradient id="pbR" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#ff7474"/><stop offset=".5" stop-color="#e3222c"/><stop offset="1" stop-color="#7d0c13"/></radialGradient>'
+  + '<radialGradient id="pbW" cx="40%" cy="10%" r="95%"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#e4e4ea"/><stop offset="1" stop-color="#9c9ca8"/></radialGradient></defs>'
+  + '<g class="baixo"><path d="M4 50A46 46 0 0 0 96 50Z" fill="url(#pbW)" stroke="#141418" stroke-width="3"/><rect x="4" y="46.5" width="92" height="7" fill="#141418"/>'
+  + '<path class="trinca" d="M70 54 L66 66 L74 74 L68 86" fill="none" stroke="#141418" stroke-width="2" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>'
+  + '<g class="cima"><path d="M4 50A46 46 0 0 1 96 50Z" fill="url(#pbR)" stroke="#141418" stroke-width="3"/><rect x="4" y="46.5" width="92" height="3.5" fill="#141418"/>'
+  + '<path d="M18 33A34 34 0 0 1 42 13" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>'
+  + '<path class="trinca" d="M62 6 L56 18 L65 25 L53 36 L60 46 M56 18 L44 22 L40 32" fill="none" stroke="#141418" stroke-width="2.2" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>'
+  + '<g class="btn"><circle cx="50" cy="50" r="13.5" fill="#141418"/><circle cx="50" cy="50" r="9" fill="#f6f6f8"/>'
+  + '<circle class="bVerm" cx="50" cy="50" r="9" fill="#ff4848" opacity="0"/><circle class="bLuz" cx="50" cy="50" r="9" fill="#fff" opacity="0"/></g></svg>';
+let fimNome = '', fimTs = [];
+const fimDepois = (ms, f) => fimTs.push(setTimeout(f, ms));
+const A = (el, k, dur, delay, ease, fill) => el && el.animate(k, {duration: dur, delay: delay || 0, easing: ease || 'linear', fill: fill || 'both'});
 function fim(nome) {
   if (calmo) return; const b = battle, eu = jogando && b.nearSide ? b.nearSide.name : '', rival = b.farSide ? b.farSide.name : '';
   const tipo = !nome || !eu ? 'n' : nome === eu ? 'v' : 'd'; fimNome = eu;
   const meu = b.nearSide ? b.nearSide.pokemon : [], total = Math.max(meu.length, b.nearSide && b.nearSide.totalPokemon || 0) || 6, vivos = total - meu.filter(p => p.fainted || p.hp === 0).length;
-  clearTimeout(tZoom); const e = bt(); if (e) { e.style.transition = ''; e.style.transform = ''; e.style.transformOrigin = '50% 50%'; e.classList.add(tipo === 'd' ? 'fimD' : 'fimV'); }
+  const rapido = b.seeking !== null || quieto.matches || document.hidden;
+  clearTimeout(tZoom); clearTimeout(tCine); fimTs.forEach(clearTimeout); fimTs = []; pLimpa();
+  const e = bt(); if (e) { e.getAnimations().forEach(a => a.cancel()); e.classList.remove('cam'); e.style.transition = tipo === 'n' ? '' : 'none'; e.style.transform = ''; }
   cine.classList.add('cinema'); cine.classList.remove('perigo');
   const titulo = tipo === 'v' ? 'Vitória' : tipo === 'd' ? 'Derrota' : nome ? esc(nome) + ' venceu' : 'Empate';
   const sub = tipo === 'n' ? 'Fim de partida' : 'contra ' + esc(rival);
   const info = (tipo !== 'n' ? `<span>${vivos} de ${total} de pé</span>` : '') + (b.turn ? `<span>${b.turn} ${b.turn === 1 ? 'turno' : 'turnos'}</span>` : '') + '<span class="rt" hidden></span>';
-  fimEl.className = 'on ' + tipo;
-  fimEl.innerHTML = `<div class="raios"></div><small translate="no">${sub}</small><h1>${titulo}</h1><div class="info">${info}</div><small class="dica">Toque para ver o campo</small>`;
+  const texto = `<small translate="no">${sub}</small><h1>${titulo}</h1><div class="info">${info}</div><small class="dica">Toque para ver o campo</small>`;
+  if (tipo === 'n') { /* quem assiste: versão simples (campo desfocado, raios e o nome) */
+    if (e) { e.style.transformOrigin = '50% 50%'; e.classList.add('fimV'); }
+    fimEl.className = 'on n'; fimEl.innerHTML = '<div class="raios"></div>' + texto; ratingFim(); return; }
+  wrap.classList.add('fim');
+  fimEl.className = 'on ' + tipo + (rapido ? ' ja' : '');
+  fimEl.innerHTML = `<div class="fundo"></div>${tipo === 'v' ? '<div class="raios"></div>' : ''}<div class="luz"></div><div class="bola">${BOLA}</div>` + texto;
   ratingFim();
+  if (e) A(e, [{opacity: 0}, {opacity: 0}], rapido ? 1 : 650, rapido ? 0 : 700, 'linear', 'forwards');
+  if (!rapido) captura(e, tipo === 'v');
 }
+/* a sequência da pokébola (tempos em ms a partir do fim) */
+function captura(e, v) {
+  const q = s => fimEl.querySelector(s), bola = q('.bola'), cima = q('.cima'), baixo = q('.baixo'), btn = q('.btn'), luz = q('.luz');
+  const verm = q('.bVerm'), bLuz = q('.bLuz'), [tr1, tr2] = fimEl.querySelectorAll('.trinca'), sub = q('small'), h1 = q('h1'), inf = q('.info'), dica = q('.dica');
+  const C = [320, 140], R = [320, 182], W = [2050, 2700, 3350], TXT = v ? 4750 : 4650;
+  const cor = (getComputedStyle(document.documentElement).getPropertyValue('--y').trim() || '#ffd60a');
+  /* 1. entra girando em arco */
+  A(bola, [{transform: 'translate(330px,250px) rotate(-900deg) scale(.45)'}, {transform: 'translate(150px,-80px) rotate(-400deg) scale(.85)', offset: .5}, {transform: 'none'}], 650, 0, 'cubic-bezier(.3,.55,.35,1)');
+  /* 2. abre e suga a cena (a .battle encolhe girando até o centro da bola) */
+  A(cima, [{rotate: '0deg'}, {rotate: '-38deg'}], 160, 640, OUT);
+  A(luz, [{opacity: 0, transform: 'translateY(-42px) scale(.25)'}, {opacity: .6, transform: 'translateY(-42px) scale(.5)', offset: .4}, {opacity: 0, transform: 'translateY(-42px) scale(.35)'}], 800, 650, 'ease-out', 'none');
+  const ce = `${C[0]}px,${C[1]}px`, ceN = `-${C[0]}px,-${C[1]}px`;
+  if (e) A(e, [{transform: `translate(${ce}) rotate(0deg) scale(1) translate(${ceN})`, opacity: 1}, {opacity: 1, offset: .65}, {transform: `translate(${ce}) rotate(28deg) scale(.02) translate(${ceN})`, opacity: 0}], 650, 700, 'cubic-bezier(.6,0,.85,.35)', 'forwards');
+  A(q('.fundo'), [{opacity: 0}, {opacity: 1}], 700, 750, 'ease-in-out');
+  fimDepois(660, () => suga(C));
+  /* 3. fecha com um clarão e cai no chão quicando */
+  A(cima, [{rotate: '-38deg'}, {rotate: '0deg'}], 140, 1340, 'ease-in', 'forwards');
+  A(luz, [{opacity: 0, transform: 'translateY(-42px) scale(.2)'}, {opacity: .85, transform: 'translateY(-42px) scale(.42)', offset: .25}, {opacity: 0, transform: 'translateY(-42px) scale(.5)'}], 420, 1450, 'ease-out', 'none');
+  A(bola, [{translate: '0 0', easing: 'ease-in'}, {translate: '0 42px', offset: .48, easing: 'ease-out'}, {translate: '0 29px', offset: .66, easing: 'ease-in'}, {translate: '0 42px', offset: .82, easing: 'ease-out'}, {translate: '0 38px', offset: .91, easing: 'ease-in'}, {translate: '0 42px'}], 560, 1480);
+  /* 4. balança 3 vezes, com o botão acendendo */
+  W.forEach((t, i) => { const g = i === 2 && !v ? 1.25 : 1;
+    A(bola, [{rotate: '0deg'}, {rotate: -22 * g + 'deg', offset: .25}, {rotate: 16 * g + 'deg', offset: .55}, {rotate: -6 * g + 'deg', offset: .8}, {rotate: '0deg'}], 560, t, 'ease-in-out', 'none');
+    A(verm, [{opacity: 0}, {opacity: .9, offset: .3}, {opacity: 0}], 560, t, 'ease-in-out', 'none'); });
+  if (v) {
+    /* 5v. trava: brilho no botão, estrelas, e a bola abre em luz */
+    A(bola, [{scale: '1'}, {scale: '1.1 .92', offset: .3}, {scale: '.96 1.05', offset: .65}, {scale: '1'}], 320, 4000, 'ease-out', 'none');
+    A(bLuz, [{opacity: 0}, {opacity: 1, offset: .2}, {opacity: 0}], 600, 4000, 'ease-out', 'none');
+    fimDepois(4020, () => estrelas(R));
+    A(btn, [{transform: 'none', opacity: 1}, {transform: 'translateY(20px) scale(.9)', opacity: 0}], 500, 4650, OUT, 'forwards');
+    A(baixo, [{transform: 'none', opacity: 1}, {transform: 'translateY(26px) scale(.9)', opacity: 0}], 500, 4650, OUT, 'forwards');
+    A(cima, [{transform: 'none', opacity: 1}, {transform: 'translate(-24px,-120px) rotate(-75deg)', opacity: 0}], 650, 4650, OUT, 'forwards');
+    A(luz, [{opacity: 0, transform: 'scale(.15)'}, {opacity: 1, transform: 'scale(1.1)', offset: .3}, {opacity: .3, transform: 'scale(2.2)'}], 1200, 4650, OUT, 'forwards');
+    A(q('.raios'), [{opacity: 0}, {opacity: 1}], 1000, 4700, 'ease-out');
+    fimDepois(4660, () => explode(R, cor)); fimDepois(TXT + 350, () => cintila(cor));
+    A(h1, [{opacity: 0, transform: 'translateY(14px) scale(.25)', filter: 'blur(8px)'}, {opacity: 1, transform: 'translateY(-2px) scale(1.1)', filter: 'blur(0px)', offset: .55}, {opacity: 1, transform: 'none', filter: 'blur(0px)'}], 750, TXT, OUT);
+  } else {
+    /* 5d. trinca, perde a cor, treme e quebra; cinzas caindo */
+    A(tr1, [{strokeDashoffset: 1}, {strokeDashoffset: .5}], 260, W[1] + 300, 'ease-out');
+    A(tr1, [{strokeDashoffset: .5}, {strokeDashoffset: 0}], 300, W[2] + 250, 'ease-out', 'forwards');
+    A(tr2, [{strokeDashoffset: 1}, {strokeDashoffset: 0}], 300, W[2] + 420, 'ease-out');
+    fimDepois(W[2] + 100, () => bola.classList.add('cinza'));
+    A(bola, [0, 3, -3, 3, -2, 2, 0].map((x, i) => ({transform: `translateX(${x}px) rotate(${x * 1.4}deg)`})), 260, 3950, 'linear', 'none');
+    A(cima, [{transform: 'none', opacity: 1}, {transform: 'translate(-48px,74px) rotate(-82deg)', opacity: 0}], 900, 4200, 'cubic-bezier(.45,0,.9,.55)', 'forwards');
+    for (const g of [baixo, btn]) A(g, [{transform: 'none', opacity: 1}, {transform: 'translate(38px,58px) rotate(38deg)', opacity: 0}], 900, 4200, 'cubic-bezier(.45,0,.9,.55)', 'forwards');
+    A(luz, [{opacity: 0, transform: 'scale(.3)'}, {opacity: .4, transform: 'scale(.8)', offset: .3}, {opacity: 0, transform: 'scale(1.3)'}], 800, 4200, 'ease-out', 'none');
+    fimDepois(4210, () => quebra(R)); fimDepois(4500, cinzas);
+    A(h1, [{opacity: 0, transform: 'translateY(-34px) scaleX(1.25)'}, {opacity: 1, transform: 'translateY(5px)', offset: .62}, {opacity: 1, transform: 'translateY(-2px)', offset: .8}, {opacity: 1, transform: 'none'}], 950, TXT, 'cubic-bezier(.3,0,.3,1)');
+  }
+  /* 6. textos */
+  A(sub, [{opacity: 0, transform: 'translateY(6px)'}, {opacity: .85, transform: 'none'}], 500, TXT + 150, OUT);
+  A(inf, [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], 500, TXT + 450, OUT);
+  A(dica, [{opacity: 0}, {opacity: .6}], 600, TXT + 1100, 'ease-out');
+}
+/* partículas da tela de fim */
+function suga(c) { if (!pOk(c)) return; const [x, y] = c;
+  for (let i = 0; i < 48; i++) { const a = rnd(0, 6.283), r = rnd(170, 380), v = rnd(520, 820);
+    solta({forma: 0, x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, vx: -Math.cos(a) * v, vy: -Math.sin(a) * v, vida: r / v, tam: rnd(1.5, 3), cor: pega(['#ffffff', '#ffd0d0', '#ff5a5a']), soma: true, t: -rnd(0, .45)}); }
+  pVai(); }
+function estrelas(c) { if (!pOk(c)) return; const [x, y] = c;
+  [-2.25, -1.5708, -.89].forEach(a => solta({forma: 3, x, y: y - 26, vx: Math.cos(a) * 160, vy: Math.sin(a) * 160, g: 230, ar: .6, vida: 1.05, tam: 12, vr: 5, cor: '#ffe14a', soma: true}));
+  for (let i = 0; i < 12; i++) { const a = rnd(-3.1, 0), v = rnd(40, 140); solta({forma: 3, x, y: y - 26, vx: Math.cos(a) * v, vy: Math.sin(a) * v, ar: 2, vida: rnd(.4, .7), tam: rnd(3, 5), vr: rnd(-4, 4), cor: '#fffbe0', soma: true}); }
+  pVai(); }
+function explode(c, cor) { if (!pOk(c)) return; const [x, y] = c;
+  for (let i = 0; i < 44; i++) { const a = rnd(0, 6.283), v = rnd(250, 540); solta({forma: 0, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, g: 320, ar: 1.7, vida: rnd(.7, 1.15), tam: rnd(2, 3.4), cor: pega(['#ffffff', cor, cor, '#fff3b0']), soma: true}); }
+  for (let i = 0; i < 30; i++) { const a = rnd(-3.0, -.15), v = rnd(160, 380); solta({forma: 2, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 260, ar: 1.3, vida: rnd(1.4, 2.1), tam: rnd(3, 5.5), rot: rnd(0, 6.28), vr: rnd(-12, 12), cor: pega([cor, '#ffffff', '#ff6b6b', '#6bd0ff', cor])}); }
+  for (let i = 0; i < 16; i++) solta({forma: 3, x: x + rnd(-60, 60), y: y + rnd(-50, 20), vx: rnd(-20, 20), vy: rnd(-90, -30), ar: .5, vida: rnd(1.3, 2.1), tam: rnd(4, 8), vr: rnd(-3, 3), cor: pega(['#ffffff', cor]), soma: true, t: -rnd(0, .4)});
+  pVai(); }
+function cintila(cor) { if (!pOk([0, 0])) return;
+  for (let i = 0; i < 22; i++) solta({forma: 3, x: rnd(190, 450), y: rnd(135, 205), vy: rnd(-12, -4), vida: rnd(.6, 1), tam: rnd(4, 8), vr: rnd(-2, 2), cor: pega(['#ffffff', cor]), soma: true, t: -rnd(0, 2.4)});
+  pVai(); }
+function quebra(c) { if (!pOk(c)) return; const [x, y] = c;
+  for (let i = 0; i < 18; i++) { const a = rnd(-3.0, -.15), v = rnd(110, 300); solta({forma: 2, x: x + rnd(-14, 14), y: y + rnd(-14, 10), vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 720, ar: .6, vida: rnd(.8, 1.25), tam: rnd(2.5, 5.5), rot: rnd(0, 6.28), vr: rnd(-14, 14), cor: pega(['#8d939c', '#5b6068', '#c3c7cc', '#9a4048'])}); }
+  for (let i = 0; i < 16; i++) solta({forma: 1, x: x + rnd(-30, 30), y: y + rnd(-10, 20), vx: rnd(-34, 34), vy: rnd(-46, -12), ar: .9, vida: rnd(1.2, 1.9), tam: rnd(14, 24), cresce: rnd(26, 46), cor: pega(['#6f7a88', '#9aa4b1', '#4f5866']), a: .6, t: -rnd(0, .25)});
+  pVai(); }
+function cinzas() { if (!pOk([0, 0])) return;
+  for (let i = 0; i < 46; i++) solta({forma: 1, x: rnd(20, 620), y: rnd(-20, 120), vx: rnd(-8, 8), vy: rnd(14, 34), vida: rnd(2.6, 4.2), tam: rnd(1.4, 2.8), cor: pega(['#aeb6c2', '#d3d9e2', '#7d8696']), a: .8, t: -rnd(0, 2.6)});
+  pVai(); }
 function ratingFim() {
   const s = fimEl.querySelector('.rt'), nr = novoRating[fimNome]; if (!s || !nr) return; const d = nr[1] - nr[0];
   s.hidden = false; s.innerHTML = `${nr[0]} → ${nr[1]} <b class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : ''}${d}</b>`; }
-fimEl.onclick = () => { fimEl.classList.add('sai'); const e = bt(); if (e) e.classList.remove('fimV', 'fimD'); cine.classList.remove('cinema'); setTimeout(() => { fimEl.className = ''; fimEl.innerHTML = ''; if (e && !e.classList.contains('fimV') && !e.classList.contains('fimD')) e.style.transformOrigin = ''; }, 650); };
+fimEl.onclick = () => {
+  fimTs.forEach(clearTimeout); fimTs = []; const n = fimEl.classList.contains('n');
+  fimEl.classList.add('sai'); wrap.classList.remove('fim'); cine.classList.remove('cinema');
+  const e = bt(); if (e) { e.classList.remove('fimV', 'fimD'); e.style.transition = '';
+    if (!n) { e.getAnimations().forEach(a => a.cancel()); e.animate([{opacity: 0, transform: 'translate(16px,9px) scale(.95)'}, {opacity: 1, transform: 'none'}], {duration: 550, easing: OUT}); } }
+  setTimeout(() => { if (!fimEl.classList.contains('sai')) return; pLimpa(); fimEl.className = ''; fimEl.innerHTML = ''; if (e && !e.classList.contains('fimV')) e.style.transformOrigin = ''; }, 650); };
 /* vinheta vermelha pulsando quando o seu Pokémon está com pouca vida */
 setInterval(() => {
   const b = battle; if (!b) return; if (fimEl.classList.contains('on')) { ratingFim(); return; }
@@ -401,7 +523,7 @@ setInterval(() => {
 }, 500);
 SD.nova = (id, linhas) => { fimLimpa(); zera(); (linhas || []).forEach(lerLinha); _nova(id, linhas); };
 SD.replay = (id, linhas, l) => { fimLimpa(); zera(); info = {vs: null}; _rep(id, linhas, l); };
-function fimLimpa() { pLimpa(); fimEl.className = ''; fimEl.innerHTML = ''; cine.className = ''; clearTimeout(tZoom); const e = bt(); if (e) { e.classList.remove('fimV', 'fimD', 'cam'); e.getAnimations().forEach(a => a.cancel()); e.style.transition = ''; e.style.transform = ''; e.style.transformOrigin = ''; } }
+function fimLimpa() { fimTs.forEach(clearTimeout); fimTs = []; wrap.classList.remove('fim'); pLimpa(); fimEl.className = ''; fimEl.innerHTML = ''; cine.className = ''; clearTimeout(tZoom); const e = bt(); if (e) { e.classList.remove('fimV', 'fimD', 'cam'); e.getAnimations().forEach(a => a.cancel()); e.style.transition = ''; e.style.transform = ''; e.style.transformOrigin = ''; } }
 
 </script>
 </body>

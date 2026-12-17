@@ -5,7 +5,7 @@
 (() => {
   const campo = document.getElementById('campo'); if (!campo) return;
   const fr = document.createElement('iframe');
-  fr.className = 'sd-cena'; fr.src = 'sd-cena.html?v=19'; fr.title = 'Batalha'; fr.setAttribute('scrolling', 'no');
+  fr.className = 'sd-cena'; fr.src = 'sd-cena.html?v=20'; fr.title = 'Batalha'; fr.setAttribute('scrolling', 'no');
   campo.append(fr); campo.classList.add('sd'); window.SDCena = true;
   const LINHAS = {}; let pronto = false, mostrada = '', ladoAtual = '', logAntes = '', montagens = 0;
   const sd = () => pronto && fr.contentWindow && fr.contentWindow.SD;
@@ -54,7 +54,7 @@
   /* se os scripts do Showdown não carregaram (rede caiu), a cena fica preta: tenta de novo até 3 vezes */
   let tentou = 0;
   fr.addEventListener('load', () => { let ok = false; try { ok = !!fr.contentWindow.SD; } catch (e) {}
-    if (!ok && tentou < 3) { tentou++; setTimeout(() => { fr.src = 'sd-cena.html?v=19&t=' + tentou; }, 1500 * tentou); return; }
+    if (!ok && tentou < 3) { tentou++; setTimeout(() => { fr.src = 'sd-cena.html?v=20&t=' + tentou; }, 1500 * tentou); return; }
     pronto = true; if (salaAtiva && LINHAS[salaAtiva]) mostra(salaAtiva); });
 
   const _b = batalha;
