@@ -64,6 +64,44 @@ html[data-t=dark] .ok .dl.up{color:#5dff8a}html[data-t=dark] .ok .dl.dn{color:#f
 .ok.vez{animation:okVez 1s ease}@keyframes okVez{40%{transform:translateY(-2px)}}
 .ok.bate{animation:okBate .6s ease}@keyframes okBate{40%{opacity:.4}}
 #ohCampo{display:none} /* o Showdown já mostra clima e campo */
+
+/* ===== câmera: efeitos de tela por cima das animações do Showdown (sem som próprio) ===== */
+.battle{transition:scale .5s cubic-bezier(.2,.7,.2,1),filter .6s;will-change:scale}
+.battle.treme{animation:treme .38s cubic-bezier(.36,.07,.19,.97)}.battle.treme.forte{animation:tremeF .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes treme{20%{translate:-4px 2px}40%{translate:4px -2px}60%{translate:-3px 1px}80%{translate:2px -1px}}
+@keyframes tremeF{10%{translate:-9px 4px}25%{translate:8px -5px}40%{translate:-7px 3px}55%{translate:6px -3px}70%{translate:-3px 2px}85%{translate:2px -1px}}
+#cine{position:absolute;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#cine .vin{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,rgb(0 0 0/.42));transition:opacity .8s}
+#cine .perigo{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 70% 65% at 50% 55%,transparent 50%,rgb(200 0 30/.5));transition:opacity .8s}
+#cine.perigo .perigo{animation:perigo 1.6s ease-in-out infinite}@keyframes perigo{0%,100%{opacity:.35}50%{opacity:.85}}
+#cine .faixa{position:absolute;left:0;right:0;height:30px;background:#000;transition:translate .45s cubic-bezier(.2,.7,.2,1)}
+#cine .faixa.c{top:0;translate:0 -100%}#cine .faixa.b{bottom:0;translate:0 100%}
+#cine.cinema .faixa{translate:0 0}
+#cine .flash{position:absolute;inset:0;background:#fff;opacity:0}
+#cine .flash.vai{animation:flash .45s ease-out}@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+#cine .flash.ko{background:#000}#cine .flash.ko.vai{animation:flashKo .7s ease-out}@keyframes flashKo{0%{opacity:.55}100%{opacity:0}}
+#cine .flash.tera{background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#fff 0,var(--y) 18%,transparent 60%)}
+#cine .linhas{position:absolute;inset:-20%;opacity:0;background:repeating-conic-gradient(from 0deg at var(--fx,50%) var(--fy,50%),rgb(255 255 255/.0) 0 4deg,rgb(255 255 255/.22) 4deg 5deg)}
+#cine .linhas.vai{animation:linhas .55s ease-out}@keyframes linhas{0%{opacity:1;scale:1.25}100%{opacity:0;scale:1}}
+/* tela de vitória / derrota */
+.battle.fimV{scale:1.06;filter:blur(1.5px) brightness(.7)}.battle.fimD{scale:1.04;filter:blur(1.5px) grayscale(1) brightness(.55)}
+#fimTela{position:absolute;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;text-align:center;color:#fff;cursor:pointer;
+ font-family:Manrope,system-ui,sans-serif;opacity:0;transition:opacity .6s;pointer-events:none}
+#fimTela.on{opacity:1;pointer-events:auto}#fimTela.sai{opacity:0;pointer-events:none}
+#fimTela .raios{position:absolute;inset:-40%;opacity:0;background:repeating-conic-gradient(from 0deg,rgb(255 214 10/.16) 0 8deg,transparent 8deg 20deg);
+ -webkit-mask:radial-gradient(circle,#000 10%,transparent 55%);mask:radial-gradient(circle,#000 10%,transparent 55%)}
+#fimTela.v .raios{animation:raios 1.2s .2s ease-out forwards,gira 30s linear infinite}@keyframes raios{to{opacity:1}}@keyframes gira{to{rotate:360deg}}
+#fimTela small{position:relative;font:700 9pt Manrope,sans-serif;letter-spacing:.06em;opacity:.85}
+#fimTela h1{position:relative;margin:2px 0 6px;font:800 58px/1 Unbounded,Manrope,sans-serif;letter-spacing:-.01em}
+#fimTela.v h1{color:var(--y);text-shadow:0 0 28px color-mix(in srgb,var(--y) 60%,transparent),0 3px 0 rgb(0 0 0/.35);animation:vEntra .7s cubic-bezier(.2,1.4,.4,1) both}
+#fimTela.d h1{color:#e9e6dc;text-shadow:0 3px 0 rgb(0 0 0/.5);animation:dEntra 1s cubic-bezier(.2,.7,.2,1) both}
+#fimTela.n h1{font-size:34px;animation:dEntra .8s ease both}
+@keyframes vEntra{from{opacity:0;scale:1.8;filter:blur(6px)}}@keyframes dEntra{from{opacity:0;translate:0 -14px;letter-spacing:.2em}}
+#fimTela .info{position:relative;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;animation:dEntra .6s .5s ease both}
+#fimTela .info span{padding:2px 9px;border-radius:999px;background:rgb(0 0 0/.55);font:800 8.5pt Manrope,sans-serif}
+#fimTela .info .up{color:#5dff8a}#fimTela .info .dn{color:#ff7a7a}
+#fimTela .dica{margin-top:10px;font-weight:600;font-size:7.5pt;opacity:.6;letter-spacing:0;animation:dEntra .6s 1.2s ease both}
+@media (prefers-reduced-motion:reduce){.battle.treme,.battle.treme.forte,#cine .linhas.vai,#fimTela.v .raios{animation:none}.battle{transition:none}}
 </style>
 </head>
 <body>
@@ -177,6 +215,79 @@ SD.replay = (id, linhas, lado) => { zera(); info = {vs: null}; _rep(id, linhas, 
 SD.add = l => { lerLinha(l); _add(l); };
 /* a Arena manda o placar contra este rival */
 SD.info = o => { info = Object.assign({vs: null}, o || {}); const e = document.getElementById('ohRival'); if (e) e.dataset.k = ''; };
+
+/* ===== câmera e telas de fim =====
+   Efeitos de tela (tremor, zoom, faixas de cinema, flash) disparados no mesmo passo em que o
+   Showdown anima o golpe; as animações e os sons do Showdown continuam iguais. */
+let jogando = false, calmo = false;
+SD.jogando = v => { jogando = !!v; }; SD.calmo = () => { calmo = true; };
+const cine = document.createElement('div'); cine.id = 'cine'; cine.setAttribute('aria-hidden', 'true');
+cine.innerHTML = '<div class="vin"></div><div class="perigo"></div><div class="linhas"></div><div class="flash"></div><div class="faixa c"></div><div class="faixa b"></div>';
+const fimEl = document.createElement('div'); fimEl.id = 'fimTela';
+wrap.insertBefore(cine, oh); wrap.append(fimEl);
+const bt = () => document.querySelector('.battle');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+const pode = b => b === battle && !calmo && b.seeking === null && !document.hidden && !fimEl.classList.contains('on');
+/* centro do sprite do Pokémon, nas coordenadas da cena (640×360) */
+function centro(b, ident) {
+  try { const p = b.getPokemon(ident), el = p && p.sprite && p.sprite.$el && p.sprite.$el[0]; if (!el) return null;
+    const r = el.getBoundingClientRect(), w = wrap.getBoundingClientRect(), k = w.width / 640; if (!r.width) return null;
+    return [(r.left + r.width / 2 - w.left) / k, (r.top + r.height / 2 - w.top) / k]; } catch (e) { return null; }
+}
+const mira = c => { if (c) { cine.style.setProperty('--fx', c[0] / 6.4 + '%'); cine.style.setProperty('--fy', c[1] / 3.6 + '%'); } };
+const reAnima = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+let tZoom = 0, tCine = 0;
+function zoom(c, s, ms) { if (quieto.matches) return; const e = bt(); if (!e) return;
+  e.style.transformOrigin = c ? `${c[0]}px ${c[1]}px` : '50% 50%'; e.style.scale = s;
+  clearTimeout(tZoom); tZoom = setTimeout(() => { if (!fimEl.classList.contains('on')) e.style.scale = ''; }, ms); }
+function cinema(ms) { cine.classList.add('cinema'); clearTimeout(tCine); tCine = setTimeout(() => { if (!fimEl.classList.contains('on')) cine.classList.remove('cinema'); }, ms); }
+function treme(forte) { if (quieto.matches) return; const e = bt(); if (!e) return; e.classList.toggle('forte', !!forte); reAnima(e, 'treme'); }
+function flash(tipo) { const f = cine.querySelector('.flash'); f.className = 'flash ' + (tipo || ''); void f.offsetWidth; f.classList.add('vai'); }
+function fxMinor(b, a) {
+  const t = a[0];
+  if (t === '-crit') { const c = centro(b, a[1]); mira(c); flash(); treme(true); zoom(c, 1.12, 700); reAnima(cine.querySelector('.linhas'), 'vai'); }
+  else if (t === '-supereffective') { const c = centro(b, a[1]); treme(false); zoom(c, 1.07, 550); }
+  else if (t === '-terastallize' || t === '-mega' || t === '-primal' || t === '-zpower' || t === '-burst' || (t === '-start' && /dynamax/i.test(a[2] || ''))) {
+    const c = centro(b, a[1]); mira(c); cinema(1800); zoom(c, 1.16, 1500); flash('tera'); reAnima(cine.querySelector('.linhas'), 'vai'); }
+}
+function fxMajor(b, a) {
+  const t = a[0];
+  if (t === 'faint') { const c = centro(b, a[1]); flash('ko'); cinema(1500); zoom(c, 1.1, 1300); }
+  else if (t === 'move') { const c = centro(b, a[1]); if (c && !quieto.matches) zoom([c[0] * .5 + 160, c[1] * .5 + 90], 1.03, 900); }
+}
+const _min = Battle.prototype.runMinor, _maj = Battle.prototype.runMajor;
+Battle.prototype.runMinor = function (a, ...r) { try { if (pode(this)) fxMinor(this, a); } catch (e) {} return _min.call(this, a, ...r); };
+Battle.prototype.runMajor = function (a, ...r) {
+  try { if (this === battle && (a[0] === 'win' || a[0] === 'tie')) { const n = a[0] === 'tie' ? '' : a[1], b = this; if (b.seeking !== null) fim(n); else setTimeout(() => { if (battle === b) fim(n); }, 1100); } else if (pode(this)) fxMajor(this, a); } catch (e) {}
+  return _maj.call(this, a, ...r); };
+/* tela de vitória / derrota (ou "fulano venceu" para quem assiste) */
+let fimNome = '';
+function fim(nome) {
+  if (calmo) return; const b = battle, eu = jogando && b.nearSide ? b.nearSide.name : '', rival = b.farSide ? b.farSide.name : '';
+  const tipo = !nome || !eu ? 'n' : nome === eu ? 'v' : 'd'; fimNome = eu;
+  const meu = b.nearSide ? b.nearSide.pokemon : [], total = Math.max(meu.length, b.nearSide && b.nearSide.totalPokemon || 0) || 6, vivos = total - meu.filter(p => p.fainted || p.hp === 0).length;
+  const e = bt(); if (e) { e.style.transformOrigin = '50% 50%'; e.style.scale = ''; e.classList.add(tipo === 'd' ? 'fimD' : 'fimV'); }
+  cine.classList.add('cinema'); cine.classList.remove('perigo');
+  const titulo = tipo === 'v' ? 'Vitória' : tipo === 'd' ? 'Derrota' : nome ? esc(nome) + ' venceu' : 'Empate';
+  const sub = tipo === 'n' ? 'Fim de partida' : 'contra ' + esc(rival);
+  const info = (tipo !== 'n' ? `<span>${vivos} de ${total} de pé</span>` : '') + (b.turn ? `<span>${b.turn} ${b.turn === 1 ? 'turno' : 'turnos'}</span>` : '') + '<span class="rt" hidden></span>';
+  fimEl.className = 'on ' + tipo;
+  fimEl.innerHTML = `<div class="raios"></div><small translate="no">${sub}</small><h1>${titulo}</h1><div class="info">${info}</div><small class="dica">Toque para ver o campo</small>`;
+  ratingFim();
+}
+function ratingFim() {
+  const s = fimEl.querySelector('.rt'), nr = novoRating[fimNome]; if (!s || !nr) return; const d = nr[1] - nr[0];
+  s.hidden = false; s.innerHTML = `${nr[0]} → ${nr[1]} <b class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : ''}${d}</b>`; }
+fimEl.onclick = () => { fimEl.classList.add('sai'); const e = bt(); if (e) e.classList.remove('fimV', 'fimD'); cine.classList.remove('cinema'); setTimeout(() => { fimEl.className = ''; fimEl.innerHTML = ''; }, 600); };
+/* vinheta vermelha pulsando quando o seu Pokémon está com pouca vida */
+setInterval(() => {
+  const b = battle; if (!b) return; if (fimEl.classList.contains('on')) { ratingFim(); return; }
+  const perigo = jogando && !calmo && !b.ended && (b.nearSide && b.nearSide.active || []).some(p => p && !p.fainted && p.maxhp && p.hp > 0 && p.hp / p.maxhp <= .25);
+  cine.classList.toggle('perigo', perigo);
+}, 500);
+SD.nova = (id, linhas) => { fimLimpa(); zera(); (linhas || []).forEach(lerLinha); _nova(id, linhas); };
+SD.replay = (id, linhas, l) => { fimLimpa(); zera(); info = {vs: null}; _rep(id, linhas, l); };
+function fimLimpa() { fimEl.className = ''; fimEl.innerHTML = ''; cine.className = ''; const e = bt(); if (e) { e.classList.remove('fimV', 'fimD', 'treme', 'forte'); e.style.scale = ''; } }
 
 </script>
 </body>

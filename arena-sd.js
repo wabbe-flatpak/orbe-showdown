@@ -5,7 +5,7 @@
 (() => {
   const campo = document.getElementById('campo'); if (!campo) return;
   const fr = document.createElement('iframe');
-  fr.className = 'sd-cena'; fr.src = 'sd-cena.html?v=15'; fr.title = 'Batalha'; fr.setAttribute('scrolling', 'no');
+  fr.className = 'sd-cena'; fr.src = 'sd-cena.html?v=16'; fr.title = 'Batalha'; fr.setAttribute('scrolling', 'no');
   campo.append(fr); campo.classList.add('sd'); window.SDCena = true;
   const LINHAS = {}; let pronto = false, mostrada = '', ladoAtual = '', logAntes = '', montagens = 0;
   const sd = () => pronto && fr.contentWindow && fr.contentWindow.SD;
@@ -44,7 +44,7 @@
   const meuLado = sala => { const b = B[sala]; if (b && b.eu) return b.eu; const eu = nomeId(EU.nome || '');
     for (const l of LINHAS[sala] || []) { const p = l.split('|'); if (p[1] === 'player' && p[3] && nomeId(p[3]) === eu) return p[2]; } return ''; };
   /* monta a cena do zero já do lado certo (trocar o lado no meio da animação duplica efeitos) */
-  const mostra = sala => { const s = sd(); if (!s || !sala) return; mostrada = sala; montagens++; ladoAtual = meuLado(sala); s.lado(ladoAtual || 'p1'); s.nova(sala, LINHAS[sala] || []); logAntes = ''; placar(sala); };
+  const mostra = sala => { const s = sd(); if (!s || !sala) return; mostrada = sala; montagens++; ladoAtual = meuLado(sala); s.lado(ladoAtual || 'p1'); s.jogando && s.jogando(!!ladoAtual); s.nova(sala, LINHAS[sala] || []); logAntes = ''; placar(sala); };
   /* placar contra este rival (replays + batalhas da Arena), mostrado no cartão do rival na cena */
   const placar = sala => { const s = sd(), b = B[sala]; if (!s || !s.info || !b || !window.Dossie) return;
     const op = Object.values(b.jog).find(n => nomeId(n) !== nomeId(EU.nome || '')); if (!op) return;
@@ -54,7 +54,7 @@
   /* se os scripts do Showdown não carregaram (rede caiu), a cena fica preta: tenta de novo até 3 vezes */
   let tentou = 0;
   fr.addEventListener('load', () => { let ok = false; try { ok = !!fr.contentWindow.SD; } catch (e) {}
-    if (!ok && tentou < 3) { tentou++; setTimeout(() => { fr.src = 'sd-cena.html?v=15&t=' + tentou; }, 1500 * tentou); return; }
+    if (!ok && tentou < 3) { tentou++; setTimeout(() => { fr.src = 'sd-cena.html?v=16&t=' + tentou; }, 1500 * tentou); return; }
     pronto = true; if (salaAtiva && LINHAS[salaAtiva]) mostra(salaAtiva); });
 
   const _b = batalha;
