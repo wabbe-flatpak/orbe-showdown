@@ -10,8 +10,18 @@
 <link rel="stylesheet" href="https://play.pokemonshowdown.com/style/battle.css">
 <style>
 html,body{margin:0;padding:0;background:#000;color-scheme:dark;overflow:hidden;height:100%}
-#wrap{width:640px;height:360px;transform-origin:0 0}
-.battle{position:relative!important;top:0!important;left:0!important;width:640px;height:360px;margin:0!important}
+#wrap{width:var(--W,640px);height:360px;transform-origin:0 0}
+.battle{position:relative!important;top:0!important;left:0!important;width:var(--W,640px);height:360px;margin:0!important}
+/* tela larga (ultra wide): a cena do Showdown tem 640 de largura; com a janela mais larga, ela cresce até
+   --W, as barras dos treinadores vão para as bordas, o fundo cobre tudo e as camadas do campo
+   (sprites, barras de vida, golpes, dicas) andam --off para o meio. A camada dos flashes de tela
+   inteira (.background, logo depois do clima) não anda: ela já ocupa a largura toda. */
+html.largo .innerbattle{width:var(--W)!important}
+html.largo .innerbattle>.backdrop{left:-30px!important;width:calc(var(--W) + 60px)!important;background-size:cover!important;background-position:center!important}
+html.largo .innerbattle>.weather{width:100%!important}
+html.largo .innerbattle>div:not([class]):not(.weather + div),html.largo .innerbattle>.tooltips{position:relative;left:var(--off)}
+html.largo .innerbattle>.messagebar{margin-left:var(--off);margin-right:var(--off)}
+html.largo .innerbattle>.rightbar{left:auto!important;right:0}
 .battle-log{display:none}
 </style>
 <script>window.exports = window;</script>
@@ -88,7 +98,7 @@ html[data-t=dark] .ok .dl.up{color:#5dff8a}html[data-t=dark] .ok .dl.dn{color:#f
 @keyframes respira{50%{scale:1.012 1.032}}
 @media (prefers-reduced-motion:reduce){.battle img[src$="#parado"]{animation:none}}
 /* partículas extras (canvas único dentro da .battle, por cima dos sprites) */
-#fxp{position:absolute;left:0;top:0;width:640px;height:360px;pointer-events:none;z-index:30}
+#fxp{position:absolute;left:0;top:0;width:var(--W,640px);height:360px;pointer-events:none;z-index:30}
 /* tela de vitória / derrota */
 .battle.fimV{scale:1.06;filter:blur(1.5px) brightness(.7)}.battle.fimD{scale:1.04;filter:blur(1.5px) grayscale(1) brightness(.55)}
 #fimTela{position:absolute;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;text-align:center;color:#fff;cursor:pointer;
@@ -116,10 +126,10 @@ html[data-t=dark] .ok .dl.up{color:#5dff8a}html[data-t=dark] .ok .dl.dn{color:#f
 #fimTela.v,#fimTela.d{transition-duration:.15s}
 #fimTela .fundo{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 75% at 50% 52%,#2e2107 0,#0d0b07 78%)}
 #fimTela.d .fundo{background:radial-gradient(ellipse 80% 75% at 50% 52%,#1c2533 0,#06080c 78%)}
-#fimTela .luz{position:absolute;left:160px;top:22px;width:320px;height:320px;z-index:2;border-radius:50%;opacity:0;pointer-events:none;
+#fimTela .luz{position:absolute;left:calc(50% - 160px);top:22px;width:320px;height:320px;z-index:2;border-radius:50%;opacity:0;pointer-events:none;
  background:radial-gradient(circle,#fff 0,color-mix(in srgb,var(--y) 80%,#fff) 20%,color-mix(in srgb,var(--y) 45%,transparent) 40%,transparent 68%)}
 #fimTela.d .luz{background:radial-gradient(circle,#eef4ff 0,#9db1cf 22%,rgb(90 112 150/.35) 44%,transparent 68%)}
-#fimTela .bola{position:absolute;left:278px;top:98px;width:84px;height:84px;z-index:3;transform-origin:50% 94%;filter:drop-shadow(0 6px 5px rgb(0 0 0/.5))}
+#fimTela .bola{position:absolute;left:calc(50% - 42px);top:98px;width:84px;height:84px;z-index:3;transform-origin:50% 94%;filter:drop-shadow(0 6px 5px rgb(0 0 0/.5))}
 #fimTela .bola svg{display:block;width:100%;height:100%;overflow:visible;transition:filter .7s}
 #fimTela .bola.cinza svg{filter:grayscale(.92) brightness(.78)}
 #fimTela .cima{transform-origin:6px 50px}#fimTela .baixo,#fimTela .btn{transform-origin:50px 50px}
@@ -191,7 +201,11 @@ window.SD = {
     battle.messageShownTime = d[v]; battle.messageFadeTime = f[v]; battle.scene.updateAcceleration(); },
   estado() { return battle ? {turno: battle.turn, pausado: battle.paused, fim: !!battle.ended, total: (battle.stepQueue || []).filter(l => l.startsWith('|turn|')).length} : null; },
 };
-const escala = () => { const k = Math.min(innerWidth / 640, innerHeight / 360); wrap.style.transform = `translate(${(innerWidth - 640 * k) / 2}px,${(innerHeight - 360 * k) / 2}px) scale(${k})`; };
+/* largura lógica da cena: 640 (padrão do Showdown) até 1100 em telas largas, sempre 360 de altura */
+let LW = 640;
+const escala = () => { LW = Math.round(Math.min(1100, Math.max(640, 360 * innerWidth / Math.max(1, innerHeight))));
+  const de = document.documentElement; de.classList.toggle('largo', LW > 640); de.style.setProperty('--W', LW + 'px'); de.style.setProperty('--off', (LW - 640) / 2 + 'px');
+  const k = Math.min(innerWidth / LW, innerHeight / 360); wrap.style.transform = `translate(${(innerWidth - LW * k) / 2}px,${(innerHeight - 360 * k) / 2}px) scale(${k})`; };
 /* log da partida (texto do próprio Showdown) para a página de fora mostrar */
 window.SD.log = () => { const e = document.querySelector('.battle-log .inner') || document.querySelector('.battle-log'); return e ? e.innerHTML : ''; };
 addEventListener('resize', escala); escala(); audAplica(audLe());
@@ -225,7 +239,7 @@ function campo() {
 function posiciona(el, bar) {
   const t = document.querySelector(bar + ' .trainer'); if (!t) return;
   let fim = 0; for (const e of t.querySelectorAll('.teamicons, .teamicons *')) { const r = e.getBoundingClientRect(); if (r.height) fim = Math.max(fim, r.bottom); }
-  const w = wrap.getBoundingClientRect(), k = w.width / 640, a = t.getBoundingClientRect();
+  const w = wrap.getBoundingClientRect(), k = w.width / LW, a = t.getBoundingClientRect();
   const h = el.offsetHeight || 28, n = t.querySelector('strong');
   let y = ((n || t).getBoundingClientRect().top - w.top) / k - h - 4; // os dois lados iguais: logo acima do nome
   if (y < 2) y = ((fim || a.bottom) - w.top) / k + 4; // não cabe em cima: fica abaixo dos ícones
@@ -281,7 +295,7 @@ function centro(b, ident) {
     while (n && n !== fr) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
     return n ? [x, y] : null; } catch (e) { return null; }
 }
-const mira = c => { if (c) { cine.style.setProperty('--fx', c[0] / 6.4 + '%'); cine.style.setProperty('--fy', c[1] / 3.6 + '%'); } };
+const mira = c => { if (c) { cine.style.setProperty('--fx', c[0] / LW * 100 + '%'); cine.style.setProperty('--fy', c[1] / 3.6 + '%'); } };
 const reAnima = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 let tZoom = 0, tCine = 0, anTreme = null;
 const OUT = 'cubic-bezier(.22,1,.36,1)', INOUT = 'cubic-bezier(.65,0,.35,1)';
@@ -290,10 +304,10 @@ const OUT = 'cubic-bezier(.22,1,.36,1)', INOUT = 'cubic-bezier(.65,0,.35,1)';
 function cam(c, s, dur, ease) { const e = bt(); if (!e) return;
   e.classList.add('cam'); e.style.transition = `transform ${dur}ms ${ease},filter .6s,scale .6s`;
   if (s === 1 || !c) { e.style.transform = ''; return; }
-  const x = Math.max(0, Math.min(640, c[0])), y = Math.max(0, Math.min(360, c[1]));
+  const x = Math.max(0, Math.min(LW, c[0])), y = Math.max(0, Math.min(360, c[1]));
   e.style.transform = `translate(${(x * (1 - s)).toFixed(1)}px,${(y * (1 - s)).toFixed(1)}px) scale(${s})`; }
 function zoom(c, s, ms) { if (quieto.matches) return; const e = bt(); if (!e) return;
-  const ent = Math.min(420, ms * .45); cam(c || [320, 180], s, ent, OUT);
+  const ent = Math.min(420, ms * .45); cam(c || [LW / 2, 180], s, ent, OUT);
   clearTimeout(tZoom); tZoom = setTimeout(() => { if (!fimEl.classList.contains('on')) cam(null, 1, 700, INOUT); }, ms); }
 bt().addEventListener('transitionend', ev => { const e = ev.target; if (ev.propertyName === 'transform' && e === bt() && !e.style.transform) e.classList.remove('cam'); });
 function cinema(ms) { cine.classList.add('cinema'); clearTimeout(tCine); tCine = setTimeout(() => { if (!fimEl.classList.contains('on')) cine.classList.remove('cinema'); }, ms); }
@@ -322,7 +336,7 @@ function fxMajor(b, a) {
   const t = a[0];
   if (t === 'faint') { const c = centro(b, a[1]); flash('ko'); cinema(1500); zoom(c, 1.1, 1300); fumaca(c); }
   else if (t === 'move') { try { ultTipo = Dex.moves.get(a[2]).type || ''; } catch (e) { ultTipo = ''; }
-    const c = centro(b, a[1]); if (c && !quieto.matches) zoom([c[0] * .5 + 160, c[1] * .5 + 90], 1.03, 900); }
+    const c = centro(b, a[1]); if (c && !quieto.matches) zoom([c[0] * .5 + LW / 4, c[1] * .5 + 90], 1.03, 900); }
 }
 
 /* ===== partículas extras: somam aos efeitos do Showdown (não trocam nenhum, sem som) =====
@@ -336,8 +350,8 @@ const px = pc.getContext('2d'), P = [], livres = [], bolas = new Map();
 let rafP = 0, tP = 0, kP = 1;
 const rnd = (a, b) => a + Math.random() * (b - a), pega = l => l[Math.random() * l.length | 0];
 function pPrepara() { const b = fimEl.classList.contains('on') && !fimEl.classList.contains('n') ? fimEl : bt(); if (!b) return false; if (pc.parentNode !== b) b.append(pc);
-  const k = Math.min(3, Math.min(innerWidth / 640, innerHeight / 360) * (devicePixelRatio || 1));
-  if (Math.abs(k - kP) > .01 || pc.width !== Math.round(640 * k)) { kP = k; pc.width = Math.round(640 * k); pc.height = Math.round(360 * k); } return true; }
+  const k = Math.min(3, Math.min(innerWidth / LW, innerHeight / 360) * (devicePixelRatio || 1));
+  if (Math.abs(k - kP) > .01 || pc.width !== Math.round(LW * k)) { kP = k; pc.width = Math.round(LW * k); pc.height = Math.round(360 * k); } return true; }
 /* círculo suave pronto (gradiente desenhado uma vez por cor) */
 function bola(cor) { if (!/^#[0-9a-f]{6}$/i.test(cor)) cor = '#ffd60a'; let c = bolas.get(cor); if (c) return c; c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   r.addColorStop(0, cor); r.addColorStop(.45, cor + '99'); r.addColorStop(1, cor + '00'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); bolas.set(cor, c); return c; }
@@ -345,7 +359,7 @@ function bola(cor) { if (!/^#[0-9a-f]{6}$/i.test(cor)) cor = '#ffd60a'; let c = 
 function solta(o) { if (P.length > 420) return; const p = livres.pop() || {}; Object.assign(p, {vx: 0, vy: 0, g: 0, ar: 0, t: 0, cresce: 0, rot: 0, vr: 0, soma: false, a: 1}, o); P.push(p); }
 function pCiclo(now) {
   const dt = Math.min(.05, (now - tP) / 1000 || 0); tP = now;
-  px.setTransform(kP, 0, 0, kP, 0, 0); px.clearRect(0, 0, 640, 360);
+  px.setTransform(kP, 0, 0, kP, 0, 0); px.clearRect(0, 0, LW, 360);
   for (let i = P.length - 1; i >= 0; i--) {
     const p = P[i]; p.t += dt; if (p.t < 0) continue;
     if (p.t >= p.vida) { P[i] = P[P.length - 1]; P.pop(); livres.push(p); continue; }
@@ -362,7 +376,7 @@ function pCiclo(now) {
   }
   px.globalAlpha = 1; px.globalCompositeOperation = 'source-over';
   rafP = P.length ? requestAnimationFrame(pCiclo) : 0;
-  if (!rafP) px.clearRect(0, 0, 640, 360);
+  if (!rafP) px.clearRect(0, 0, LW, 360);
 }
 const pVai = () => { if (!rafP) { tP = performance.now(); rafP = requestAnimationFrame(pCiclo); } };
 const pOk = c => c && !quieto.matches && pPrepara();
@@ -433,7 +447,7 @@ function fim(nome) {
 function captura(e, v) {
   const q = s => fimEl.querySelector(s), bola = q('.bola'), cima = q('.cima'), baixo = q('.baixo'), btn = q('.btn'), luz = q('.luz');
   const verm = q('.bVerm'), bLuz = q('.bLuz'), [tr1, tr2] = fimEl.querySelectorAll('.trinca'), sub = q('small'), h1 = q('h1'), inf = q('.info'), dica = q('.dica');
-  const C = [320, 140], R = [320, 182], W = [2050, 2700, 3350], TXT = v ? 4750 : 4650;
+  const C = [LW / 2, 140], R = [LW / 2, 182], W = [2050, 2700, 3350], TXT = v ? 4750 : 4650;
   const cor = (getComputedStyle(document.documentElement).getPropertyValue('--y').trim() || '#ffd60a');
   /* 1. entra girando em arco */
   A(bola, [{transform: 'translate(330px,250px) rotate(-900deg) scale(.45)'}, {transform: 'translate(150px,-80px) rotate(-400deg) scale(.85)', offset: .5}, {transform: 'none'}], 650, 0, 'cubic-bezier(.3,.55,.35,1)');
@@ -497,14 +511,14 @@ function explode(c, cor) { if (!pOk(c)) return; const [x, y] = c;
   for (let i = 0; i < 16; i++) solta({forma: 3, x: x + rnd(-60, 60), y: y + rnd(-50, 20), vx: rnd(-20, 20), vy: rnd(-90, -30), ar: .5, vida: rnd(1.3, 2.1), tam: rnd(4, 8), vr: rnd(-3, 3), cor: pega(['#ffffff', cor]), soma: true, t: -rnd(0, .4)});
   pVai(); }
 function cintila(cor) { if (!pOk([0, 0])) return;
-  for (let i = 0; i < 22; i++) solta({forma: 3, x: rnd(190, 450), y: rnd(135, 205), vy: rnd(-12, -4), vida: rnd(.6, 1), tam: rnd(4, 8), vr: rnd(-2, 2), cor: pega(['#ffffff', cor]), soma: true, t: -rnd(0, 2.4)});
+  for (let i = 0; i < 22; i++) solta({forma: 3, x: rnd(LW / 2 - 130, LW / 2 + 130), y: rnd(135, 205), vy: rnd(-12, -4), vida: rnd(.6, 1), tam: rnd(4, 8), vr: rnd(-2, 2), cor: pega(['#ffffff', cor]), soma: true, t: -rnd(0, 2.4)});
   pVai(); }
 function quebra(c) { if (!pOk(c)) return; const [x, y] = c;
   for (let i = 0; i < 18; i++) { const a = rnd(-3.0, -.15), v = rnd(110, 300); solta({forma: 2, x: x + rnd(-14, 14), y: y + rnd(-14, 10), vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 720, ar: .6, vida: rnd(.8, 1.25), tam: rnd(2.5, 5.5), rot: rnd(0, 6.28), vr: rnd(-14, 14), cor: pega(['#8d939c', '#5b6068', '#c3c7cc', '#9a4048'])}); }
   for (let i = 0; i < 16; i++) solta({forma: 1, x: x + rnd(-30, 30), y: y + rnd(-10, 20), vx: rnd(-34, 34), vy: rnd(-46, -12), ar: .9, vida: rnd(1.2, 1.9), tam: rnd(14, 24), cresce: rnd(26, 46), cor: pega(['#6f7a88', '#9aa4b1', '#4f5866']), a: .6, t: -rnd(0, .25)});
   pVai(); }
 function cinzas() { if (!pOk([0, 0])) return;
-  for (let i = 0; i < 46; i++) solta({forma: 1, x: rnd(20, 620), y: rnd(-20, 120), vx: rnd(-8, 8), vy: rnd(14, 34), vida: rnd(2.6, 4.2), tam: rnd(1.4, 2.8), cor: pega(['#aeb6c2', '#d3d9e2', '#7d8696']), a: .8, t: -rnd(0, 2.6)});
+  for (let i = 0; i < 46; i++) solta({forma: 1, x: rnd(20, LW - 20), y: rnd(-20, 120), vx: rnd(-8, 8), vy: rnd(14, 34), vida: rnd(2.6, 4.2), tam: rnd(1.4, 2.8), cor: pega(['#aeb6c2', '#d3d9e2', '#7d8696']), a: .8, t: -rnd(0, 2.6)});
   pVai(); }
 function ratingFim() {
   const s = fimEl.querySelector('.rt'), nr = novoRating[fimNome]; if (!s || !nr) return; const d = nr[1] - nr[0];
