@@ -268,10 +268,19 @@ function hud() {
 }
 setInterval(hud, 300);
 const _nova = SD.nova, _add = SD.add, _rep = SD.replay;
-const zera = () => { novoRating = {}; ultHud = {}; vencedor = ''; turnoAnt = 0; document.getElementById('ohCampo').innerHTML = ''; for (const id of ['ohEu', 'ohRival']) { const e = document.getElementById(id); e.dataset.k = ''; e.className = 'ok'; } };
+const zera = () => { meuTime = null; novoRating = {}; ultHud = {}; vencedor = ''; turnoAnt = 0; document.getElementById('ohCampo').innerHTML = ''; for (const id of ['ohEu', 'ohRival']) { const e = document.getElementById(id); e.dataset.k = ''; e.className = 'ok'; } };
 SD.nova = (id, linhas) => { zera(); (linhas || []).forEach(lerLinha); _nova(id, linhas); };
 SD.replay = (id, linhas, lado) => { zera(); info = {vs: null}; _rep(id, linhas, lado); };
 SD.add = l => { lerLinha(l); _add(l); };
+/* a Arena manda o time do "request" do servidor: com ele a dica do próprio Showdown mostra os status
+   completos dos seus Pokémon (como no site oficial), não só o que o rival vê */
+let meuTime = null;
+SD.meu = p => { meuTime = Array.isArray(p) ? p.map(x => Object.assign({}, x)) : null; if (!meuTime) return;
+  /* igual ao cliente oficial: lê nível/gênero/forma e o HP ("249/249 par") de cada um */
+  if (battle) for (const x of meuTime) try { battle.parseDetails(x.ident.slice(4), x.ident, x.details, x); battle.parseHealth(x.condition, x); } catch (e) {}
+  if (battle) battle.myPokemon = meuTime; };
+const _tt = BattleTooltips.prototype.showTooltip;
+BattleTooltips.prototype.showTooltip = function (el) { try { if (meuTime && this.battle === battle) this.battle.myPokemon = meuTime; } catch (e) {} return _tt.call(this, el); };
 /* a Arena manda o placar contra este rival */
 SD.info = o => { info = Object.assign({vs: null}, o || {}); const e = document.getElementById('ohRival'); if (e) e.dataset.k = ''; };
 

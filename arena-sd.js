@@ -5,7 +5,7 @@
 (() => {
   const campo = document.getElementById('campo'); if (!campo) return;
   const fr = document.createElement('iframe');
-  fr.className = 'sd-cena'; fr.src = 'sd-cena.html?v=21'; fr.title = 'Batalha'; fr.setAttribute('scrolling', 'no');
+  fr.className = 'sd-cena'; fr.src = 'sd-cena.html?v=22'; fr.title = 'Batalha'; fr.setAttribute('scrolling', 'no');
   campo.append(fr); campo.classList.add('sd'); window.SDCena = true;
   const LINHAS = {}; let pronto = false, mostrada = '', ladoAtual = '', logAntes = '', montagens = 0;
   const sd = () => pronto && fr.contentWindow && fr.contentWindow.SD;
@@ -44,7 +44,9 @@
   const meuLado = sala => { const b = B[sala]; if (b && b.eu) return b.eu; const eu = nomeId(EU.nome || '');
     for (const l of LINHAS[sala] || []) { const p = l.split('|'); if (p[1] === 'player' && p[3] && nomeId(p[3]) === eu) return p[2]; } return ''; };
   /* monta a cena do zero já do lado certo (trocar o lado no meio da animação duplica efeitos) */
-  const mostra = sala => { const s = sd(); if (!s || !sala) return; mostrada = sala; montagens++; ladoAtual = meuLado(sala); s.lado(ladoAtual || 'p1'); s.jogando && s.jogando(!!ladoAtual); s.nova(sala, LINHAS[sala] || []); logAntes = ''; placar(sala); };
+  const mostra = sala => { const s = sd(); if (!s || !sala) return; mostrada = sala; montagens++; ladoAtual = meuLado(sala); s.lado(ladoAtual || 'p1'); s.jogando && s.jogando(!!ladoAtual); s.nova(sala, LINHAS[sala] || []); logAntes = ''; placar(sala); meuReq(sala); };
+  /* status completos do meu time (do pedido do servidor) para a dica do Showdown na cena */
+  const meuReq = sala => { const s = sd(), b = B[sala]; if (s && s.meu && mostrada === sala && b && b.req && b.req.side) s.meu(b.req.side.pokemon); };
   /* placar contra este rival (replays + batalhas da Arena), mostrado no cartão do rival na cena */
   const placar = sala => { const s = sd(), b = B[sala]; if (!s || !s.info || !b || !window.Dossie) return;
     const op = Object.values(b.jog).find(n => nomeId(n) !== nomeId(EU.nome || '')); if (!op) return;
@@ -54,14 +56,14 @@
   /* se os scripts do Showdown não carregaram (rede caiu), a cena fica preta: tenta de novo até 3 vezes */
   let tentou = 0;
   fr.addEventListener('load', () => { let ok = false; try { ok = !!fr.contentWindow.SD; } catch (e) {}
-    if (!ok && tentou < 3) { tentou++; setTimeout(() => { fr.src = 'sd-cena.html?v=21&t=' + tentou; }, 1500 * tentou); return; }
+    if (!ok && tentou < 3) { tentou++; setTimeout(() => { fr.src = 'sd-cena.html?v=22&t=' + tentou; }, 1500 * tentou); return; }
     pronto = true; if (salaAtiva && LINHAS[salaAtiva]) mostra(salaAtiva); });
 
   const _b = batalha;
   batalha = function (sala, linhas) {
     const L = LINHAS[sala] || (LINHAS[sala] = []), novas = [];
     for (const l of linhas) { const c = l.split('|')[1]; if (!l || c === 'request' || c === undefined) continue; L.push(l); novas.push(l); }
-    const m0 = montagens; _b(sala, linhas); if (sala === salaAtiva) setTimeout(() => placar(sala), 0);
+    const m0 = montagens; _b(sala, linhas); if (sala === salaAtiva) setTimeout(() => { placar(sala); if (linhas.some(l => l.startsWith('|request|'))) meuReq(sala); }, 0);
     if (montagens !== m0) return; // a cena acabou de ser montada com estas linhas; não repetir
     if (linhas.some(l => l.startsWith('|deinit'))) { delete LINHAS[sala]; if (mostrada === sala) mostrada = ''; return; }
     if (sala !== salaAtiva) return;

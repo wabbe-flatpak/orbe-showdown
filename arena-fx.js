@@ -217,7 +217,7 @@ function dicaGolpe(mv, m, alvos, tera) {
   const ds = alvos.filter(([al]) => al).map(([al, r]) => { if (!r) return ''; const hp = al.hp?.pct ?? 100, lo = Math.round(r.lo), hi = Math.round(r.hi);
     const tag = !r.e ? 'imune' : lo >= hp ? 'KO garantido' : hi >= hp ? 'pode dar KO' : Math.ceil(hp / Math.max(hi, 1)) + ' golpes p/ KO';
     return `<div class="dg"><span>${esc(al.nome)} <small class="soft">${hp}%</small></span><b class="${lo >= hp ? 'ko' : hi >= hp ? 'tk' : ''}">${r.e ? lo + '–' + hi + '%' : '—'}</b><small>${r.e && r.e !== 1 ? r.e + 'x · ' : ''}${tag}${r.e ? ' · crítico ' + Math.round(r.clo) + '–' + Math.round(r.chi) + '%' : ''}${al.tera ? ' · Tera ' + esc(al.tera) : ''}</small></div>`; }).join('');
-  return `<div class="bh"><b>${esc(mv.name)}</b>${tc(tera && mv.type === tera ? mv.type : mv.type)}</div>
+  return `<div class="bh"><b>${esc(mv.name)}</b><span class="bhc"><img class="cat" src="https://play.pokemonshowdown.com/sprites/categories/${mv.category}.png" alt="${mv.category === 'Physical' ? 'Físico' : mv.category === 'Special' ? 'Especial' : 'Status'}" title="${mv.category === 'Physical' ? 'Físico' : mv.category === 'Special' ? 'Especial' : 'Status'}">${tc(tera && mv.type === tera ? mv.type : mv.type)}</span></div>
   <p style="margin:6px 0 2px;font-weight:700">${lin.join(' · ')}</p><p class="soft" style="margin:0 0 6px">Alvo: ${ALVO_PT[m.target || mv.target] || m.target || mv.target}${ex.length ? ' · ' + ex.join(' · ') : ''}</p>
   ${(DESCM || {})[id(mv.name)] ? `<p>${esc(DESCM[id(mv.name)])}</p>` : ''}${ds ? `<div class="dgs"><small class="soft">Dano estimado</small>${ds}</div>` : ''}`;
 }
