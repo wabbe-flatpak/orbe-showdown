@@ -83,7 +83,7 @@ dialog.otv::backdrop{background:rgb(4 4 8/.82);backdrop-filter:blur(6px)}
     Object.assign(TV, {sala, L: [], pronto: false, lado: 'p1', jog: {}, rat: {}, turno: 0, fim: ''});
     q('#tvFeed').innerHTML = ''; q('#tvChat').innerHTML = ''; q('#tvFmt').textContent = ''; q('#tvVs').innerHTML = ''; q('#tvSt').textContent = 'Entrando na sala…';
     q('#tvExt').href = 'https://play.pokemonshowdown.com/' + sala;
-    const f = q('#tvF'); f.onload = () => { TV.pronto = true; if (TV.L.length) monta(); }; f.src = 'sd-cena.html?v=23';
+    const f = q('#tvF'); f.onload = () => { TV.pronto = true; if (TV.L.length) monta(); }; f.src = 'sd-cena.html?v=24';
     podeEscrever(); if (typeof trPinta === 'function') trPinta(); dlg.showModal(); enviar('', '/join ' + sala);
   };
   function sai() { if (!TV.sala) return; try { enviar(TV.sala, '/leave'); } catch (e) {} TV.sala = ''; TV.pronto = false; q('#tvF').src = 'about:blank'; }

@@ -18,6 +18,7 @@ html,body{margin:0;padding:0;background:#000;color-scheme:dark;overflow:hidden;h
    inteira (.background, logo depois do clima) não anda: ela já ocupa a largura toda. */
 html.largo .innerbattle{width:var(--W)!important}
 html.largo .innerbattle>.backdrop{left:-30px!important;width:calc(var(--W) + 60px)!important;background-size:cover!important;background-position:center!important}
+html.largo .turn{margin-left:calc(-1 * var(--off))} /* contador de turno no canto, colado na barra da esquerda (como no original) */
 html.largo .innerbattle>.weather{width:100%!important;background-size:calc(700px * var(--wx,1)) 500px!important} /* clima, terreno e salas (Trick Room) são imagens de 700×500 sem repetir: estica só na largura, altura igual à original */
 html.largo .innerbattle>div:not([class]):not(.weather + div),html.largo .innerbattle>.tooltips{position:relative;left:var(--off)}
 html.largo .innerbattle>.messagebar{margin-left:var(--off);margin-right:var(--off)}
