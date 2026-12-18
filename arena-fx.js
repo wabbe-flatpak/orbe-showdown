@@ -180,7 +180,12 @@ function painel(b) {
 
 /* ---------- calculadora de dano nos botões de golpe ---------- */
 function dano(b, eu, k, mv, alvo, tera) {
-  let BP = mv.basePower || 0; if (!BP || mv.category === 'Status') return null;
+  let BP = mv.basePower || 0; if (mv.category === 'Status') return null;
+  /* golpes pelo peso: Grass Knot e Low Kick pelo peso do alvo; Heavy Slam e Heat Crash pela razão entre os pesos */
+  const peso = s => (DEX[id(s)] || {}).weightkg || 0, mid = id(mv.name);
+  if (mid === 'grassknot' || mid === 'lowkick') { const w = peso(alvo.esp); BP = !w ? 0 : w < 10 ? 20 : w < 25 ? 40 : w < 50 ? 60 : w < 100 ? 80 : w < 200 ? 100 : 120; }
+  else if (mid === 'heavyslam' || mid === 'heatcrash') { const pa = peso(eu.details.split(',')[0]), pd = peso(alvo.esp), r = pd ? pa / pd : 0; BP = !pa || !pd ? 0 : r >= 5 ? 120 : r >= 4 ? 100 : r >= 3 ? 80 : r >= 2 ? 60 : 40; }
+  if (!BP) return null;
   if (['eruption', 'waterspout', 'dragonenergy'].includes(mv.id)) { const [h, m] = eu.condition.split(' ')[0].split('/').map(Number); BP = Math.max(1, Math.floor(150 * h / m)); }
   const fis = mv.category === 'Physical', a = b.ativos[k] || {}, L = nivel(eu.details), it = id(eu.item);
   const bA = (a.bst || {})[fis ? 'atk' : 'spa'] || 0, it15 = it === (fis ? 'choiceband' : 'choicespecs') ? 1.5 : 1;
