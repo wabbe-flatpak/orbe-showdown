@@ -36,7 +36,7 @@ let REP = null;
 function verReplay(titulo, linhas, lado) {
   $('#repT').textContent = titulo; $('#repE').textContent = 'Carregando…'; const f = $('#repF');
   f.onload = () => { try { const S = f.contentWindow.SD; S.replay('arena', linhas, lado || 'p1'); REP = S; } catch (e) { $('#repE').textContent = 'Não deu para abrir o replay.'; } };
-  f.src = 'sd-cena.html?v=22'; dlg.showModal();
+  f.src = 'sd-cena.html?v=23'; dlg.showModal();
   clearInterval(dlg.tk); dlg.tk = setInterval(() => { if (!REP) return; let e; try { e = REP.estado(); } catch (x) { return; } if (!e) return;
     $('#repE').textContent = (e.fim ? 'Fim · ' : '') + (e.turno ? 'Turno ' + e.turno : 'Início') + (e.total ? ' de ' + e.total : '');
     $('#repP').innerHTML = `<span class="ti ti-player-${e.pausado || e.fim ? 'play' : 'pause'}"></span>`; }, 300);

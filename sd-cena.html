@@ -18,7 +18,7 @@ html,body{margin:0;padding:0;background:#000;color-scheme:dark;overflow:hidden;h
    inteira (.background, logo depois do clima) não anda: ela já ocupa a largura toda. */
 html.largo .innerbattle{width:var(--W)!important}
 html.largo .innerbattle>.backdrop{left:-30px!important;width:calc(var(--W) + 60px)!important;background-size:cover!important;background-position:center!important}
-html.largo .innerbattle>.weather{width:100%!important}
+html.largo .innerbattle>.weather{width:100%!important;background-size:calc(700px * var(--wx,1)) 500px!important} /* clima, terreno e salas (Trick Room) são imagens de 700×500 sem repetir: estica só na largura, altura igual à original */
 html.largo .innerbattle>div:not([class]):not(.weather + div),html.largo .innerbattle>.tooltips{position:relative;left:var(--off)}
 html.largo .innerbattle>.messagebar{margin-left:var(--off);margin-right:var(--off)}
 html.largo .innerbattle>.rightbar{left:auto!important;right:0}
@@ -204,7 +204,7 @@ window.SD = {
 /* largura lógica da cena: 640 (padrão do Showdown) até 1100 em telas largas, sempre 360 de altura */
 let LW = 640;
 const escala = () => { LW = Math.round(Math.min(1100, Math.max(640, 360 * innerWidth / Math.max(1, innerHeight))));
-  const de = document.documentElement; de.classList.toggle('largo', LW > 640); de.style.setProperty('--W', LW + 'px'); de.style.setProperty('--off', (LW - 640) / 2 + 'px');
+  const de = document.documentElement; de.classList.toggle('largo', LW > 640); de.style.setProperty('--W', LW + 'px'); de.style.setProperty('--off', (LW - 640) / 2 + 'px'); de.style.setProperty('--wx', LW / 640);
   const k = Math.min(innerWidth / LW, innerHeight / 360); wrap.style.transform = `translate(${(innerWidth - LW * k) / 2}px,${(innerHeight - 360 * k) / 2}px) scale(${k})`; };
 /* log da partida (texto do próprio Showdown) para a página de fora mostrar */
 window.SD.log = () => { const e = document.querySelector('.battle-log .inner') || document.querySelector('.battle-log'); return e ? e.innerHTML : ''; };
