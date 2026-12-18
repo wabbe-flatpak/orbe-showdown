@@ -1878,8 +1878,9 @@ porHash();addEventListener('hashchange',porHash);
   if(!fr||!c||!pc){if(fr){fr.style.width=fr.style.height=''}document.body.classList.remove('vb-fixa');return}
   if(document.body.classList.contains('vb-fixa'))scrollTo(0,0);
   const disp=innerHeight-(c.getBoundingClientRect().top+scrollY)-14-RES-12; // RES: espaço fixo reservado aos controles; não depende do que está nos controles agora
-  const w=Math.round(Math.max(640,Math.min(c.clientWidth,disp*16/9)));fr.style.width=w+'px';fr.style.height=Math.round(w*9/16)+'px';
-  document.body.classList.toggle('vb-fixa',disp*16/9>=640||w*9/16<=disp+1)}
+  /* a cena se alarga sozinha (até 1100×360, 3:1): o quadro usa a largura toda da coluna e a altura que cabe; nunca menos de 360 de altura nem mais alto que 16:9 */
+  const h=Math.round(Math.min(c.clientWidth*9/16,Math.max(360,disp))),w=Math.round(Math.min(c.clientWidth,h*1100/360));fr.style.width=w+'px';fr.style.height=h+'px';
+  document.body.classList.toggle('vb-fixa',h<=disp+1)}
  /* recalcula só quando a janela muda de tamanho ou quando se entra na tela de batalha */
  let pend=0,vbAnt=null;const agenda=()=>{if(!pend)pend=setTimeout(()=>{pend=0;cenaTam()},30)};
  addEventListener('resize',agenda);new MutationObserver(()=>{if($('#campo .sd-cena')&&!$('#campo .sd-cena').style.width)agenda()}).observe($('#campo'),{childList:true});
