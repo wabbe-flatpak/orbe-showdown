@@ -42,7 +42,7 @@ html.largo .innerbattle>.rightbar{left:auto!important;right:0}
 <script src="https://play.pokemonshowdown.com/data/teambuilder-tables.js"></script>
 <script src="https://play.pokemonshowdown.com/js/battle-tooltips.js"></script>
 <script src="https://play.pokemonshowdown.com/js/battle.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Unbounded:wght@700;800&family=Manrope:wght@600;700;800&display=swap">
 <style>
 /* Base do Showdown com detalhes do Orbe: pílulas amarelas, vidro e fontes do site.
    Segue o tema do site: html[data-t=dark] ou [data-t=light]. */
@@ -137,6 +137,39 @@ html[data-t=dark] .ok .dl.up{color:#5dff8a}html[data-t=dark] .ok .dl.dn{color:#f
 #fimTela #fxp{z-index:4}
 #fimTela.ja .bola,#fimTela.ja .luz{display:none}
 #wrap.fim #oh{opacity:0;transition:opacity .4s}
+/* acabamento da tela de fim: céu do Showdown (sol na vitória, chuva na derrota), título em Bungee (Google Fonts)
+   com brilho passando, o seu time com MVP, os dois treinadores, brilhos (fx/shine.png) e confete (canvas-confetti) */
+#fimTela .fundo::before{content:"";position:absolute;inset:0;background:url(https://play.pokemonshowdown.com/fx/weather-sunnyday.jpg) center/cover;opacity:.22;mix-blend-mode:screen}
+#fimTela.d .fundo::before{background-image:url(https://play.pokemonshowdown.com/fx/weather-raindance.jpg);background-size:700px 500px;background-repeat:repeat;opacity:.3;mix-blend-mode:normal;filter:grayscale(.5) brightness(.7);animation:chove .7s linear infinite}
+@keyframes chove{to{background-position:-60px 500px}}
+#fimTela .raios{-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 22%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 22%,transparent 100%)}
+#fimTela h1 .tt{display:inline-block;font:400 64px/1.05 Bungee,Unbounded,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-shadow:none;color:transparent;-webkit-background-clip:text;background-clip:text;
+ background-image:linear-gradient(100deg,transparent 42%,rgb(255 255 255/.95) 50%,transparent 58%),linear-gradient(180deg,#fffbe0 0%,#ffd60a 40%,#f59e0b 64%,#ffe788 100%);background-size:250% 100%,100% 100%;background-repeat:no-repeat;
+ filter:drop-shadow(0 2px 0 #b45309) drop-shadow(0 3px 0 #7c2d12) drop-shadow(0 0 20px rgb(255 196 0/.6));animation:brilhoT 3.2s 5.4s ease-in-out infinite;background-position:200% 0,0 0}
+@keyframes brilhoT{0%{background-position:200% 0,0 0}55%,100%{background-position:-100% 0,0 0}}
+#fimTela.ja h1 .tt{animation-delay:.6s}
+#fimTela.d h1 .tt{background-image:linear-gradient(180deg,#f1f5f9 0%,#cbd5e1 40%,#64748b 70%,#94a3b8 100%);background-size:100% 100%;animation:none;filter:drop-shadow(0 2px 0 #1e293b) drop-shadow(0 3px 0 #0f172a) drop-shadow(0 0 16px rgb(120 150 200/.35))}
+#fimTela .info .rt{padding:3px 11px;background:rgb(0 0 0/.65);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--y) 55%,transparent)}
+#fimTela.d .info .rt{box-shadow:inset 0 0 0 1px rgb(255 120 120/.4)}
+#fimTela .time{position:relative;z-index:5;display:flex;gap:6px;justify-content:center;margin-top:12px}
+#fimTela .pkf{position:relative;width:60px;height:64px;display:grid;place-items:end center;padding-bottom:7px;border-radius:12px;background:radial-gradient(ellipse 55% 14% at 50% 86%,rgb(0 0 0/.5),transparent 70%),rgb(255 255 255/.05);box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)}
+#fimTela .pkf img{display:block;transform-origin:50% 100%}
+#fimTela.v .pkf:not(.ko) img{animation:pulo 1.3s calc(var(--i) * .12s + 5.6s) ease-in-out infinite}#fimTela.v.ja .pkf:not(.ko) img{animation-delay:calc(var(--i) * .12s + .4s)}
+@keyframes pulo{0%,60%,100%{translate:0 0}30%{translate:0 -7px}}
+#fimTela .pkf.ko img{filter:grayscale(1) brightness(.5);opacity:.55}#fimTela .pkf.ko::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,transparent 47%,rgb(255 90 90/.55) 48% 52%,transparent 53%)}
+#fimTela.d .pkf img{filter:grayscale(.85) brightness(.7)}
+#fimTela .pkf .hp{position:absolute;left:8px;right:8px;bottom:3px;height:3px;border-radius:2px;background:rgb(255 255 255/.15);overflow:hidden}#fimTela .pkf .hp i{display:block;height:100%;background:#5dff8a}#fimTela .pkf .hp i.am{background:#ffd60a}#fimTela .pkf .hp i.vm{background:#ff5a5a}
+#fimTela .pkf.mvp{box-shadow:inset 0 0 0 1.5px var(--y),0 0 16px -2px color-mix(in srgb,var(--y) 70%,transparent);background:radial-gradient(ellipse 55% 14% at 50% 86%,rgb(0 0 0/.5),transparent 70%),color-mix(in srgb,var(--y) 16%,transparent)}
+#fimTela .pkf .coroa{position:absolute;top:-8px;left:50%;translate:-50% 0;padding:1px 6px;border-radius:999px;background:var(--y);color:#1a1200;font:800 6.5pt Manrope,sans-serif;white-space:nowrap;letter-spacing:.04em}
+#fimTela .tr{position:absolute;top:40px;width:100px;height:100px;z-index:4;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 6px 6px rgb(0 0 0/.5))}
+#fimTela .tr.eu{left:max(10px,6%)}#fimTela .tr.rv{right:max(10px,6%)}
+html.largo #fimTela .tr{top:52px;width:136px;height:136px}
+#fimTela.v .tr.rv,#fimTela.d .tr.eu{filter:grayscale(1) brightness(.45) drop-shadow(0 6px 6px rgb(0 0 0/.5));opacity:.8}
+#fimTela.v .tr.eu{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--y) 65%,transparent)) drop-shadow(0 6px 6px rgb(0 0 0/.5))}
+#fimTela .bri{position:absolute;z-index:6;width:34px;height:34px;pointer-events:none;mix-blend-mode:screen;opacity:0;animation:pisca 1.9s ease-in-out infinite;animation-delay:calc(var(--d) + 5.2s)}#fimTela.ja .bri{animation-delay:var(--d)}
+@keyframes pisca{0%,100%{opacity:0;scale:.3;rotate:0deg}45%{opacity:1;scale:1;rotate:45deg}70%{opacity:0;scale:.6;rotate:90deg}}
+#fimTela canvas.conf{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#fimTela h1 .tt,#fimTela .pkf img,#fimTela .bri,#fimTela.d .fundo::before{animation:none!important}#fimTela .bri{display:none}}
 @media (prefers-reduced-motion:reduce){#fimTela .raios{animation:none}#fimTela.n .raios{opacity:1}.battle{transition:none}}
 </style>
 </head>
@@ -212,7 +245,10 @@ const turnos = (a, b) => { a = +a || 0; b = +b || 0; if (!a && !b) return ''; if
 let info = {vs: null}, novoRating = {}, ultHud = {}, vencedor = '';
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const lerLinha = l => { const m = /^\|raw\|(.+?)'s rating: (\d+) &rarr; <strong>(\d+)<\/strong>/.exec(l); if (m) novoRating[m[1]] = [+m[2], +m[3]];
-  const w = /^\|win\|(.+)/.exec(l); if (w) vencedor = w[1]; };
+  const w = /^\|win\|(.+)/.exec(l); if (w) vencedor = w[1];
+  /* KOs por Pokémon (para o MVP da tela de fim): quem atacou por último leva o KO de quem cai do outro lado */
+  const p = l.split('|'); if (p[1] === 'move' && p[2]) ultAtac = p[2]; else if (p[1] === 'faint' && p[2] && ultAtac && ultAtac.slice(0, 2) !== p[2].slice(0, 2)) { const k = ultAtac.slice(0, 2) + ':' + ultAtac.replace(/^p\d\w?: /, ''); kos[k] = (kos[k] || 0) + 1; } };
+let ultAtac = '', kos = {};
 function campo() {
   const b = battle, box = document.getElementById('ohCampo'); if (!b || !box) return;
   const itens = [];
@@ -262,7 +298,7 @@ function hud() {
 }
 setInterval(hud, 300);
 const _nova = SD.nova, _add = SD.add, _rep = SD.replay;
-const zera = () => { meuTime = null; novoRating = {}; ultHud = {}; vencedor = ''; turnoAnt = 0; document.getElementById('ohCampo').innerHTML = ''; for (const id of ['ohEu', 'ohRival']) { const e = document.getElementById(id); e.dataset.k = ''; e.className = 'ok'; } };
+const zera = () => { meuTime = null; ultAtac = ''; kos = {}; novoRating = {}; ultHud = {}; vencedor = ''; turnoAnt = 0; document.getElementById('ohCampo').innerHTML = ''; for (const id of ['ohEu', 'ohRival']) { const e = document.getElementById(id); e.dataset.k = ''; e.className = 'ok'; } };
 SD.nova = (id, linhas) => { zera(); (linhas || []).forEach(lerLinha); _nova(id, linhas); };
 SD.replay = (id, linhas, lado) => { zera(); info = {vs: null}; _rep(id, linhas, lado); };
 SD.add = l => { lerLinha(l); _add(l); };
@@ -441,11 +477,37 @@ function fim(nome) {
     fimEl.className = 'on n'; fimEl.innerHTML = '<div class="raios"></div>' + texto; ratingFim(); return; }
   wrap.classList.add('fim');
   fimEl.className = 'on ' + tipo + (rapido ? ' ja' : '');
-  fimEl.innerHTML = `<div class="fundo"></div>${tipo === 'v' ? '<div class="raios"></div>' : ''}<div class="luz"></div><div class="bola">${BOLA}</div>` + texto;
-  ratingFim();
+  fimEl.innerHTML = `<div class="fundo"></div>${tipo === 'v' ? '<div class="raios"></div>' : ''}<div class="luz"></div><div class="bola">${BOLA}</div>` + extras(b, tipo) + `<small translate="no">${sub}</small><h1><span class="tt">${titulo}</span></h1><div class="info">${info}</div>${timeFim(b, tipo)}<small class="dica">Toque para ver o campo</small>`;
+  ratingFim(); if (tipo === 'v') confeteCarrega();
+  if (rapido && tipo === 'v') fimDepois(300, confete);
   if (e) A(e, [{opacity: 0}, {opacity: 0}], rapido ? 1 : 650, rapido ? 0 : 700, 'linear', 'forwards');
   if (!rapido) captura(e, tipo === 'v');
 }
+/* o seu time no fim: vivos coloridos com a vida, caídos em cinza; MVP = quem mais derrubou */
+function timeFim(b, tipo) {
+  const lado = b.nearSide; if (!lado || !lado.pokemon || !lado.pokemon.length) return '';
+  const id2 = lado.sideid || ('p' + (lado.n + 1)), nk = p => kos[id2 + ':' + p.name] || 0;
+  const top = Math.max(0, ...lado.pokemon.map(nk)), mvp = top > 0 ? lado.pokemon.find(p => nk(p) === top) : null;
+  return '<div class="time">' + lado.pokemon.slice(0, 6).map((p, i) => { let sp; try { sp = Dex.getSpriteData(p, true, {gen: b.gen}); } catch (e) { return ''; }
+    const k = Math.min(1, 54 / (sp.w || 96), 52 / (sp.h || 96)), ko = p.fainted || p.hp === 0, pc = p.maxhp ? Math.round(100 * p.hp / p.maxhp) : 0;
+    return `<div class="pkf${ko ? ' ko' : ''}${p === mvp ? ' mvp' : ''}" style="--i:${i}" title="${esc(p.speciesForme || p.name)}${nk(p) ? ' · ' + nk(p) + ' KO' : ''}">${p === mvp ? `<b class="coroa">MVP · ${top} KO</b>` : ''}<img src="${esc(sp.url)}" alt="" width="${Math.round((sp.w || 96) * k)}" height="${Math.round((sp.h || 96) * k)}" style="${sp.pixelated ? 'image-rendering:pixelated' : ''}">${ko ? '' : `<i class="hp"><i class="${pc <= 20 ? 'vm' : pc <= 50 ? 'am' : ''}" style="width:${pc}%"></i></i>`}</div>`; }).join('') + '</div>'; }
+/* treinadores dos dois lados e brilhos do Showdown (fx/shine.png) em volta do título */
+function extras(b, tipo) {
+  const av = s => { try { return s && s.avatar ? Dex.resolveAvatar(s.avatar) : ''; } catch (e) { return ''; } }, a1 = av(b.nearSide), a2 = av(b.farSide);
+  const bri = tipo === 'v' ? [[-150, -34, 0], [138, -40, .5], [-112, 30, 1.0], [160, 22, 1.4], [0, -62, .8]].map(([x, y, d]) => `<img class="bri" src="https://play.pokemonshowdown.com/fx/shine.png" alt="" style="left:calc(50% + ${x}px - 17px);top:calc(43% + ${y}px - 17px);--d:${d}s">`).join('') : '';
+  return '<canvas class="conf"></canvas>' + (a1 ? `<img class="tr eu" src="${esc(a1)}" alt="">` : '') + (a2 ? `<img class="tr rv" src="${esc(a2)}" alt="">` : '') + bri; }
+/* confete (canvas-confetti, MIT, pelo jsDelivr): carrega só na vitória e respeita "reduzir movimento" */
+let confInst = null;
+function confeteCarrega() { if (window.confetti || document.getElementById('libConf')) return; const s = document.createElement('script'); s.id = 'libConf'; s.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js'; document.head.append(s); }
+function confete() {
+  const b = battle, cv = fimEl.querySelector('canvas.conf'); if (!cv || quieto.matches || calmo || (b && b.seeking !== null)) return;
+  if (!window.confetti) { const s = document.getElementById('libConf'); if (s) s.addEventListener('load', confete, {once: true}); return; }
+  const y = (getComputedStyle(document.documentElement).getPropertyValue('--y').trim() || '#ffd60a'), cores = [y, '#ffffff', '#ff6b6b', '#6bd0ff', '#7dff9a', y];
+  try { confInst = confetti.create(cv, {resize: true, disableForReducedMotion: true}); } catch (e) { return; }
+  confInst({particleCount: 80, angle: 60, spread: 58, startVelocity: 52, origin: {x: 0, y: .85}, colors: cores, ticks: 260});
+  confInst({particleCount: 80, angle: 120, spread: 58, startVelocity: 52, origin: {x: 1, y: .85}, colors: cores, ticks: 260});
+  fimDepois(650, () => confInst && confInst({particleCount: 70, spread: 140, startVelocity: 30, gravity: .7, origin: {x: .5, y: .3}, colors: cores, scalar: .9, ticks: 320}));
+  fimDepois(1500, () => confInst && confInst({particleCount: 40, spread: 160, startVelocity: 22, gravity: .55, origin: {x: .5, y: .25}, colors: cores, shapes: ['star'], scalar: 1.1, ticks: 360})); }
 /* a sequência da pokébola (tempos em ms a partir do fim) */
 function captura(e, v) {
   const q = s => fimEl.querySelector(s), bola = q('.bola'), cima = q('.cima'), baixo = q('.baixo'), btn = q('.btn'), luz = q('.luz');
@@ -494,7 +556,12 @@ function captura(e, v) {
     fimDepois(4210, () => quebra(R)); fimDepois(4500, cinzas);
     A(h1, [{opacity: 0, transform: 'translateY(-34px) scaleX(1.25)'}, {opacity: 1, transform: 'translateY(5px)', offset: .62}, {opacity: 1, transform: 'translateY(-2px)', offset: .8}, {opacity: 1, transform: 'none'}], 950, TXT, 'cubic-bezier(.3,0,.3,1)');
   }
-  /* 6. textos */
+  /* 6. treinadores, time, confete */
+  const [tEu, tRv] = [q('.tr.eu'), q('.tr.rv')];
+  A(tEu, [{opacity: 0, translate: '-60px 0'}, {opacity: 1, translate: '0 0'}], 650, TXT + 250, OUT); A(tRv, [{opacity: 0, translate: '60px 0'}, {opacity: 1, translate: '0 0'}], 650, TXT + 250, OUT);
+  fimEl.querySelectorAll('.pkf').forEach((el, i) => A(el, [{opacity: 0, transform: 'translateY(18px) scale(.6)'}, {opacity: 1, transform: 'none'}], 420, TXT + 650 + i * 90, 'cubic-bezier(.3,1.6,.5,1)'));
+  if (v) fimDepois(TXT + 100, confete);
+  /* 7. textos */
   A(sub, [{opacity: 0, transform: 'translateY(6px)'}, {opacity: .85, transform: 'none'}], 500, TXT + 150, OUT);
   A(inf, [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], 500, TXT + 450, OUT);
   A(dica, [{opacity: 0}, {opacity: .6}], 600, TXT + 1100, 'ease-out');
@@ -527,7 +594,7 @@ function ratingFim() {
   const s = fimEl.querySelector('.rt'), nr = novoRating[fimNome]; if (!s || !nr) return; const d = nr[1] - nr[0];
   s.hidden = false; s.innerHTML = `${nr[0]} → ${nr[1]} <b class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : ''}${d}</b>`; }
 fimEl.onclick = () => {
-  fimTs.forEach(clearTimeout); fimTs = []; const n = fimEl.classList.contains('n');
+  fimTs.forEach(clearTimeout); fimTs = []; if (confInst) { try { confInst.reset(); } catch (e) {} confInst = null; } const n = fimEl.classList.contains('n');
   fimEl.classList.add('sai'); wrap.classList.remove('fim'); cine.classList.remove('cinema');
   const e = bt(); if (e) { e.classList.remove('fimV', 'fimD'); e.style.transition = '';
     if (!n) { e.getAnimations().forEach(a => a.cancel()); e.animate([{opacity: 0, transform: 'translate(16px,9px) scale(.95)'}, {opacity: 1, transform: 'none'}], {duration: 550, easing: OUT}); } }
@@ -540,7 +607,7 @@ setInterval(() => {
 }, 500);
 SD.nova = (id, linhas) => { fimLimpa(); zera(); (linhas || []).forEach(lerLinha); _nova(id, linhas); };
 SD.replay = (id, linhas, l) => { fimLimpa(); zera(); info = {vs: null}; _rep(id, linhas, l); };
-function fimLimpa() { fimTs.forEach(clearTimeout); fimTs = []; wrap.classList.remove('fim'); pLimpa(); fimEl.className = ''; fimEl.innerHTML = ''; cine.className = ''; clearTimeout(tZoom); const e = bt(); if (e) { e.classList.remove('fimV', 'fimD', 'cam'); e.getAnimations().forEach(a => a.cancel()); e.style.transition = ''; e.style.transform = ''; e.style.transformOrigin = ''; } }
+function fimLimpa() { fimTs.forEach(clearTimeout); fimTs = []; if (confInst) { try { confInst.reset(); } catch (e) {} confInst = null; } wrap.classList.remove('fim'); pLimpa(); fimEl.className = ''; fimEl.innerHTML = ''; cine.className = ''; clearTimeout(tZoom); const e = bt(); if (e) { e.classList.remove('fimV', 'fimD', 'cam'); e.getAnimations().forEach(a => a.cancel()); e.style.transition = ''; e.style.transform = ''; e.style.transformOrigin = ''; } }
 
 </script>
 </body>
