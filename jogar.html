@@ -717,6 +717,37 @@ body.tb-aberto{overflow:hidden}
 #mCartas .stb:hover i.add::after,#mCartas .st.arrastando .stb i.add::after{transform:translateY(-50%) scale(1.35)}
 #mCartas .st-cab span:nth-child(2)::before{content:"\2194\FE0E";margin-right:4px;display:inline-block;animation:tbPuxa 1.6s ease-in-out infinite}
 @keyframes tbPuxa{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+/* ===== bolha de editar Pokémon, versão leve: fundo sólido sem vidro nem desfoque (mais rápida),
+   caixas planas com borda fina, cor do tipo só em detalhes. Vence as camadas de vidro acima. ===== */
+.tb-veu{background:rgb(0 0 0/.55)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tb-bolha.leve{background:light-dark(#fbfbfd,#141418)!important;border:1px solid var(--line);box-shadow:0 30px 70px -25px rgb(0 0 0/.7);padding:14px!important;border-radius:24px}
+.tb-bolha.leve .tb-fecha{top:12px;right:12px;width:32px;height:32px;font-size:16px;background:var(--chip);border:1px solid var(--line)}
+#mCartas .tb-bolha.leve .slot{gap:10px!important;display:grid}
+#mCartas .tb-bolha.leve .sl-top{grid-template-columns:96px 1fr auto;gap:12px;padding:10px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 16%,transparent),color-mix(in srgb,var(--c2) 6%,transparent) 70%)!important}
+#mCartas .tb-bolha.leve .sl-spr{width:96px;height:88px;background:radial-gradient(ellipse 60% 18% at 50% 90%,rgb(0 0 0/.25),transparent 70%)!important;border-radius:0}
+#mCartas .tb-bolha.leve .sl-spr img{max-width:92px;max-height:84px;filter:none}
+#mCartas .tb-bolha.leve .sl-del{margin-right:40px;width:32px;height:32px;background:transparent;color:var(--soft)}#mCartas .tb-bolha.leve .sl-del:hover{background:var(--bad);color:#121212}
+#mCartas .tb-bolha.leve .sl-esp{font-size:20px!important;background:transparent!important;border:0!important;padding:2px 4px!important;min-height:0!important}
+#mCartas .tb-bolha.leve .sl-item{background:transparent!important;border:0!important;padding:2px 4px!important;min-height:0}
+#mCartas .tb-bolha.leve .pk:hover{background:color-mix(in srgb,var(--c1) 10%,var(--chip))!important}
+#mCartas .tb-bolha.leve .sl-sel,#mCartas .tb-bolha.leve .sl-mv{padding:0;gap:6px}
+#mCartas .tb-bolha.leve .sl-sel .pk{background:var(--chip)!important;box-shadow:none!important;border:1px solid var(--line)!important;transform:none!important;min-height:0;padding:7px 10px;gap:6px}
+#mCartas .tb-bolha.leve .sl-sel .pk>small{color:var(--soft)!important;font-size:10px;letter-spacing:.05em}
+#mCartas .tb-bolha.leve .sl-sel .pk b{font-size:14.5px}
+#mCartas .tb-bolha.leve .sl-sel .pk>.ti,#mCartas .tb-bolha.leve .pk>.ti-chevron-down{width:auto;height:auto;background:none!important;color:var(--soft);font-size:15px}
+#mCartas .tb-bolha.leve .sl-sel .pk:hover{border-color:color-mix(in srgb,var(--c1) 60%,var(--line))!important}
+#mCartas .tb-bolha.leve .mvx{background:color-mix(in srgb,var(--tc) 9%,var(--chip))!important;box-shadow:inset 3px 0 0 var(--tc)!important;border:0!important;border-bottom:0!important;-webkit-backdrop-filter:none;backdrop-filter:none;min-height:48px;padding:6px 10px 6px 13px!important;transform:none!important;margin:0!important;transition:background .2s}
+#mCartas .tb-bolha.leve .mvx::after{display:none}
+#mCartas .tb-bolha.leve .mvx>b{text-shadow:none;font-size:14px}
+#mCartas .tb-bolha.leve .mvx:hover{background:color-mix(in srgb,var(--tc) 18%,var(--chip))!important}
+#mCartas .tb-bolha.leve .mvx.vz{background:transparent!important;box-shadow:inset 0 0 0 1px var(--line)!important;opacity:1}#mCartas .tb-bolha.leve .mvx.vz>b{color:var(--soft);font-weight:600}
+#mCartas .tb-bolha.leve .sl-st{padding:4px 2px 0;gap:3px}
+#mCartas .tb-bolha.leve .stb{height:6px!important;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+#mCartas .tb-bolha.leve .stb i.add::after{width:12px;height:12px;right:-6px}
+#mCartas .tb-bolha.leve .st input{background:var(--chip)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line)!important;border-radius:8px!important;text-shadow:none;transform:none!important;min-height:26px!important;font-weight:700}
+#mCartas .tb-bolha.leve .st input[data-ev]:not([value="0"]){background:color-mix(in srgb,#3ddc84 14%,var(--chip))!important;border-color:color-mix(in srgb,#3ddc84 40%,var(--line))!important}
+#mCartas .tb-bolha.leve .st input[data-iv]:not([value="31"]){background:color-mix(in srgb,#ff4d6d 14%,var(--chip))!important;border-color:color-mix(in srgb,#ff4d6d 40%,var(--line))!important}
+#mCartas .tb-bolha.leve .sl-ev{margin-top:6px}
 
 /* ===== lobby montável: 3 colunas, painéis arrastáveis entre elas, divisórias e alturas ajustáveis ===== */
 .lb-col{display:grid;gap:12px;align-content:start;min-width:0;min-height:80px}
@@ -1671,7 +1702,7 @@ function tbFila(time,L0,ti){return `<div class="tb-fila vidro" data-liq="26" dat
 function tbDesenha(time,CART,L0){
  $('#mCartas').innerHTML=tbFila(time,L0)+`
  <p class="tb-dica"><span class="ti ti-hand-click"></span>Passe o mouse para ver o resumo e clique para editar.</p>`+
- (tbAberto>=0&&time[tbAberto]?`<div class="tb-veu${tbNovo?' novo':''}" data-tbx></div><div class="tb-bw${tbNovo?' novo':''}"><div class="tb-bolha vidro" data-liq="28" data-liq-forte role="dialog" aria-modal="true" aria-label="Editar ${esc(time[tbAberto].especie)}"><button class="tb-fecha" data-tbx aria-label="Fechar"><span class="ti ti-x"></span></button>${CART[tbAberto]}</div></div>`:'');
+ (tbAberto>=0&&time[tbAberto]?`<div class="tb-veu${tbNovo?' novo':''}" data-tbx></div><div class="tb-bw${tbNovo?' novo':''}"><div class="tb-bolha leve" role="dialog" aria-modal="true" aria-label="Editar ${esc(time[tbAberto].especie)}"><button class="tb-fecha" data-tbx aria-label="Fechar"><span class="ti ti-x"></span></button>${CART[tbAberto]}</div></div>`:'');
  if(tbNovo)tbMola(false);tbNovo=false;document.body.classList.toggle('tb-aberto',tbAberto>=0&&!!time[tbAberto])}
 /* a bolha nasce do Pokémon clicado: começa do tamanho dele, estica com mola e o conteúdo aparece depois; fechar faz o caminho de volta */
 function tbMola(volta,fim){const b=$('.tb-bolha'),o=$(`.tb-pk[data-abre="${tbAberto}"]`);if(!b||!o||!b.animate){fim&&fim();return}
