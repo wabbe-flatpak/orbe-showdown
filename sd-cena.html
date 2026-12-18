@@ -150,22 +150,15 @@ const AUD_K = 'orbe-sd-audio';
 const audLe = () => { try { return Object.assign({mus: false, sfx: true, vol: 40}, JSON.parse(localStorage.getItem(AUD_K) || '{}')); } catch (e) { return {mus: false, sfx: true, vol: 40}; } };
 const audAplica = a => { try { BattleSound.setMute(!a.mus && !a.sfx); BattleSound.setBgmVolume(a.mus ? a.vol : 0); BattleSound.setEffectVolume(a.sfx ? a.vol : 0); } catch (e) {} };
 const wrap = document.getElementById('wrap');
-/* ===== sprites: quando o Showdown só tem sprite parado (.png gen5, comum nos de Gen 9 como Ogerpon,
-   Iron Crown e Pecharunt), a frente usa o render "home" do próprio Showdown (3D, alta resolução), no
-   tamanho estimado pela altura do Pokémon. As costas não têm versão melhor: ficam no gen5. Os dois
-   ganham uma respiração leve (marca "#parado" no endereço). Animados (ani, gen5ani) não mudam. */
+/* ===== sprites: sempre pixel art do Showdown (3D animado "ani", 2D animado "gen5ani" ou 2D parado "gen5").
+   Quando só existe o parado (.png gen5, comum nos de Gen 9 como Ogerpon, Iron Crown e Palkia-Origin),
+   ele ganha uma respiração leve (marca "#parado" no endereço). Animados não mudam. */
 const _spr = Dex.getSpriteData;
 Dex.getSpriteData = function (pk, frente, o) {
   const sp = _spr.apply(this, arguments);
   try {
     const m = /\/sprites\/gen5(-back)?(-shiny)?\/([a-z0-9-]+)\.png$/.exec(sp.url);
     if (!m || sp.gen < 6 || Dex.afdMode || (o && (o.afd || o.mod))) return sp;
-    const es = Dex.species.get(m[3]);
-    if (!m[1] && es.exists && !es.isMega) {
-      const px = Math.max(58, Math.min(118, 76 + 13 * Math.log2((es.heightm || 1) / .6))), f = sp.w / 96;
-      sp.url = sp.url.replace('/gen5' + (m[2] || '') + '/', '/home' + (m[2] || '') + '/');
-      sp.w = sp.h = Math.round(px * 192 / 170 * f); sp.pixelated = false;
-    }
     sp.url += '#parado';
   } catch (e) {}
   return sp;
