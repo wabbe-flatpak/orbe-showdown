@@ -594,6 +594,15 @@ body{padding-bottom:0!important;display:flow-root}/* os 90px eram para a barra d
 .tb-filtro button{padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--soft);background:var(--chip);border:1px solid var(--line);cursor:pointer}
 .tb-filtro button i{font-style:normal;opacity:.6;margin-left:2px}.tb-filtro button.on{background:var(--sel-bg,#ffd60a);color:var(--sel-ink,#121212);border-color:var(--amar,#ffd60a)}
 .tb-grade{display:grid;gap:14px}.tb-grade:empty{display:none}
+.tb-grade:has(.tb-c){grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.tb-c{display:grid;gap:10px;padding:14px!important;min-width:0}.tb-c .tb-tcab{margin:0}.tb-c .tb-tcab>b{font-size:15px;flex:1;min-width:0}
+.tb-c.usa{border-color:var(--amar,#ffd60a)!important;box-shadow:0 0 0 1px var(--amar,#ffd60a)}
+.tb-uso{display:inline-flex;align-items:center;gap:3px;flex:none;font-size:11.5px;font-weight:800;color:light-dark(#8a6a00,#ffd60a)}
+.tb-seis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tb-s{aspect-ratio:1;display:grid;place-items:center;padding:0;border-radius:12px;cursor:pointer;border:1px solid var(--line);background:color-mix(in srgb,var(--c1,#888) 16%,var(--chip));transition:transform .2s,border-color .2s}
+.tb-s:hover{transform:translateY(-2px);border-color:var(--c1,#888)}.tb-s img{width:118%;height:118%;object-fit:contain;image-rendering:pixelated;margin:-9%}
+.tb-s.vazio{background:transparent;border-style:dashed;color:var(--soft)}
+.tb-acoes{display:flex;gap:8px}.tb-acoes .btn{flex:1;justify-content:center;min-height:0;padding:7px 10px;font-size:13px;white-space:nowrap}.tb-acoes .tb-jogar{background:var(--amar,#ffd60a);color:#121212;border-color:var(--amar,#ffd60a)}
 .tb-tcab{display:flex;align-items:center;gap:10px;margin:0 2px 12px;min-width:0}.tb-tcab>b{font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb-cab-esp{flex:1}
 #editor.fora{display:none}
 #editor:not(.opcoes)>.grid2,#editor:not(.opcoes):not(:has(#mTexto:not(.hide)))>.row{display:none}
@@ -1617,12 +1626,17 @@ function tbListaDesenha(){const fs=[...new Set(TIMES.map(t=>t.formato))];if(tbFi
  const vis=TIMES.map((t,i)=>[t,i]).filter(([t])=>!tbFiltro||t.formato===tbFiltro),L0=f=>/vgc|champions|battlestadium/.test(f||'')?50:100;
  const nAl=t=>typeof alertas==='function'?alertas(lerTexto(t.texto||''),t.formato).length:0;
  const cab=(t,i,ab)=>`<span class="tb-sig" title="${esc(fmt(t.formato).nome)}">${esc(sigla(t.formato))}</span><b>${esc(t.nome)}</b>${nAl(t)?`<span class="al-n" title="Alertas do time">${nAl(t)}</span>`:''}<span class="tb-cab-esp"></span>${ab?`<button class="btn sm tb-opc" data-opc aria-expanded="${$('#editor').classList.contains('opcoes')}"><span class="ti ti-settings"></span>Opções</button>`:`<button class="btn sm" data-edt="${i}"><span class="ti ti-pencil"></span>Abrir</button>`}`;
- const card=([t,i])=>`<div class="card tb-time"><div class="tb-tcab">${cab(t,i)}</div>${tbFila(lerTexto(t.texto),L0(t.formato),i)}</div>`;
+ /* cartão compacto: nome, os 6 em miniatura (clicar num abre ele) e duas ações: editar e jogar com este time */
+ const card=([t,i])=>{const ms=lerTexto(t.texto),us=i===timeAtual;return `<div class="card tb-time tb-c${us?' usa':''}"><div class="tb-tcab"><span class="tb-sig" title="${esc(fmt(t.formato).nome)}">${esc(sigla(t.formato))}</span><b title="${esc(t.nome)}">${esc(t.nome)}</b>${nAl(t)?`<span class="al-n" title="Alertas do time">${nAl(t)}</span>`:''}${us?'<span class="tb-uso"><span class="ti ti-circle-check-filled"></span>Em uso</span>':''}</div>
+  <div class="tb-seis">${[0,1,2,3,4,5].map(j=>{const m=ms[j];return m?`<button class="tb-s" data-ot="${i}" data-oj="${j}" title="${esc(m.especie)}${m.item?' @ '+esc(m.item):''}" style="--c1:${TCOR[(DEX[id(m.especie)]||{}).types?.[0]]||'#888'}"><img src="${SPR}gen5/${sid(m.especie)}.png" alt="${esc(m.especie)}" loading="lazy" onerror="this.style.visibility='hidden'"></button>`:`<button class="tb-s vazio" data-ot="${i}" data-oj="-1" title="Adicionar Pokémon" aria-label="Adicionar Pokémon"><span class="ti ti-plus"></span></button>`}).join('')}</div>
+  <div class="tb-acoes"><button class="btn sm" data-edt="${i}"><span class="ti ti-pencil"></span>Editar</button><button class="btn sm tb-jogar" data-usar="${i}" title="Escolher este time e ir para Jogar"><span class="ti ti-swords"></span>Jogar</button></div></div>`};
  const k=vis.findIndex(([,i])=>i===edit);
  $('#tAntes').innerHTML=(k<0?vis:vis.slice(0,k)).map(card).join('')||(vis.length?'':'<p class="soft">Nenhum time. Crie um em Novo.</p>');
  $('#tDepois').innerHTML=k<0?'':vis.slice(k+1).map(card).join('');
  $('#editor').classList.toggle('fora',k<0);if(TIMES[edit])$('#tCab').innerHTML=cab(TIMES[edit],edit,1)}
-document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('[data-ot],[data-edt]');if(o){const ti=+(o.dataset.ot??o.dataset.edt),j=+(o.dataset.oj??-1);abrir(ti);if(j>=0){tbAberto=j;tbNovo=true;desenharCartas()}$('#editor').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+document.addEventListener('click',e=>{const u=e.target.closest&&e.target.closest('[data-usar]');if(u){const ti=+u.dataset.usar,t=TIMES[ti];if(!t)return;
+  if(t.formato&&t.formato!==fmtAtual&&FORMATOS.some(f=>f.id===t.formato))escolherFmt(t.formato);timeAtual=ti;localStorage.setItem('orbe-time',timeAtual);desenharTimesLobby();mostrar('lobby');toast('Time: '+t.nome);return}
+ const o=e.target.closest&&e.target.closest('[data-ot],[data-edt]');if(o){const ti=+(o.dataset.ot??o.dataset.edt),j=+(o.dataset.oj??-1);abrir(ti);if(j>=0){tbAberto=j;tbNovo=true;desenharCartas()}$('#editor').scrollIntoView({block:'nearest',behavior:'smooth'});return}
  if(e.target.closest&&e.target.closest('[data-opc]')){$('#editor').classList.toggle('opcoes');tbListaDesenha()}});
 addEventListener('load',()=>{try{tbListaDesenha()}catch(e){}});
 $('#tFiltro').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;tbFiltro=b.dataset.f;localStorage.setItem('orbe-filtro-times',tbFiltro);tbListaDesenha()};
