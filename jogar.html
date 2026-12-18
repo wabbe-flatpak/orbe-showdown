@@ -1866,7 +1866,7 @@ porHash();addEventListener('hashchange',porHash);
 <script src="arena-fx.js?v=8"></script>
 <script src="arena-sd.js?v=25"></script>
 <script src="arena-lado.js?v=12"></script>
-<script src="arena-plus.js?v=15"></script>
+<script src="arena-plus.js?v=16"></script>
 <script>
 /* PC: a tela de batalha cabe na janela sem rolar (só a coluna da direita rola); a cena fica o maior possível, nunca menor que 640×360 (tamanho original do Showdown) */
 (()=>{const col=()=>$('#vBatalha .bat>div');
@@ -1890,7 +1890,9 @@ porHash();addEventListener('hashchange',porHash);
 #swTip .hp{height:6px;border-radius:9px;background:rgb(255 255 255/.12);margin:6px 0 2px;overflow:hidden}#swTip .hp i{display:block;height:100%;border-radius:9px}
 #swTip table{width:100%;border-collapse:collapse;margin:6px 0;font-variant-numeric:tabular-nums}#swTip td{padding:1px 0}#swTip td:nth-child(2){text-align:right;font-weight:800;width:38px}
 #swTip td.b{width:90px;padding-left:8px}#swTip td.b i{display:block;height:5px;border-radius:9px;background:var(--acc,#ffd60a)}
-#swTip ul{margin:4px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}#swTip li small{opacity:.6}
+#swTip ul{margin:6px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+#swTip .tps{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:4px 0 2px}#swTip .tps .sl-tera{line-height:17px}
+#swTip li{display:grid;justify-items:start;gap:2px;padding-left:7px;border-left:3px solid var(--tc,#888);line-height:1.2}#swTip li .tico{height:13px;width:30px}
 </style>
 <script>
 /* passar o mouse num Pokémon do banco (troca ou prévia do time): mostra os status reais dele, habilidade, item, tera e golpes */
@@ -1898,11 +1900,11 @@ porHash();addEventListener('hashchange',porHash);
  const NOME={hp:'HP',atk:'Ataque',def:'Defesa',spa:'Atq. Esp.',spd:'Def. Esp.',spe:'Velocidade'};
  const mostra=(bt,m)=>{const esp=m.details.split(',')[0],d=DEX[id(esp)]||{},c=m.condition||'',[h,mx]=c.split(' ')[0].split('/').map(Number),pct=mx?Math.round(h/mx*100):(/fnt/.test(c)?0:100);
   const st=Object.assign({hp:mx||0},m.stats||{}),cor=pct>50?'#3ccf6e':pct>20?'#f2c230':'#e5484d';
-  tip.innerHTML=`<h4>${esc(esp)}</h4><div class="tp">${(d.types||[]).join(' / ')}${m.teraType?` · Tera ${esc(m.teraType)}`:''}</div>
+  tip.innerHTML=`<h4>${esc(esp)}</h4><div class="tps">${(d.types||[]).map(t=>tipoIco(t)).join('')}${m.teraType?`<span class="sl-tera" style="--tc:${TCOR[m.teraType]||'#888'}">Tera ${esc(m.teraType)}</span>`:''}</div>
    <div class="hp"><i style="width:${pct}%;background:${cor}"></i></div><div class="tp">HP ${mx?`${h}/${mx}`:''} (${pct}%)${/ (par|brn|psn|tox|slp|frz)/.test(c)?' · '+c.split(' ')[1].toUpperCase():''}</div>
    <table>${Object.keys(NOME).map(k=>`<tr><td>${NOME[k]}</td><td>${st[k]??'-'}</td><td class="b"><i style="width:${Math.min(100,Math.round((st[k]||0)/(k==='hp'?500:400)*100))}%"></i></td></tr>`).join('')}</table>
    <div class="tp">${esc((ABL[m.ability||m.baseAbility]||{}).name||m.ability||m.baseAbility||'')}${m.item?' · '+esc((ITM[m.item]||{}).name||m.item):''}</div>
-   <ul>${(m.moves||[]).map(x=>{const mv=MOV[x]||{};return `<li>${esc(mv.name||x)} <small>${mv.type||''}</small></li>`}).join('')}</ul>`;
+   <ul>${(m.moves||[]).map(x=>{const mv=MOV[x]||{};return `<li style="--tc:${TCOR[mv.type]||'#888'}"><span>${esc(mv.name||x)}</span>${mv.type?tipoIco(mv.type):''}</li>`}).join('')}</ul>`;
   const r=bt.getBoundingClientRect();let x=Math.min(innerWidth-262,Math.max(8,r.left+r.width/2-125));tip.style.left=x+'px';tip.classList.add('on');
   const hT=tip.offsetHeight;tip.style.top=(r.top-hT-8>8?r.top-hT-8:r.bottom+8)+'px'};
  const ctr=$('#ctr');

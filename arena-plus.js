@@ -190,8 +190,8 @@ function marcaEf() {
   const fo = Object.keys(b.ativos).filter(k => k.startsWith(op)).sort().map(k => b.ativos[k]).filter(a => a && a.hp?.st !== 'fnt'); if (!fo.length) return;
   $$('#ctr .mvb').forEach(bt => { if (bt.querySelector('.mv-ef')) return; const mv = MOV[id(bt.querySelector('b')?.textContent || '')];
     if (!mv || mv.category === 'Status' || !mv.type) return;
-    const ch = fo.map(a => { const e = esp(a.esp), m = efe(mv.type, tiposDe(e));
-      return `<i class="${m > 1 ? 'bom' : m === 0 ? 'nulo' : m < 1 ? 'ruim' : ''}" title="${esc(e)}: ${m > 1 ? 'super efetivo' : m === 0 ? 'não afeta' : m < 1 ? 'pouco efetivo' : 'normal'}">${m === .25 ? '¼' : m === .5 ? '½' : m}×</i>`; }).join('');
+    const ch = fo.map(a => { const e = esp(a.esp), m = efe(mv.type, a.tera && a.tera !== 'Stellar' ? [a.tera] : tiposDe(e)); /* depois da Tera vale o tipo Tera (Stellar mantém os tipos) */
+      return `<i class="${m > 1 ? 'bom' : m === 0 ? 'nulo' : m < 1 ? 'ruim' : ''}" title="${esc(e)}${a.tera ? ' (Tera ' + esc(a.tera) + ')' : ''}: ${m > 1 ? 'super efetivo' : m === 0 ? 'não afeta' : m < 1 ? 'pouco efetivo' : 'normal'}">${m === .25 ? '¼' : m === .5 ? '½' : m}×</i>`; }).join('');
     bt.insertAdjacentHTML('beforeend', `<span class="mv-ef">${ch}</span>`); });
 }
 if ($('#ctr')) new MutationObserver(marcaEf).observe($('#ctr'), {childList: true});
